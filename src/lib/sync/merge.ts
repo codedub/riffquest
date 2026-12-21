@@ -61,6 +61,15 @@ function mergeLessons(a: Progress["lessons"] = {}, b: Progress["lessons"] = {}):
   return out;
 }
 
+function mergeArcade(a: Progress["arcade"] = {}, b: Progress["arcade"] = {}): Progress["arcade"] {
+  const out = { ...a };
+  for (const [k, v] of Object.entries(b)) {
+    const l = out[k];
+    out[k] = l ? { score: Math.max(l.score, v.score), accuracy: Math.max(l.accuracy, v.accuracy), bestCombo: Math.max(l.bestCombo, v.bestCombo), plays: Math.max(l.plays, v.plays) } : v;
+  }
+  return out;
+}
+
 export function mergeProgress(a: Partial<Progress> = {}, b: Partial<Progress> = {}): Partial<Progress> {
   return {
     ...a,
@@ -76,6 +85,7 @@ export function mergeProgress(a: Partial<Progress> = {}, b: Partial<Progress> = 
     dadChallengesDone: maxNum(a.dadChallengesDone, b.dadChallengesDone),
     bestStreak: maxNum(a.bestStreak, b.bestStreak),
     lessons: mergeLessons(a.lessons, b.lessons),
+    arcade: mergeArcade(a.arcade, b.arcade),
   };
 }
 

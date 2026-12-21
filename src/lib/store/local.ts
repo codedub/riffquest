@@ -82,6 +82,15 @@ export interface Progress {
   bestStreak: number;
   /** Lesson id → result. */
   lessons: Record<string, { stars: number; completedAt: string }>;
+  /** Arcade game + difficulty → personal bests. */
+  arcade: Record<string, ArcadeBest>;
+}
+
+export interface ArcadeBest {
+  score: number;
+  accuracy: number;
+  bestCombo: number;
+  plays: number;
 }
 
 export const DEFAULT_PROGRESS: Progress = {
@@ -96,6 +105,7 @@ export const DEFAULT_PROGRESS: Progress = {
   dadChallengesDone: 0,
   bestStreak: 0,
   lessons: {},
+  arcade: {},
 };
 
 export interface Profile {
@@ -307,6 +317,32 @@ export function completeLesson(id: string, xp: number): { xpGained: number; newA
   updated = { ...updated, achievements };
   progressStore.set(updated);
   return { xpGained: first ? xp : 0, newAchievements: fresh, levelBefore: levelInfo(before.xp).level, levelAfter: levelInfo(updated.xp).level };
+}
+
+export interface ArcadeOutcome {
+  xpGained: number;
+  newBest: boolean;
+  newAchievements: string[];
+  levelBefore: number;
+  levelAfter: number;
+}
+
+/** Record an arcade round. Personal bests only go up. */
+export function recordArcade(key: string, r: { score: number; accuracy: number; bestCombo: number; xp: number; notes: number }): ArcadeOutcome {
+  const before = progressStore.get();
+  const prev = before.arcade?.[key];
+  const newBest = !prev || r.score > prev.score;
+  const best: ArcadeBest = {
+    score: Math.max(prev?.score ?? 0, r.score),
+    accuracy: Math.max(prev?.accuracy ?? 0, r.accuracy),
+    bestCombo: Math.max(prev?.bestCombo ?? 0, r.bestCombo),
+    plays: (prev?.plays ?? 0) + 1,
+  };
+  let updated: Progress = { ...before, xp: before.xp + r.xp, notesPlayed: before.notesPlayed + r.notes, arcade: { ...(before.arcade ?? {}), [key]: best } };
+  const { achievements, fresh } = unlockAchievements(updated);
+  updated = { ...updated, achievements };
+  progressStore.set(updated);
+  return { xpGained: r.xp, newBest, newAchievements: fresh, levelBefore: levelInfo(before.xp).level, levelAfter: levelInfo(updated.xp).level };
 }
 
 /** Add practice time for today (called every few seconds while playing). */

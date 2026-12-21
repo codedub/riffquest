@@ -71,10 +71,22 @@ export function exerciseOf(lesson: Lesson): ExerciseStep | undefined {
   return last.type === "exercise" ? last : undefined;
 }
 
-/** A lesson is open if it is the first, the previous one is done, or Dad/skip-ahead unlocked them. */
-export function lessonUnlocked(world: World, index: number, done: Record<string, unknown>, unlockAll: boolean): boolean {
-  if (index === 0 || unlockAll) return true;
+/**
+ * A lesson is open if Dad (or skip-ahead) unlocked the world, or the world is
+ * open and it is the first lesson or the previous one is done.
+ * A world opens when the previous world's last lesson (its boss) is done.
+ */
+export function lessonUnlocked(world: World, index: number, done: Record<string, unknown>, unlockAll: boolean, worldOpen = true): boolean {
+  if (unlockAll) return true;
+  if (!worldOpen) return false;
+  if (index === 0) return true;
   return Boolean(done[world.lessons[index - 1].id]);
+}
+
+export function worldOpen(worlds: World[], index: number, done: Record<string, unknown>): boolean {
+  if (index === 0) return true;
+  const prev = worlds[index - 1];
+  return Boolean(done[prev.lessons[prev.lessons.length - 1].id]);
 }
 
 export function nextLesson(worlds: World[], done: Record<string, unknown>): { world: World; lesson: Lesson; index: number } | null {

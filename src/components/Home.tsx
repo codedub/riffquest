@@ -102,14 +102,17 @@ export function Home() {
           <LinkButton href="/learn" variant="ghost">
             <Icon name="play" /> <span className="hidden sm:inline">World map</span>
           </LinkButton>
+          <LinkButton href="/arcade" variant="ghost">
+            <Icon name="ear" /> <span className="hidden sm:inline">Arcade</span>
+          </LinkButton>
           <LinkButton href="/collection" variant="ghost">
-            <Icon name="check" /> <span className="hidden sm:inline">Collection</span>
+            <Icon name="check" /> <span className="hidden lg:inline">Collection</span>
           </LinkButton>
           <LinkButton href="/tuner" variant="ghost">
-            <Icon name="tuner" /> <span className="hidden sm:inline">Tuner</span>
+            <Icon name="tuner" /> <span className="hidden lg:inline">Tuner</span>
           </LinkButton>
           <LinkButton href="/setup" variant="ghost">
-            <Icon name="settings" /> <span className="hidden sm:inline">Sound check</span>
+            <Icon name="settings" /> <span className="hidden lg:inline">Sound check</span>
           </LinkButton>
           <Link href="/dad" className="focus-ring ml-1 rounded-lg px-2 py-1 text-xs font-semibold text-steel-dim hover:text-steel">
             Dad
@@ -199,6 +202,17 @@ export function Home() {
           </div>
         )}
       </section>
+
+      <Link href="/arcade/riff-runner" className="panel focus-ring mt-3 flex items-center gap-4 p-5 hover:bg-amp-700/80" data-testid="arcade-card">
+        <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-volt to-blaze text-white">
+          <Icon name="play" />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="display-wide block text-xl text-bone">Riff Runner</span>
+          <span className="block text-sm text-steel">Arcade: hit the notes as they fly down the highway</span>
+        </span>
+        <span className="text-sm font-semibold text-volt-light">Play</span>
+      </Link>
 
       {recent.length > 0 && (
         <section className="mt-6 flex flex-wrap items-center gap-2" aria-label="Recent achievements">

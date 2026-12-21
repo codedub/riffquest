@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "id": "two-string-shuffle",
+  "title": "Two-String Shuffle",
+  "artist": "RiffQuest Original",
+  "licence": "original",
+  "description": "Your first riff on two strings. It hops between the low E and A strings and only uses fret 2.",
+  "difficulty": 1,
+  "techniques": [
+    "two-string riff",
+    "string crossing"
+  ],
+  "tags": [
+    "original",
+    "rock",
+    "two strings"
+  ],
+  "tempo": {
+    "default": 72,
+    "min": 40,
+    "max": 140,
+    "challenge": 110
+  },
+  "instructions": [
+    "Low E string first, then the A string just above it on screen.",
+    "Fret 2 with finger 2 on both strings.",
+    "Let your picking hand move a tiny bit to cross strings. No big swings."
+  ],
+  "tips": [
+    "Rest the side of your picking hand lightly on the bridge to stay on target.",
+    "Say the string names out loud the first few times: E, E, A, A."
+  ],
+  "sections": [
+    {
+      "id": "shuffle",
+      "name": "Shuffle",
+      "repeat": 2,
+      "events": [
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 1,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 2,
+          "beats": 1,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 0,
+          "beats": 1,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 2,
+          "beats": 1,
+          "finger": 2
+        }
+      ]
+    },
+    {
+      "id": "stop",
+      "name": "Big stop",
+      "repeat": 1,
+      "events": [
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 2,
+          "beats": 1,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 0,
+          "beats": 1,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 2,
+          "beats": 1,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 1,
+          "finger": 0
+        }
+      ]
+    }
+  ]
+}

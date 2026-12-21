@@ -130,7 +130,7 @@ test.describe("First launch, lessons and server saving", () => {
 
     // Map shows progress; skip-ahead opened the rest of World 1
     await page.getByTestId("lesson-complete").getByRole("link", { name: "World map" }).click();
-    await expect(page.getByTestId("world-progress")).toHaveText("1 of 11 complete");
+    await expect(page.getByTestId("world-progress-1")).toHaveText("1 of 11 complete");
     await expect(page.getByTestId("lesson-w1-string-names")).toBeVisible();
 
     // Tap step works on the fretboard
@@ -148,7 +148,7 @@ test.describe("First launch, lessons and server saving", () => {
     await tablet.getByRole("button", { name: /Eoin/ }).first().click();
     await expect(tablet.getByTestId("greeting")).toHaveText("Hey Eoin");
     await tablet.goto("/learn");
-    await expect(tablet.getByTestId("world-progress")).toHaveText("1 of 11 complete");
+    await expect(tablet.getByTestId("world-progress-1")).toHaveText("1 of 11 complete");
     await other.close();
   });
 
@@ -179,3 +179,38 @@ test.describe("First launch, lessons and server saving", () => {
     await expect(page.getByRole("button", { name: /DadTest/ })).toBeVisible();
   });
 });
+
+test.describe("Arcade (simulated microphone)", () => {
+  test.beforeEach(async ({ context }) => {
+    await context.addInitScript((profile) => {
+      if (!localStorage.getItem("riffquest.profile.v1")) localStorage.setItem("riffquest.profile.v1", profile);
+    }, ONBOARDED);
+  });
+
+  test("Riff Runner practice: the highway waits and counts hits", async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.goto("/");
+    await page.getByTestId("arcade-card").click();
+    await expect(page).toHaveURL(/riff-runner/);
+    await page.getByRole("button", { name: "Turn on the microphone" }).click();
+    await page.getByRole("radio", { name: "Practice" }).click();
+    await page.getByTestId("rr-start").click();
+    await expect(page.getByTestId("rr-practice-hits")).not.toContainText("Practice: 0 of", { timeout: 25_000 });
+    await page.getByTestId("rr-stop").click();
+    expect(errors).toEqual([]);
+  });
+
+  test("Riff Runner play: a full round ends with a score and XP", async ({ page }) => {
+    await page.goto("/arcade/riff-runner");
+    await page.getByRole("button", { name: "Turn on the microphone" }).click();
+    await page.getByTestId("rr-start").click();
+    await expect(page.getByTestId("rr-score")).toBeVisible({ timeout: 10_000 });
+    await expect(page.getByTestId("rr-results")).toBeVisible({ timeout: 60_000 });
+    await expect(page.getByTestId("rr-final-score")).toHaveText(/\d/);
+    await expect(page.getByTestId("rr-results")).toContainText("Insert Coin");
+    await page.goto("/arcade");
+    await expect(page.getByText(/Your best:/)).toBeVisible();
+  });
+});
+

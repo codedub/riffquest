@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { UPCOMING_WORLDS, WORLDS } from "@/content/lessons";
-import { exerciseOf, lessonUnlocked } from "@/lib/lesson/lessons";
+import { exerciseOf, lessonUnlocked, worldOpen } from "@/lib/lesson/lessons";
 import { useDad, useHydrated, useProfile, useProgress } from "@/lib/store/local";
 import { Icon, Stars } from "../ui";
 
@@ -13,7 +13,6 @@ export function WorldMap() {
   const dad = useDad();
   if (!hydrated) return null;
   const done = progress.lessons ?? {};
-  const unlockAll = dad.lessonsUnlocked || profile.canAlready.includes("sna");
 
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 pb-14 pt-4 sm:px-6">
@@ -24,13 +23,18 @@ export function WorldMap() {
         <h1 className="display text-4xl text-bone">World map</h1>
       </header>
 
-      {WORLDS.map((w) => {
+      {WORLDS.map((w, wi) => {
+        const unlockAll = dad.lessonsUnlocked || (w.id === 1 && profile.canAlready.includes("sna"));
+        const open0 = worldOpen(WORLDS, wi, done);
         const completed = w.lessons.filter((l) => done[l.id]).length;
         const firstOpen = w.lessons.findIndex((l) => !done[l.id]);
         return (
           <section key={w.id} aria-labelledby={`world-${w.id}`}>
             <div className="panel overflow-hidden p-6">
-              <p className="text-sm font-semibold text-neon">World {w.id}</p>
+              <p className="text-sm font-semibold text-neon">
+                World {w.id}
+                {!open0 && !unlockAll && <span className="ml-2 text-steel">· beat the World {w.id - 1} boss to open</span>}
+              </p>
               <h2 id={`world-${w.id}`} className="display mt-1 text-5xl text-bone">
                 {w.title}
               </h2>
@@ -38,7 +42,7 @@ export function WorldMap() {
               <div className="mt-4 h-2.5 overflow-hidden rounded-full bg-amp-700">
                 <div className="h-full rounded-full bg-gradient-to-r from-volt to-neon" style={{ width: `${(completed / w.lessons.length) * 100}%` }} />
               </div>
-              <p className="mt-1 text-sm text-steel" data-testid="world-progress">
+              <p className="mt-1 text-sm text-steel" data-testid={`world-progress-${w.id}`}>
                 {completed} of {w.lessons.length} complete
               </p>
             </div>
@@ -46,7 +50,7 @@ export function WorldMap() {
             <ol className="relative mt-6 space-y-3 pl-2">
               <span className="absolute bottom-6 left-[34px] top-6 w-1 rounded-full bg-amp-700" aria-hidden="true" />
               {w.lessons.map((l, i) => {
-                const open = lessonUnlocked(w, i, done, unlockAll);
+                const open = lessonUnlocked(w, i, done, unlockAll, open0);
                 const result = done[l.id];
                 const current = i === firstOpen;
                 const ex = exerciseOf(l);

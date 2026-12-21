@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "id": "alley-cat",
+  "title": "Alley Cat",
+  "artist": "RiffQuest Original",
+  "licence": "original",
+  "description": "A sneaky rock riff across the low E and A strings, with two notes per beat. Great for practising down-up picking.",
+  "difficulty": 2,
+  "techniques": [
+    "two-string riff",
+    "eighth notes",
+    "alternate picking"
+  ],
+  "tags": [
+    "original",
+    "rock",
+    "two strings"
+  ],
+  "tempo": {
+    "default": 80,
+    "min": 45,
+    "max": 150,
+    "challenge": 120
+  },
+  "instructions": [
+    "Two notes per beat: pick down, up, down, up.",
+    "Low E string for the first half, A string for the answer.",
+    "Hold the last note of each line for a full two beats."
+  ],
+  "tips": [
+    "Keep the down-up motion going even when you cross strings.",
+    "Try Wait for Me first, then race it in Play Along."
+  ],
+  "sections": [
+    {
+      "id": "prowl",
+      "name": "Prowl",
+      "repeat": 2,
+      "events": [
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 3,
+          "beats": 0.5,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 0,
+          "beats": 1,
+          "finger": 0
+        }
+      ]
+    },
+    {
+      "id": "pounce",
+      "name": "Pounce",
+      "repeat": 1,
+      "events": [
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 3,
+          "beats": 0.5,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 3,
+          "beats": 0.5,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 1,
+          "finger": 0
+        },
+        {
+          "type": "rest",
+          "beats": 4
+        }
+      ]
+    }
+  ]
+}

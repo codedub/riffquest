@@ -73,7 +73,7 @@ describe("schema validation", () => {
 });
 
 import { WORLDS } from "@/content/lessons";
-import { exerciseOf, lessonUnlocked, nextLesson } from "@/lib/lesson/lessons";
+import { exerciseOf, lessonUnlocked, nextLesson, worldOpen } from "@/lib/lesson/lessons";
 
 describe("World 1 lessons", () => {
   const w = WORLDS[0];
@@ -98,9 +98,20 @@ describe("World 1 lessons", () => {
     expect(lessonUnlocked(w, 1, { [w.lessons[0].id]: { stars: 3 } }, false)).toBe(true);
     expect(lessonUnlocked(w, 5, {}, true)).toBe(true);
   });
+  it("World 2 opens after the World 1 boss, every World 2 exercise is valid", () => {
+    expect(worldOpen(WORLDS, 1, {})).toBe(false);
+    expect(worldOpen(WORLDS, 1, { "w1-boss-neon-run": 1 })).toBe(true);
+    expect(lessonUnlocked(WORLDS[1], 0, {}, false, false)).toBe(false);
+    for (const l of WORLDS[1].lessons) {
+      const ex = exerciseOf(l)!;
+      expect(RIFFS.find((r) => r.id === ex.riffId), l.id).toBeDefined();
+    }
+  });
   it("next lesson is the first unfinished one", () => {
     expect(nextLesson(WORLDS, {})!.lesson.id).toBe(w.lessons[0].id);
     expect(nextLesson(WORLDS, { [w.lessons[0].id]: 1 })!.lesson.id).toBe(w.lessons[1].id);
-    expect(nextLesson(WORLDS, Object.fromEntries(w.lessons.map((l) => [l.id, 1])))).toBeNull();
+    expect(nextLesson(WORLDS, Object.fromEntries(w.lessons.map((l) => [l.id, 1])))!.lesson.id).toBe("w2-two-strings");
+    const all = Object.fromEntries(WORLDS.flatMap((x) => x.lessons).map((l) => [l.id, 1]));
+    expect(nextLesson(WORLDS, all)).toBeNull();
   });
 });

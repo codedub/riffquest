@@ -34,6 +34,12 @@
 - [x] Server saving: PostgreSQL + Drizzle, players API with optimistic concurrency, offline-first sync and merge, "Who's playing?", switch player, nightly backups
 - [x] 104 unit tests, 10 browser tests (incl. save and restore on a second device)
 
+## Done (version 0.3)
+
+- [x] Riff Runner: seeded riff-like round generator, canvas 3D highway, play and practice modes, bests, XP, 2 achievements, arcade hub
+- [x] World 2: 5 lessons, Two-String Shuffle, Spider Walk, Pick Up Pace, Alley Cat; world unlocks after the previous boss
+- [x] 112 unit tests, 12 browser tests
+
 ## Next
 
 - [ ] Run docs/REAL_GUITAR_TEST.md on iPad, phone and laptop; record results in this file

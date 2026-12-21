@@ -77,3 +77,11 @@ describe("player storage (embedded Postgres)", () => {
     expect(StateSchema.safeParse({ progress: { xp: 1 } }).success).toBe(true);
   });
 });
+
+describe("arcade bests merge", () => {
+  it("keeps the best of each field from both devices", () => {
+    const m = mergeProgress({ arcade: { "riff-runner:easy": { score: 900, accuracy: 0.8, bestCombo: 10, plays: 3 } } }, { arcade: { "riff-runner:easy": { score: 700, accuracy: 0.95, bestCombo: 30, plays: 5 }, "riff-runner:hard": { score: 100, accuracy: 0.4, bestCombo: 2, plays: 1 } } });
+    expect(m.arcade!["riff-runner:easy"]).toEqual({ score: 900, accuracy: 0.95, bestCombo: 30, plays: 5 });
+    expect(m.arcade!["riff-runner:hard"].score).toBe(100);
+  });
+});

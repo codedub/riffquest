@@ -7,9 +7,13 @@ import castleEscape from "./castle-escape.json";
 import odeToJoy from "./ode-to-joy.json";
 import korobeiniki from "./korobeiniki.json";
 import mountainKing from "./mountain-king.json";
+import twoStringShuffle from "./two-string-shuffle.json";
+import spiderWalk from "./spider-walk.json";
+import alleyCat from "./alley-cat.json";
+import pickUpPace from "./pick-up-pace.json";
 
 /** Built-in riffs, in recommended learning order. Validated when the module loads. */
-export const RIFFS: Riff[] = [stringRollCall, robotStomp, coinCollector, neonRun, castleEscape, odeToJoy, korobeiniki, mountainKing].map((r) =>
+export const RIFFS: Riff[] = [stringRollCall, robotStomp, coinCollector, neonRun, castleEscape, twoStringShuffle, pickUpPace, spiderWalk, alleyCat, odeToJoy, korobeiniki, mountainKing].map((r) =>
   parseRiff(r),
 );
 

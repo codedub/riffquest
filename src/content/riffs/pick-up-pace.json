@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "id": "pick-up-pace",
+  "title": "Pick Up Pace",
+  "artist": "RiffQuest Original",
+  "licence": "original",
+  "description": "Alternate picking drill on the open D and A strings. Steady eighths that change string every bar.",
+  "difficulty": 1,
+  "techniques": [
+    "alternate picking",
+    "eighth notes",
+    "steady beat"
+  ],
+  "tags": [
+    "original",
+    "warm-up",
+    "two strings"
+  ],
+  "tempo": {
+    "default": 70,
+    "min": 40,
+    "max": 160,
+    "challenge": 120
+  },
+  "instructions": [
+    "Only open strings, no fingers. All the focus is on your picking hand.",
+    "Pick down on the beat and up in between: down, up, down, up.",
+    "Change string at the start of each bar without stopping."
+  ],
+  "tips": [
+    "Small movements. The pick should only just pass the string.",
+    "Count out loud: 1 and 2 and 3 and 4 and."
+  ],
+  "sections": [
+    {
+      "id": "drill",
+      "name": "Drill",
+      "repeat": 2,
+      "events": [
+        {
+          "type": "note",
+          "string": 4,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 4,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 4,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 4,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 4,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 4,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 4,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 4,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        }
+      ]
+    }
+  ]
+}

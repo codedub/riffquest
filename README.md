@@ -4,7 +4,7 @@ A gamified guitar learning web app that listens to a real acoustic guitar throug
 
 Built as a private family project. No adverts, no tracking, no purchases, no public profiles. Microphone audio is analysed on the device and never recorded, stored or uploaded.
 
-## Current status: version 0.2 (Phase 2 in progress)
+## Current status: version 0.3 (Phase 2 in progress)
 
 | Area | Status |
 |---|---|
@@ -17,7 +17,7 @@ Built as a private family project. No adverts, no tracking, no purchases, no pub
 | Karplus-Strong guitar synthesis for demos and tap-to-hear | Done |
 | Wait for Me, Play Along and Practice modes, section looping, adjustable tempo | Done |
 | Scoring, stars, XP and tempo advice; progress saved on the device | Done |
-| Eight playable riffs: five original, three public domain (incl. a game music pack: Korobeiniki, Mountain King, Coin Collector, Castle Escape) | Done |
+| Twelve playable riffs: nine original, three public domain (incl. a game music pack: Korobeiniki, Mountain King, Coin Collector, Castle Escape) | Done |
 | No-microphone fallback ("I played it") | Done |
 | Docker image, Compose file, Caddy site block, deploy script, health check | Written; image not built in the dev sandbox (see Testing) |
 | Onboarding (name, badge, guitar, hand, what he can already play, goal, genres) and "Who's playing?" player picker | Done |
@@ -25,7 +25,9 @@ Built as a private family project. No adverts, no tracking, no purchases, no pub
 | Server saving: PostgreSQL, players API, offline-first sync with merge, multiple players, nightly backups | Done |
 | Levels and career titles, XP, streaks, daily goal, daily challenge, 16 achievements, trophy cabinet, guitar finishes and badges | Done |
 | Dad Mode (PIN): Dad's challenge with real-world reward, home-screen note, progress, unlock lessons, switch player, export | Done |
-| Riff Runner arcade, custom riff editor, World 2 | Next (see ROADMAP.md) |
+| Riff Runner arcade game: 3D note highway, three levels, practice mode, combo and crowd hype, personal bests | Done |
+| World 2 "The Riff Rookie": first 5 lessons, four new two-string riffs (World 2 opens after the World 1 boss) | Done |
+| Custom riff editor, rest of World 2 and its boss, more arcade games | Next (see ROADMAP.md) |
 
 ## Quick start
 
@@ -60,8 +62,8 @@ Open that address on the iPad, accept the certificate warning, then allow the mi
 
 **Simulated tests (automated, all passing)**
 
-- 104 unit tests: note and frequency maths, string and fret mapping, pitch detection on generated sine, harmonic, noisy, missing-fundamental and Karplus-Strong plucked-string signals at 44.1 and 48 kHz, onset and anti-repeat logic, scoring, XP, tempo advice, lesson schema, timeline, tuner guidance, latency calibration, the scheduler, progression, lesson content, state merging and player storage (on embedded PostgreSQL).
-- 10 browser tests in headless Chrome against a server with an embedded database, including: first setup, finishing a lesson, saving to the server and restoring the player on a second device; Dad Mode PIN, challenge and switching player. Chrome's fake microphone plays a generated WAV of synthesised guitar plucks, so the full chain (getUserMedia → Web Audio → detector → scoring → UI) runs in a real browser. One test completes a whole riff in Wait for Me from the "microphone" alone.
+- 112 unit tests: note and frequency maths, string and fret mapping, pitch detection on generated sine, harmonic, noisy, missing-fundamental and Karplus-Strong plucked-string signals at 44.1 and 48 kHz, onset and anti-repeat logic, scoring, XP, tempo advice, lesson schema, timeline, tuner guidance, latency calibration, the scheduler, progression, lesson content, state merging, player storage (on embedded PostgreSQL) and the Riff Runner round generator.
+- 12 browser tests in headless Chrome against a server with an embedded database, including: first setup, finishing a lesson, saving to the server and restoring the player on a second device; Dad Mode PIN, challenge and switching player; a Riff Runner practice round and a full scored round. Chrome's fake microphone plays a generated WAV of synthesised guitar plucks, so the full chain (getUserMedia → Web Audio → detector → scoring → UI) runs in a real browser. One test completes a whole riff in Wait for Me from the "microphone" alone.
 
 **Not yet tested**
 

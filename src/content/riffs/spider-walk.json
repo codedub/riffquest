@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "id": "spider-walk",
+  "title": "Spider Walk",
+  "artist": "RiffQuest Original",
+  "licence": "original",
+  "description": "A finger workout. Walk all four fingers up the low E and A strings, one finger per fret, like a spider.",
+  "difficulty": 2,
+  "techniques": [
+    "finger independence",
+    "one finger per fret",
+    "string crossing"
+  ],
+  "tags": [
+    "original",
+    "warm-up",
+    "two strings"
+  ],
+  "tempo": {
+    "default": 60,
+    "min": 40,
+    "max": 140,
+    "challenge": 100
+  },
+  "instructions": [
+    "Finger 1 on fret 1, finger 2 on fret 2, finger 3 on fret 3, finger 4 on fret 4.",
+    "Leave each finger down until it's time to move to the next string.",
+    "Slow and even. This is a warm-up, not a race."
+  ],
+  "tips": [
+    "Your little finger will feel weak at first. That's normal, it gets stronger every day.",
+    "Keep your thumb behind the neck, around fret 2."
+  ],
+  "sections": [
+    {
+      "id": "up",
+      "name": "Walk up",
+      "repeat": 1,
+      "events": [
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 1,
+          "beats": 1,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 2,
+          "beats": 1,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 3,
+          "beats": 1,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 4,
+          "beats": 1,
+          "finger": 4
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 1,
+          "beats": 1,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 2,
+          "beats": 1,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 3,
+          "beats": 1,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 4,
+          "beats": 1,
+          "finger": 4
+        }
+      ]
+    },
+    {
+      "id": "down",
+      "name": "Walk down",
+      "repeat": 1,
+      "events": [
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 4,
+          "beats": 1,
+          "finger": 4
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 3,
+          "beats": 1,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 2,
+          "beats": 1,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 1,
+          "beats": 1,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 4,
+          "beats": 1,
+          "finger": 4
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 3,
+          "beats": 1,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 2,
+          "beats": 1,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 1,
+          "beats": 1,
+          "finger": 1
+        }
+      ]
+    }
+  ]
+}

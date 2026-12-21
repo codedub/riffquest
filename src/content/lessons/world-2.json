@@ -1,0 +1,142 @@
+{
+  "id": 2,
+  "title": "The Riff Rookie",
+  "description": "Riffs across two strings, all four fingers, down-up picking and staying locked to the beat.",
+  "lessons": [
+    {
+      "id": "w2-two-strings",
+      "title": "Two strings",
+      "objective": "Move cleanly between the low E and A strings.",
+      "minutes": 5,
+      "xp": 30,
+      "steps": [
+        {
+          "type": "info",
+          "title": "Crossing strings",
+          "body": [
+            "So far every riff stayed on one string. Real riffs hop between strings.",
+            "Move your picking hand only a tiny bit to reach the next string. Big swings make you miss.",
+            "Resting the side of your picking hand lightly on the bridge helps you stay on target."
+          ],
+          "visual": { "kind": "fretboard", "markers": [{ "string": 6, "fret": 2, "finger": 2 }, { "string": 5, "fret": 2, "finger": 2 }], "highlightStrings": [5, 6] }
+        },
+        { "type": "tap", "prompt": "Tap fret 2 on the low E string", "target": { "string": 6, "fret": 2 }, "hint": "Low E is the bottom string on screen. Count two spaces from the nut." },
+        { "type": "play", "prompt": "Play fret 2 on the low E string", "target": { "string": 6, "fret": 2 }, "finger": 2, "hint": "Finger 2, just behind the second fret wire." },
+        { "type": "play", "prompt": "Now the same fret on the A string", "target": { "string": 5, "fret": 2 }, "finger": 2, "hint": "Keep the same finger shape and move it across one string." },
+        { "type": "exercise", "prompt": "Play Two-String Shuffle and get 2 stars.", "riffId": "two-string-shuffle", "mode": "wait", "stars": 2 }
+      ]
+    },
+    {
+      "id": "w2-spider-fingers",
+      "title": "Spider fingers",
+      "objective": "Use all four fretting fingers, one finger per fret.",
+      "minutes": 6,
+      "xp": 35,
+      "steps": [
+        {
+          "type": "info",
+          "title": "One finger per fret",
+          "body": [
+            "Give each finger its own fret: finger 1 on fret 1, finger 2 on fret 2, and so on up to finger 4 on fret 4.",
+            "Then your hand hardly has to move, and fast riffs get much easier.",
+            "Your little finger is the weakest. This exercise makes it stronger."
+          ],
+          "visual": {
+            "kind": "fretboard",
+            "markers": [
+              { "string": 6, "fret": 1, "finger": 1 },
+              { "string": 6, "fret": 2, "finger": 2 },
+              { "string": 6, "fret": 3, "finger": 3 },
+              { "string": 6, "fret": 4, "finger": 4 }
+            ],
+            "highlightStrings": [6]
+          }
+        },
+        {
+          "type": "checklist",
+          "title": "Before you start",
+          "items": ["My thumb is behind the neck, around fret 2", "My fingertips press just behind the fret wires", "My fingers are curved, not flat"]
+        },
+        {
+          "type": "choice",
+          "question": "Which finger plays fret 3 in one-finger-per-fret?",
+          "options": ["Finger 3, your ring finger", "Finger 1, your index finger", "Your thumb"],
+          "answer": 0,
+          "explain": "Fret number equals finger number when your hand starts at fret 1."
+        },
+        { "type": "exercise", "prompt": "Walk the Spider Walk and get 2 stars.", "riffId": "spider-walk", "mode": "wait", "stars": 2 }
+      ]
+    },
+    {
+      "id": "w2-down-and-up",
+      "title": "Down and up",
+      "objective": "Use alternate picking for two notes per beat.",
+      "minutes": 6,
+      "xp": 35,
+      "steps": [
+        {
+          "type": "info",
+          "title": "Alternate picking",
+          "body": [
+            "When notes come two per beat, pick down on the beat and up in between: down, up, down, up.",
+            "Your hand moves like a pendulum and never stops, even when you change string.",
+            "Count out loud: 1 and 2 and 3 and 4 and. Down on the numbers, up on the ands."
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "On the word “and”, which way do you pick?",
+          "options": ["Up", "Down", "Don't pick"],
+          "answer": 0,
+          "explain": "Down on the numbers, up on the “ands”."
+        },
+        {
+          "type": "info",
+          "title": "Honest practice",
+          "body": [
+            "RiffQuest can hear which note you play, but not whether you picked down or up. That part is up to you.",
+            "Start slow and watch your pick in a mirror or the iPad camera if you like."
+          ]
+        },
+        { "type": "exercise", "prompt": "Play Pick Up Pace in Play Along at 60 BPM and get 1 star or more.", "riffId": "pick-up-pace", "mode": "playalong", "stars": 1, "bpm": 60 }
+      ]
+    },
+    {
+      "id": "w2-alley-cat",
+      "title": "Riff time: Alley Cat",
+      "objective": "Put two strings and down-up picking together in a real riff.",
+      "minutes": 7,
+      "xp": 40,
+      "steps": [
+        {
+          "type": "info",
+          "title": "Your first two-string rock riff",
+          "body": [
+            "Alley Cat uses everything from this world: two strings, frets 2 and 3, and two notes per beat.",
+            "Press Listen first, then learn each section in Practice before going for stars."
+          ]
+        },
+        { "type": "exercise", "prompt": "Play Alley Cat and get 3 stars.", "riffId": "alley-cat", "mode": "wait", "stars": 3 }
+      ]
+    },
+    {
+      "id": "w2-metronome-master",
+      "title": "Metronome master",
+      "objective": "Stay locked to the click across two strings.",
+      "minutes": 6,
+      "xp": 40,
+      "steps": [
+        {
+          "type": "info",
+          "title": "Locked in",
+          "body": [
+            "Great guitarists sound great because their timing is solid, not because they play fast.",
+            "Listen for the click and try to make your note land right on top of it, so the click disappears.",
+            "If it feels rushed, lower the tempo. Speed comes from playing it right, slowly, many times."
+          ]
+        },
+        { "type": "exercise", "prompt": "Play Two-String Shuffle in Play Along at 80 BPM and get 2 stars.", "riffId": "two-string-shuffle", "mode": "playalong", "stars": 2, "bpm": 80 }
+      ]
+    }
+  ]
+}
