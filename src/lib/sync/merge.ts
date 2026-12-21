@@ -76,6 +76,24 @@ function mergeArcade(a: Progress["arcade"] = {}, b: Progress["arcade"] = {}): Pr
   return out;
 }
 
+function mergeConcerts(a: Progress["concerts"] = {}, b: Progress["concerts"] = {}): Progress["concerts"] {
+  const out = { ...a };
+  for (const [k, v] of Object.entries(b)) {
+    const o = out[k];
+    out[k] = o ? { score: Math.max(o.score, v.score), plays: Math.max(o.plays, v.plays), completedAt: o.completedAt < v.completedAt ? o.completedAt : v.completedAt } : v;
+  }
+  return out;
+}
+
+function mergeWeekly(a: Progress["weekly"] = {}, b: Progress["weekly"] = {}): Progress["weekly"] {
+  const out = { ...a };
+  for (const [k, v] of Object.entries(b)) {
+    const o = out[k];
+    out[k] = o ? { arcade: Math.max(o.arcade, v.arcade), lessons: Math.max(o.lessons, v.lessons), done: o.done || v.done } : v;
+  }
+  return out;
+}
+
 export function mergeProgress(a: Partial<Progress> = {}, b: Partial<Progress> = {}): Partial<Progress> {
   // A reset (newer epoch) wins outright: progress from before it is discarded.
   const ea = a.epoch ?? 0;
@@ -97,6 +115,14 @@ export function mergeProgress(a: Partial<Progress> = {}, b: Partial<Progress> = 
     lessons: mergeLessons(a.lessons, b.lessons),
     arcade: mergeArcade(a.arcade, b.arcade),
     chordChanges: mergeMin(a.chordChanges, b.chordChanges),
+    concerts: mergeConcerts(a.concerts, b.concerts),
+    songsWritten: maxNum(a.songsWritten, b.songsWritten),
+    weekly: mergeWeekly(a.weekly, b.weekly),
+    duels: {
+      player: maxNum(a.duels?.player, b.duels?.player),
+      dad: maxNum(a.duels?.dad, b.duels?.dad),
+      draws: maxNum(a.duels?.draws, b.duels?.draws),
+    },
     epoch: ea,
   };
 }

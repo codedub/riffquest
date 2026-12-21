@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "id": "pull-off-pop",
+  "title": "Pull-Off Pop",
+  "artist": "RiffQuest Original",
+  "licence": "original",
+  "description": "The opposite of a hammer-on: flick your finger off the string to sound the open note underneath.",
+  "difficulty": 2,
+  "techniques": [
+    "pull-off"
+  ],
+  "tags": [
+    "original",
+    "rock"
+  ],
+  "tempo": {
+    "default": 70,
+    "min": 40,
+    "max": 130,
+    "challenge": 100
+  },
+  "instructions": [
+    "Notes marked p are pull-offs: pick the fretted note, then flick your finger off sideways.",
+    "The flick plucks the string, so the open note sounds without picking.",
+    "Pull slightly downwards towards the floor."
+  ],
+  "tips": [
+    "A pull-off is a tiny pluck with your fretting finger.",
+    "Practise slowly: the flick matters more than speed."
+  ],
+  "sections": [
+    {
+      "id": "pop",
+      "name": "Pop",
+      "repeat": 2,
+      "events": [
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0,
+          "technique": "p"
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 3,
+          "beats": 0.5,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0,
+          "technique": "p"
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0,
+          "technique": "p"
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 3,
+          "beats": 0.5,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0,
+          "technique": "p"
+        }
+      ]
+    },
+    {
+      "id": "drop",
+      "name": "Drop",
+      "repeat": 1,
+      "events": [
+        {
+          "type": "note",
+          "string": 4,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 4,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0,
+          "technique": "p"
+        },
+        {
+          "type": "note",
+          "string": 4,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 4,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0,
+          "technique": "p"
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 2,
+          "beats": 1,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 1,
+          "finger": 0
+        }
+      ]
+    }
+  ]
+}

@@ -6,6 +6,7 @@
  */
 import { useSyncExternalStore } from "react";
 import { RIFFS } from "@/content/riffs";
+import { WEEKLY_XP, weekKey, weeklyChallenge, weeklyProgress, type WeekCounters } from "@/lib/game/plan";
 import {
   challengeMet,
   currentStreak,
@@ -91,6 +92,14 @@ export interface Progress {
    * newer epoch wins outright, so a reset is not undone by an older device.
    */
   epoch: number;
+  /** Venue id → best concert result. */
+  concerts: Record<string, { score: number; plays: number; completedAt: string }>;
+  /** Riffs saved from Riff Maker. */
+  songsWritten: number;
+  /** Week (Monday) → counters for the weekly challenge. */
+  weekly: Record<string, WeekCounters>;
+  /** Dad vs Me results. */
+  duels: { player: number; dad: number; draws: number };
 }
 
 export interface ArcadeBest {
@@ -115,6 +124,10 @@ export const DEFAULT_PROGRESS: Progress = {
   arcade: {},
   chordChanges: {},
   epoch: 0,
+  concerts: {},
+  songsWritten: 0,
+  weekly: {},
+  duels: { player: 0, dad: 0, draws: 0 },
 };
 
 export interface Profile {
@@ -128,6 +141,9 @@ export interface Profile {
   /** What the player said they can already do at onboarding. */
   canAlready: string[];
   createdAt: string;
+  /** Studio: built-in guitar sound and stage backdrop (unlocked by level). */
+  amp: "clean" | "crunch" | "lead" | "space";
+  stage: string;
 }
 
 export const DEFAULT_PROFILE: Profile = {
@@ -140,6 +156,8 @@ export const DEFAULT_PROFILE: Profile = {
   dailyGoalMin: 10,
   canAlready: [],
   createdAt: "",
+  amp: "clean",
+  stage: "bedroom",
 };
 
 export interface DadChallenge extends Challenge {
@@ -155,6 +173,8 @@ export interface DadSettings {
   challenge: DadChallenge | null;
   /** Lets the player open every lesson without finishing the previous one. */
   lessonsUnlocked: boolean;
+  /** Optional AI coach tips on the home screen (needs the server to be set up for it). */
+  coachEnabled: boolean;
 }
 
 export const DEFAULT_DAD: DadSettings = {
@@ -163,6 +183,7 @@ export const DEFAULT_DAD: DadSettings = {
   noteAt: "",
   challenge: null,
   lessonsUnlocked: false,
+  coachEnabled: false,
 };
 
 function createStore<T extends object>(key: string, defaults: T) {
@@ -245,9 +266,25 @@ export interface RunOutcome {
 
 const GAME_RIFFS = RIFFS.filter((r) => r.tags.includes("game music")).map((r) => r.id);
 
+/** Count towards this week's challenge and award its XP once when complete. */
+function withWeekly(p: Progress, bump: Partial<Pick<WeekCounters, "arcade" | "lessons">> = {}): Progress {
+  const week = weekKey();
+  const cur = p.weekly?.[week] ?? { arcade: 0, lessons: 0, done: false };
+  const next: WeekCounters = { arcade: cur.arcade + (bump.arcade ?? 0), lessons: cur.lessons + (bump.lessons ?? 0), done: cur.done };
+  let xp = p.xp;
+  const def = weeklyChallenge(week);
+  if (!next.done && weeklyProgress(def, { ...p, weekly: { ...(p.weekly ?? {}), [week]: next } }, week) >= def.goal) {
+    next.done = true;
+    xp += WEEKLY_XP;
+  }
+  // keep the last 12 weeks only
+  const weekly = Object.fromEntries(Object.entries({ ...(p.weekly ?? {}), [week]: next }).sort(([a], [b]) => (a < b ? 1 : -1)).slice(0, 12));
+  return { ...p, xp, weekly };
+}
+
 function unlockAchievements(p: Progress): { achievements: Record<string, string>; fresh: string[] } {
   const bestStars = Object.fromEntries(Object.entries(p.best).map(([k, v]) => [k, v.stars]));
-  const earned = earnedAchievements({ ...p, bestStars, gameRiffIds: GAME_RIFFS });
+  const earned = earnedAchievements({ ...p, bestStars, gameRiffIds: GAME_RIFFS, concerts: Object.keys(p.concerts ?? {}).length, songsWritten: p.songsWritten ?? 0 });
   const fresh = earned.filter((k) => !p.achievements[k]);
   const now = new Date().toISOString();
   const achievements = { ...p.achievements };
@@ -321,7 +358,7 @@ function markLesson(lessons: Progress["lessons"], id: string, stars: number): Pr
 export function completeLesson(id: string, xp: number): { xpGained: number; newAchievements: string[]; levelBefore: number; levelAfter: number } {
   const before = progressStore.get();
   const first = !before.lessons?.[id];
-  let updated: Progress = { ...before, xp: before.xp + (first ? xp : 0), lessons: markLesson(before.lessons ?? {}, id, 3) };
+  let updated: Progress = withWeekly({ ...before, xp: before.xp + (first ? xp : 0), lessons: markLesson(before.lessons ?? {}, id, 3) }, { lessons: first ? 1 : 0 });
   const { achievements, fresh } = unlockAchievements(updated);
   updated = { ...updated, achievements };
   progressStore.set(updated);
@@ -347,7 +384,7 @@ export function recordArcade(key: string, r: { score: number; accuracy: number; 
     bestCombo: Math.max(prev?.bestCombo ?? 0, r.bestCombo),
     plays: (prev?.plays ?? 0) + 1,
   };
-  let updated: Progress = { ...before, xp: before.xp + r.xp, notesPlayed: before.notesPlayed + r.notes, arcade: { ...(before.arcade ?? {}), [key]: best } };
+  let updated: Progress = withWeekly({ ...before, xp: before.xp + r.xp, notesPlayed: before.notesPlayed + r.notes, arcade: { ...(before.arcade ?? {}), [key]: best } }, { arcade: 1 });
   const { achievements, fresh } = unlockAchievements(updated);
   updated = { ...updated, achievements };
   progressStore.set(updated);
@@ -366,6 +403,8 @@ export function resetProgress(): void {
   profileStore.set({
     avatar: ["bolt", "flame", "pick", "headphones"].includes(p.avatar) ? p.avatar : "bolt",
     finish: ["natural", "sunburst"].includes(p.finish) ? p.finish : "sunburst",
+    amp: "clean",
+    stage: "bedroom",
   });
   const d = dadStore.get();
   if (d.challenge) dadStore.set({ challenge: { ...d.challenge, completedAt: undefined } });
@@ -383,9 +422,42 @@ export function recordChordChanges(key: string, avgMs: number): boolean {
 /** Add practice time for today (called every few seconds while playing). */
 export function recordPractice(seconds: number): void {
   const day = dayKey();
+  const p = progressStore.get();
+  const practice = { ...p.practice, [day]: (p.practice[day] ?? 0) + seconds };
+  const updated = withWeekly({ ...p, practice, bestStreak: Math.max(p.bestStreak, currentStreak(practice, day)) });
+  const { achievements } = unlockAchievements(updated);
+  progressStore.set({ ...updated, achievements });
+}
+
+/** A finished concert at a venue. */
+export function recordConcert(venue: string, score: number, xp: number): { xpGained: number; newAchievements: string[]; levelBefore: number; levelAfter: number; newBest: boolean } {
+  const before = progressStore.get();
+  const prev = before.concerts?.[venue];
+  let updated: Progress = {
+    ...before,
+    xp: before.xp + xp,
+    concerts: { ...(before.concerts ?? {}), [venue]: { score: Math.max(prev?.score ?? 0, score), plays: (prev?.plays ?? 0) + 1, completedAt: prev?.completedAt ?? new Date().toISOString() } },
+  };
+  const { achievements, fresh } = unlockAchievements(updated);
+  updated = { ...updated, achievements };
+  progressStore.set(updated);
+  return { xpGained: xp, newAchievements: fresh, levelBefore: levelInfo(before.xp).level, levelAfter: levelInfo(updated.xp).level, newBest: !prev || score > prev.score };
+}
+
+/** A riff saved from Riff Maker. */
+export function recordSongWritten(): string[] {
+  const before = progressStore.get();
+  const updated = { ...before, songsWritten: (before.songsWritten ?? 0) + 1, xp: before.xp + 20 };
+  const { achievements, fresh } = unlockAchievements(updated);
+  progressStore.set({ ...updated, achievements });
+  return fresh;
+}
+
+/** Dad vs Me result. Nobody loses progress: it's a friendly tally. */
+export function recordDuel(winner: "player" | "dad" | "draw"): void {
   progressStore.set((p) => {
-    const practice = { ...p.practice, [day]: (p.practice[day] ?? 0) + seconds };
-    return { practice, bestStreak: Math.max(p.bestStreak, currentStreak(practice, day)) };
+    const d = p.duels ?? { player: 0, dad: 0, draws: 0 };
+    return { duels: { player: d.player + (winner === "player" ? 1 : 0), dad: d.dad + (winner === "dad" ? 1 : 0), draws: d.draws + (winner === "draw" ? 1 : 0) }, xp: p.xp + 15 };
   });
 }
 

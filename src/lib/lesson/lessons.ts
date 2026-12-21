@@ -4,12 +4,13 @@
  * scored exercise in the riff player. Content lives in src/content/lessons.
  */
 import { z } from "zod";
+import { CHORD_ID_LIST } from "../music/chords";
 
 const Pos = z.object({ string: z.number().int().min(1).max(6), fret: z.number().int().min(0).max(15).optional() });
 
 const Visual = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("guitar-parts") }),
-  z.object({ kind: z.literal("chord"), chord: z.enum(["Em", "Am", "E", "A", "D", "G", "C", "Fmini"]) }),
+  z.object({ kind: z.literal("chord"), chord: z.enum(CHORD_ID_LIST) }),
   z.object({ kind: z.literal("pick") }),
   z.object({
     kind: z.literal("fretboard"),
@@ -20,9 +21,18 @@ const Visual = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("tab"), notes: z.array(z.object({ string: z.number().int().min(1).max(6), fret: z.number().int().min(0).max(24) })).min(1).max(16) }),
 ]);
 
-const ChordIdSchema = z.enum(["Em", "Am", "E", "A", "D", "G", "C", "Fmini"]);
+const ChordIdSchema = z.enum(CHORD_ID_LIST);
 
 export const StepSchema = z.discriminatedUnion("type", [
+  z.object({
+    type: z.literal("rhythm"),
+    prompt: z.string().max(140),
+    patterns: z.array(z.enum(["quarters", "eighths", "campfire", "chuck", "gallop"])).min(1).max(4),
+    bars: z.number().int().min(1).max(8),
+    bpm: z.number().int().min(40).max(140),
+    chords: z.array(ChordIdSchema).max(8).optional(),
+    target: z.number().min(0.3).max(1).default(0.7),
+  }),
   z.object({ type: z.literal("chord"), chord: ChordIdSchema, mode: z.enum(["strings", "strum"]), prompt: z.string().max(140) }),
   z.object({ type: z.literal("changes"), chords: z.array(ChordIdSchema).min(2).max(4), rounds: z.number().int().min(1).max(8), prompt: z.string().max(140) }),
   z.object({ type: z.literal("info"), title: z.string().max(60), body: z.array(z.string().max(300)).min(1).max(5), visual: Visual.optional() }),

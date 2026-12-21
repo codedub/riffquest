@@ -1,0 +1,372 @@
+{
+  "id": 5,
+  "title": "The Rockstar",
+  "description": "Power chords, palm muting, hammer-ons, pull-offs, slides, the pentatonic scale and your first solo.",
+  "lessons": [
+    {
+      "id": "w5-power-chords",
+      "title": "Power chords",
+      "objective": "Play E5 and A5 power chords.",
+      "minutes": 5,
+      "xp": 45,
+      "steps": [
+        {
+          "type": "info",
+          "title": "The sound of rock",
+          "body": [
+            "A power chord is just two notes: a root and the note five steps up. It sounds big and strong, especially loud.",
+            "E5 is the open low E plus fret 2 on the A string. Only two strings!"
+          ],
+          "visual": {
+            "kind": "chord",
+            "chord": "E5"
+          }
+        },
+        {
+          "type": "chord",
+          "chord": "E5",
+          "mode": "strings",
+          "prompt": "Play E5 string by string"
+        },
+        {
+          "type": "info",
+          "title": "Move it across",
+          "body": [
+            "A5 is the same shape moved one string over: open A plus fret 2 on the D string.",
+            "Mute the low E by touching it lightly with the tip of your fretting finger."
+          ],
+          "visual": {
+            "kind": "chord",
+            "chord": "A5"
+          }
+        },
+        {
+          "type": "chord",
+          "chord": "A5",
+          "mode": "strum",
+          "prompt": "Strum A5"
+        }
+      ]
+    },
+    {
+      "id": "w5-power-moves",
+      "title": "Power moves",
+      "objective": "Switch power chords in rhythm.",
+      "minutes": 6,
+      "xp": 50,
+      "steps": [
+        {
+          "type": "info",
+          "title": "A movable shape",
+          "body": [
+            "G5 is the same two-finger shape slid up to fret 3: finger 1 on the low E, finger 3 on the A string, two frets higher.",
+            "Slide that shape anywhere and you get a new power chord."
+          ],
+          "visual": {
+            "kind": "chord",
+            "chord": "G5"
+          }
+        },
+        {
+          "type": "chord",
+          "chord": "G5",
+          "mode": "strings",
+          "prompt": "Play G5 string by string"
+        },
+        {
+          "type": "changes",
+          "chords": [
+            "E5",
+            "A5",
+            "D5"
+          ],
+          "rounds": 3,
+          "prompt": "Switch E5, A5 and D5"
+        },
+        {
+          "type": "rhythm",
+          "prompt": "Rock eighths: E5 then A5",
+          "patterns": [
+            "eighths"
+          ],
+          "bars": 4,
+          "bpm": 70,
+          "target": 0.65,
+          "chords": [
+            "E5",
+            "A5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w5-palm-mute",
+      "title": "Palm muting",
+      "objective": "Play chunky palm-muted notes.",
+      "minutes": 5,
+      "xp": 45,
+      "steps": [
+        {
+          "type": "info",
+          "title": "Rest your palm",
+          "body": [
+            "Rest the side of your picking hand on the strings right next to the bridge, then pick. The notes sound short and chunky.",
+            "Too far from the bridge and the note dies; too close and it rings normally. Find the sweet spot.",
+            "In tab, PM over a note means palm mute."
+          ]
+        },
+        {
+          "type": "checklist",
+          "title": "Find the sweet spot",
+          "items": [
+            "Pick the low E with no mute and listen",
+            "Rest your palm on the bridge and pick again",
+            "Move your palm a little towards the neck until it sounds chunky"
+          ]
+        },
+        {
+          "type": "exercise",
+          "prompt": "Play Chug Life. Keep the chugs muted.",
+          "riffId": "chug-life",
+          "mode": "wait",
+          "stars": 1
+        }
+      ]
+    },
+    {
+      "id": "w5-hammer-on",
+      "title": "Hammer-ons",
+      "objective": "Sound a note by hammering a finger down.",
+      "minutes": 5,
+      "xp": 45,
+      "steps": [
+        {
+          "type": "info",
+          "title": "No pick needed",
+          "body": [
+            "Pick a note, then slam a fingertip down on a higher fret of the same string. The new note sounds without picking.",
+            "In tab, h means hammer-on."
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "How do you play a note marked h?",
+          "options": [
+            "Hammer a finger down without picking",
+            "Pick it twice",
+            "Mute it"
+          ],
+          "answer": 0,
+          "explain": "A hammer-on sounds the note with your fretting finger alone."
+        },
+        {
+          "type": "exercise",
+          "prompt": "Play Hammer Time. Only pick the notes without h.",
+          "riffId": "hammer-time",
+          "mode": "wait",
+          "stars": 1
+        }
+      ]
+    },
+    {
+      "id": "w5-pull-off",
+      "title": "Pull-offs",
+      "objective": "Sound a lower note by flicking a finger off.",
+      "minutes": 5,
+      "xp": 45,
+      "steps": [
+        {
+          "type": "info",
+          "title": "The flick",
+          "body": [
+            "Pick a fretted note, then pull your finger off the string with a little sideways flick. The open string sounds underneath.",
+            "In tab, p means pull-off."
+          ]
+        },
+        {
+          "type": "exercise",
+          "prompt": "Play Pull-Off Pop.",
+          "riffId": "pull-off-pop",
+          "mode": "wait",
+          "stars": 1
+        }
+      ]
+    },
+    {
+      "id": "w5-slides",
+      "title": "Slides",
+      "objective": "Slide one finger to a new fret.",
+      "minutes": 5,
+      "xp": 45,
+      "steps": [
+        {
+          "type": "info",
+          "title": "Glide",
+          "body": [
+            "Pick a note, keep pressing, and slide the same finger along the string to the new fret. Only the first note is picked.",
+            "In tab, / means slide up."
+          ]
+        },
+        {
+          "type": "exercise",
+          "prompt": "Play Slide Rider.",
+          "riffId": "slide-rider",
+          "mode": "wait",
+          "stars": 1
+        }
+      ]
+    },
+    {
+      "id": "w5-pentatonic",
+      "title": "The pentatonic scale",
+      "objective": "Play the E minor pentatonic scale.",
+      "minutes": 6,
+      "xp": 50,
+      "steps": [
+        {
+          "type": "info",
+          "title": "Five notes that always work",
+          "body": [
+            "The minor pentatonic is a five-note scale. Rock and blues solos are mostly built from it.",
+            "In E minor, it's two notes on every string: open, then fret 2 or 3."
+          ],
+          "visual": {
+            "kind": "fretboard",
+            "markers": [
+              {
+                "string": 6,
+                "fret": 0,
+                "finger": 0
+              },
+              {
+                "string": 6,
+                "fret": 3,
+                "finger": 3
+              },
+              {
+                "string": 5,
+                "fret": 0,
+                "finger": 0
+              },
+              {
+                "string": 5,
+                "fret": 2,
+                "finger": 2
+              },
+              {
+                "string": 4,
+                "fret": 0,
+                "finger": 0
+              },
+              {
+                "string": 4,
+                "fret": 2,
+                "finger": 2
+              },
+              {
+                "string": 3,
+                "fret": 0,
+                "finger": 0
+              },
+              {
+                "string": 3,
+                "fret": 2,
+                "finger": 2
+              },
+              {
+                "string": 2,
+                "fret": 0,
+                "finger": 0
+              },
+              {
+                "string": 2,
+                "fret": 3,
+                "finger": 3
+              },
+              {
+                "string": 1,
+                "fret": 0,
+                "finger": 0
+              },
+              {
+                "string": 1,
+                "fret": 3,
+                "finger": 3
+              }
+            ],
+            "highlightStrings": [],
+            "noteNames": false
+          }
+        },
+        {
+          "type": "choice",
+          "question": "How many different notes are in a pentatonic scale?",
+          "options": [
+            "5",
+            "7",
+            "12"
+          ],
+          "answer": 0,
+          "explain": "Penta means five."
+        },
+        {
+          "type": "exercise",
+          "prompt": "Climb up and down the scale.",
+          "riffId": "pentatonic-climb",
+          "mode": "wait",
+          "stars": 1
+        }
+      ]
+    },
+    {
+      "id": "w5-first-solo",
+      "title": "Your first solo",
+      "objective": "Play a short solo in time.",
+      "minutes": 6,
+      "xp": 55,
+      "steps": [
+        {
+          "type": "info",
+          "title": "Spotlight on",
+          "body": [
+            "A solo is a melody the guitar plays on its own. This one uses only pentatonic notes on the thin strings.",
+            "Start in Wait for Me. When it's comfortable, the lesson asks for Play Along."
+          ]
+        },
+        {
+          "type": "exercise",
+          "prompt": "Play First Solo in Play Along.",
+          "riffId": "first-solo",
+          "mode": "playalong",
+          "stars": 1,
+          "bpm": 66
+        }
+      ]
+    },
+    {
+      "id": "w5-boss-rock-anthem",
+      "title": "Boss: Rock Anthem",
+      "objective": "Play a full rock riff with every World 5 technique.",
+      "minutes": 8,
+      "xp": 90,
+      "boss": true,
+      "steps": [
+        {
+          "type": "info",
+          "title": "The stadium is full",
+          "body": [
+            "Rock Anthem uses palm mutes, hammer-ons and slides. Beat it to become a Rockstar.",
+            "Practise each section first if you need to. Two stars wins."
+          ]
+        },
+        {
+          "type": "exercise",
+          "prompt": "Play Rock Anthem and get two stars.",
+          "riffId": "rock-anthem",
+          "mode": "wait",
+          "stars": 2
+        }
+      ]
+    }
+  ]
+}

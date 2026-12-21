@@ -16,7 +16,7 @@ export async function GET() {
     }
   }
   return NextResponse.json(
-    { status: database === "error" ? "degraded" : "ok", app: "riffquest", version: process.env.APP_VERSION ?? "0.5.0", database, time: new Date().toISOString() },
+    { status: database === "error" ? "degraded" : "ok", app: "riffquest", version: process.env.APP_VERSION ?? "1.0.0", database, time: new Date().toISOString() },
     { status: database === "error" ? 503 : 200, headers: { "Cache-Control": "no-store" } },
   );
 }

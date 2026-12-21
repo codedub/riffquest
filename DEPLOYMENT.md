@@ -100,6 +100,18 @@ The script pulls, rebuilds, restarts and checks health. If the health check fail
 
 **Roll back:** `git log --oneline` → `git checkout <previous-commit>` → `docker compose up -d --build` → `git checkout main` once fixed.
 
+## Optional AI coach (off by default)
+
+The coach costs money per tip on your Anthropic account, so it stays off unless you set it up. To turn it on, add these to `/opt/riffquest/.env`, then run `sh scripts/deploy.sh`:
+
+```
+COACH_ENABLED=true
+ANTHROPIC_API_KEY=<your key>
+COACH_DAILY_LIMIT=20
+```
+
+Then switch it on in Dad Mode → Insights. Only practice numbers are sent (level, minutes, accuracy by technique, next lesson title); no name, audio or messages. To turn it off again, set `COACH_ENABLED=false` or switch it off in Dad Mode.
+
 ## Logs and health
 
 - `docker compose logs -f riffquest` (rotated at 10 MB × 3)

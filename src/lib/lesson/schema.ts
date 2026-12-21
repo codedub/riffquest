@@ -16,6 +16,11 @@ export const NoteEventSchema = z.object({
   beats: z.number().positive().max(16),
   /** Suggested fretting finger: 0 = open, 1 index … 4 little finger. */
   finger: z.number().int().min(0).max(4).optional(),
+  /**
+   * How the note is sounded: h = hammer-on, p = pull-off, s = slide into it
+   * (all without picking, from the previous note), pm = palm-muted pick.
+   */
+  technique: z.enum(["h", "p", "s", "pm"]).optional(),
 });
 
 export const RestEventSchema = z.object({

@@ -40,7 +40,7 @@ describe("chord check (simulated strums)", () => {
     });
   }
   it("rejects the wrong chord", () => {
-    const pairs: [ChordId, ChordId][] = [["C", "Em"], ["G", "Am"], ["D", "E"], ["Em", "A"], ["Am", "D"]];
+    const pairs: [ChordId, ChordId][] = [["C", "Em"], ["G", "Am"], ["D", "E"], ["Em", "A"], ["Am", "D"], ["E5", "A5"], ["G5", "D5"], ["Dm", "D"]];
     for (const [played, target] of pairs) {
       const v = judgeChord(chromaFromSignal(windowAfterStrum(strum(played)), SR), target);
       expect(v.pass, `${played} played, ${target} expected`).toBe(false);

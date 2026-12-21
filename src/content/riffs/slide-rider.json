@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "id": "slide-rider",
+  "title": "Slide Rider",
+  "artist": "RiffQuest Original",
+  "licence": "original",
+  "description": "Glide up the neck without lifting your finger. Slides make the guitar sing.",
+  "difficulty": 3,
+  "techniques": [
+    "slide"
+  ],
+  "tags": [
+    "original",
+    "rock"
+  ],
+  "tempo": {
+    "default": 66,
+    "min": 40,
+    "max": 120,
+    "challenge": 96
+  },
+  "instructions": [
+    "/ means slide: keep pressing and move the same finger to the new fret.",
+    "Only pick the first note; the slide makes the second.",
+    "Keep the pressure on all the way so the note doesn't die."
+  ],
+  "tips": [
+    "Look at the target fret before you slide.",
+    "Lighten the pressure slightly while moving, then press firmly on arrival."
+  ],
+  "sections": [
+    {
+      "id": "ride",
+      "name": "Ride",
+      "repeat": 2,
+      "events": [
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 2,
+          "beats": 1,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 4,
+          "beats": 1,
+          "finger": 2,
+          "technique": "s"
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 0,
+          "beats": 1,
+          "finger": 0
+        }
+      ]
+    },
+    {
+      "id": "climb",
+      "name": "Climb",
+      "repeat": 2,
+      "events": [
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 3,
+          "beats": 1,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 5,
+          "beats": 1,
+          "finger": 3,
+          "technique": "s"
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 3,
+          "beats": 0.5,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 0,
+          "beats": 1,
+          "finger": 0
+        }
+      ]
+    }
+  ]
+}

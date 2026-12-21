@@ -53,14 +53,25 @@
 - [x] World 3 "The Chord Hero": 10 lessons + Campfire boss; Chord lab page; "Chord Hero" trophy
 - [x] 135 unit tests, 15 browser tests
 
+## Done (version 1.0)
+
+- [x] Strum detector on a low-passed band, high beat ticks it can't hear, synth drums, bass and amps in the audio engine
+- [x] Strumming patterns, rhythm rounds, `rhythm` lesson step with strum lane and on-screen strum button
+- [x] World 4 "The Rhythm Machine" (8 lessons, Drum-Off boss), World 5 "The Rockstar" (9 lessons, Rock Anthem boss), World 6 "The Guitar Legend" (8 lessons, Legend of the Neck boss)
+- [x] Chords: D minor, full F barre, E5, A5, D5, G5; diagrams with barres and higher positions; chord rivals grouped by kind
+- [x] Riff techniques (h, p, slide, PM) in the schema and tab; 11 new riffs incl. Greensleeves in 3/4
+- [x] Arcade: GameShell, String Defender, Fret Finder, Echo Challenge, Chord Rush, Rhythm Hero
+- [x] Jam Room with co-op view; Dad vs Me; concerts at six venues; Riff Maker and "My riffs"
+- [x] Daily plan with spaced review, weekly challenges, Dad insights, Studio (amps and stages), 6 more achievements
+- [x] Offline service worker; optional AI coach (off by default)
+- [x] 172 unit tests, 27 browser tests
+
 ## Next
 
 - [ ] Run docs/REAL_GUITAR_TEST.md on iPad, phone and laptop; record results in this file
-- [ ] Tune gate, onset ratio and stability frames from real-guitar results
-- [x] Deployment target: riffquest.craicfactory.com on the craicfactory.com VPS, behind Craic Factory's Caddy via the shared `edge` network
-- [ ] Merge `caddy-extra-sites` in craic-factory, add DNS record, install on the VPS (DEPLOYMENT.md)
-- [ ] First Docker image build on the VPS (not possible in the dev sandbox)
-- [ ] Phase 2 step 1: PostgreSQL, Prisma schema, auth, roles
+- [ ] Tune note gate, onset ratio, strum gate and chord thresholds from real-guitar results
+- [ ] Per-user accounts (parent password, child PIN), if wanted
+- [ ] MusicXML import for arrangements Dad is allowed to use
 
 ## Real-guitar test log
 

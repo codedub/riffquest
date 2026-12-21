@@ -93,6 +93,7 @@ export function WorldMap() {
         );
       })}
 
+      {UPCOMING_WORLDS.length > 0 && (
       <section aria-labelledby="coming" className="mt-4">
         <h2 id="coming" className="display text-3xl text-bone">
           Coming next
@@ -107,6 +108,7 @@ export function WorldMap() {
           ))}
         </ul>
       </section>
+      )}
     </div>
   );
 }

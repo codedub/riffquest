@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "id": "hammer-time",
+  "title": "Hammer Time",
+  "artist": "RiffQuest Original",
+  "licence": "original",
+  "description": "Pick once, then hammer a finger down to play the next note without picking. Bouncy and fun.",
+  "difficulty": 2,
+  "techniques": [
+    "hammer-on"
+  ],
+  "tags": [
+    "original",
+    "rock"
+  ],
+  "tempo": {
+    "default": 70,
+    "min": 40,
+    "max": 130,
+    "challenge": 100
+  },
+  "instructions": [
+    "Notes marked h are hammer-ons: don't pick them.",
+    "Pick the open string, then slam the fingertip down on fret 2 or 3 so it keeps ringing.",
+    "Hammer hard and close to the fret wire."
+  ],
+  "tips": [
+    "If the hammered note is too quiet, hit the string faster rather than harder.",
+    "Wait for Me listens for the change in pitch, so you don't need to pick again."
+  ],
+  "sections": [
+    {
+      "id": "bounce",
+      "name": "Bounce",
+      "repeat": 2,
+      "events": [
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 2,
+          "technique": "h"
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 2,
+          "technique": "h"
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 2,
+          "technique": "h"
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 3,
+          "beats": 0.5,
+          "finger": 3,
+          "technique": "h"
+        }
+      ]
+    },
+    {
+      "id": "land",
+      "name": "Land",
+      "repeat": 1,
+      "events": [
+        {
+          "type": "note",
+          "string": 4,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 4,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 2,
+          "technique": "h"
+        },
+        {
+          "type": "note",
+          "string": 4,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 4,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 2,
+          "technique": "h"
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 0,
+          "beats": 1,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 1,
+          "finger": 0
+        }
+      ]
+    }
+  ]
+}

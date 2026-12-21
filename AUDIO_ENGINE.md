@@ -115,3 +115,19 @@ Still to verify on hardware:
 ## 10. Privacy
 
 Samples exist only in a 2048-sample buffer that is overwritten every 10 ms. Nothing is recorded, stored or transmitted. There is no code path that uploads audio.
+
+## Strum timing (rhythm exercises)
+
+World 4 and Rhythm Hero score *when* you strum, not which notes. The microphone signal is also fed through a 600 Hz low-pass filter into a small analyser. `StrumDetector` (in `tracker.ts`) marks a strum when the low-band level passes the gate after a quiet spell, or rises 30% above the loudest level of the previous 25–120 ms. A 90 ms refractory period stops one strum counting twice, and hysteresis (on at 1.5× the gate, off at 0.5×) stops a ringing chord re-triggering as it decays. The gate is 60% of the note gate, so the Sound check calibration sets it too.
+
+The app's beat ticks are short noise bursts above 5 kHz, so they barely reach the low band and are not mistaken for strums (unit-tested with ticks mixed over strums). The Jam Room and Rhythm Hero only play kick and snare when headphones are switched on in Sound check; through speakers they use hi-hats only.
+
+Strums are matched to the pattern with the Play Along timing windows (perfect 50 ms, great 100 ms, good 160 ms, outer 230 ms) after latency compensation. Detection is a little late on simulated strums (about 40–50 ms, a constant offset); timing calibration in Sound check removes it. An on-screen strum button works without a microphone.
+
+## Techniques
+
+Hammer-ons, pull-offs and slides change pitch without a new pick attack. The tracker reports these as `legato` events, which complete the current note in Wait for Me but never count as mistakes, and count as hits in Play Along. Tab shows `h`, `p`, `/` and `PM` above the note. Palm-muted notes are short and quieter; they are detected as normal notes when they reach the gate.
+
+## Power and barre chords
+
+Power chords (E5, A5, D5, G5) have only two pitch classes. Because they are a subset of the major and minor shapes, the strum check compares a power chord only against other power chords, and open chords only against open and barre chords. Two shapes with the same notes (easy F and full F) are never rivals.

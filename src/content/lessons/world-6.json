@@ -1,0 +1,266 @@
+{
+  "id": 6,
+  "title": "The Guitar Legend",
+  "description": "Fingerpicking, the full F barre chord, a classic folk tune, improvising and writing your own riffs.",
+  "lessons": [
+    {
+      "id": "w6-fingerpicking",
+      "title": "Fingerpicking",
+      "objective": "Pick chord notes with your thumb and fingers.",
+      "minutes": 6,
+      "xp": 50,
+      "steps": [
+        {
+          "type": "info",
+          "title": "Put the pick down",
+          "body": [
+            "Fingerpicking uses your thumb and fingers instead of a pick. Your thumb plays the three thick strings; your first, middle and ring fingers play G, B and high e.",
+            "Hold the chord shape and pick its notes one at a time. This is called an arpeggio."
+          ]
+        },
+        {
+          "type": "checklist",
+          "title": "Get your picking hand ready",
+          "items": [
+            "Rest your thumb on the low E string",
+            "Put your first finger on G, middle on B, ring on high e",
+            "Pluck each one gently and let them ring"
+          ]
+        },
+        {
+          "type": "exercise",
+          "prompt": "Fingerpick E minor and A minor.",
+          "riffId": "fingerpick-em",
+          "mode": "wait",
+          "stars": 1
+        }
+      ]
+    },
+    {
+      "id": "w6-arpeggios",
+      "title": "Arpeggio ride",
+      "objective": "Fingerpick through four chords.",
+      "minutes": 7,
+      "xp": 55,
+      "steps": [
+        {
+          "type": "info",
+          "title": "Four chords, one note at a time",
+          "body": [
+            "C, A minor, G and E minor, picked one note at a time. Start each bar with your thumb on the chord's lowest note."
+          ]
+        },
+        {
+          "type": "changes",
+          "chords": [
+            "C",
+            "Am",
+            "G",
+            "Em"
+          ],
+          "rounds": 2,
+          "prompt": "Warm up the changes"
+        },
+        {
+          "type": "exercise",
+          "prompt": "Play Arpeggio Ride.",
+          "riffId": "arpeggio-ride",
+          "mode": "wait",
+          "stars": 1
+        }
+      ]
+    },
+    {
+      "id": "w6-greensleeves",
+      "title": "Greensleeves",
+      "objective": "Play a classic tune in 3/4 time.",
+      "minutes": 7,
+      "xp": 55,
+      "steps": [
+        {
+          "type": "info",
+          "title": "Count to three",
+          "body": [
+            "Greensleeves is over 400 years old. It has three beats in a bar, like a waltz: 1-2-3, 1-2-3.",
+            "Long-short pairs (dotted rhythms) give it a gentle swing."
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "How many beats are in a bar of Greensleeves?",
+          "options": [
+            "3",
+            "4",
+            "6"
+          ],
+          "answer": 0,
+          "explain": "It's in 3/4: three beats per bar."
+        },
+        {
+          "type": "exercise",
+          "prompt": "Play Greensleeves.",
+          "riffId": "greensleeves",
+          "mode": "wait",
+          "stars": 1
+        }
+      ]
+    },
+    {
+      "id": "w6-barre-f",
+      "title": "The full F chord",
+      "objective": "Play an F barre chord.",
+      "minutes": 7,
+      "xp": 60,
+      "steps": [
+        {
+          "type": "info",
+          "title": "The barre",
+          "body": [
+            "In a barre chord your first finger lies flat across all six strings. The full F is famous for being tricky, so be patient: it takes weeks for most players.",
+            "Roll your first finger slightly onto its bony edge and keep your thumb low behind the neck."
+          ],
+          "visual": {
+            "kind": "chord",
+            "chord": "F"
+          }
+        },
+        {
+          "type": "checklist",
+          "title": "Barre tips",
+          "items": [
+            "Press close to the fret wire",
+            "Roll your first finger slightly onto its side",
+            "Pull back gently with your whole arm, don't just squeeze"
+          ]
+        },
+        {
+          "type": "chord",
+          "chord": "F",
+          "mode": "strings",
+          "prompt": "Play F string by string"
+        }
+      ]
+    },
+    {
+      "id": "w6-barre-changes",
+      "title": "Barre changes",
+      "objective": "Switch between F and open chords.",
+      "minutes": 6,
+      "xp": 55,
+      "steps": [
+        {
+          "type": "info",
+          "title": "Into and out of F",
+          "body": [
+            "C to F and back is in loads of songs. Keep your first finger near the strings between changes."
+          ]
+        },
+        {
+          "type": "changes",
+          "chords": [
+            "C",
+            "F"
+          ],
+          "rounds": 4,
+          "prompt": "Switch C and F"
+        },
+        {
+          "type": "rhythm",
+          "prompt": "Down-up: C, F, G, C",
+          "patterns": [
+            "eighths"
+          ],
+          "bars": 4,
+          "bpm": 60,
+          "target": 0.6,
+          "chords": [
+            "C",
+            "F",
+            "G",
+            "C"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w6-improvise",
+      "title": "Make it up",
+      "objective": "Improvise a solo over a backing band.",
+      "minutes": 6,
+      "xp": 55,
+      "steps": [
+        {
+          "type": "info",
+          "title": "Improvising",
+          "body": [
+            "Improvising means making up music as you go. Use the E minor pentatonic notes from World 5: any of them will sound good over the band.",
+            "There's no wrong answer. Try short ideas, repeat ones you like and leave gaps."
+          ]
+        },
+        {
+          "type": "checklist",
+          "title": "Jam session",
+          "items": [
+            "Open the Jam Room from the home screen",
+            "Choose the Rock style in E minor",
+            "Press Start band and play pentatonic notes for at least a minute",
+            "Try a hammer-on and a slide in your solo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w6-write-a-riff",
+      "title": "Write your own riff",
+      "objective": "Create and save a riff of your own.",
+      "minutes": 6,
+      "xp": 55,
+      "steps": [
+        {
+          "type": "info",
+          "title": "You're the songwriter now",
+          "body": [
+            "Every riff in this app was made up by someone. Now it's your turn.",
+            "Open Riff Maker, tap notes on the fretboard and listen back. Keep the ones that sound good."
+          ]
+        },
+        {
+          "type": "checklist",
+          "title": "Make a riff",
+          "items": [
+            "Open Riff Maker from the home screen",
+            "Add at least eight notes",
+            "Play it back and change anything you don't like",
+            "Give it a name and save it",
+            "Play your riff with the microphone"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w6-boss-legend",
+      "title": "Boss: Legend of the Neck",
+      "objective": "Play the final boss piece with fingerpicking and a slide.",
+      "minutes": 10,
+      "xp": 100,
+      "boss": true,
+      "steps": [
+        {
+          "type": "info",
+          "title": "The final boss",
+          "body": [
+            "Everything comes together: fingerpicked chords, a singing melody and a slide.",
+            "Beat it with two stars to become a Guitar Legend."
+          ]
+        },
+        {
+          "type": "exercise",
+          "prompt": "Play Legend of the Neck and get two stars.",
+          "riffId": "legend-of-the-neck",
+          "mode": "wait",
+          "stars": 2
+        }
+      ]
+    }
+  ]
+}

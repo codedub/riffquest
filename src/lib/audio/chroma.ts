@@ -103,10 +103,23 @@ export const MARGIN = 0.03;
  * Pass if the strum matches the target well and no other chord in the
  * candidate set matches clearly better.
  */
-export function judgeChord(chroma: Float64Array, target: ChordId, candidates: ChordId[] = Object.keys(CHORDS) as ChordId[]): ChordVerdict {
+/**
+ * Default rivals: chords of the same kind. A power chord is a subset of the
+ * major and minor shapes, so comparing across kinds would punish a good strum.
+ */
+export function defaultCandidates(target: ChordId): ChordId[] {
+  const g = CHORDS[target].group ?? "open";
+  return (Object.keys(CHORDS) as ChordId[]).filter((c) => {
+    const cg = CHORDS[c].group ?? "open";
+    return g === "power" ? cg === "power" : cg !== "power";
+  });
+}
+
+export function judgeChord(chroma: Float64Array, target: ChordId, candidates: ChordId[] = defaultCandidates(target)): ChordVerdict {
   let best: ChordId = target;
   let bestSim = -1;
   for (const c of new Set([...candidates, target])) {
+    if (c !== target && CHORDS[c].pcs.length === CHORDS[target].pcs.length && CHORDS[c].pcs.every((p) => CHORDS[target].pcs.includes(p))) continue; // same notes, other shape
     const sim = cosine(chroma, template(c));
     if (sim > bestSim) {
       bestSim = sim;

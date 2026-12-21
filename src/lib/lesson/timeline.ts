@@ -13,6 +13,7 @@ export interface TimedNote {
   sectionId: string;
   /** Pass number within a repeated section (0-based). */
   pass: number;
+  technique?: "h" | "p" | "s" | "pm";
 }
 
 export interface Timeline {
@@ -53,6 +54,7 @@ export function buildTimeline(riff: Riff, sectionId?: string): Timeline {
             beats: ev.beats,
             sectionId: section.id,
             pass,
+            ...(ev.technique ? { technique: ev.technique } : {}),
           });
         }
         beat += ev.beats;

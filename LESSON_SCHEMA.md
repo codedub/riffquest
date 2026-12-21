@@ -32,7 +32,9 @@ Content lives in JSON files under `src/content/riffs/`, separate from applicatio
 
 **Section:** `{ id, name, repeat (1–16, default 1), events: Event[] }`
 
-**Event:** `{ "type": "note", string, fret, beats, finger? }` or `{ "type": "rest", beats }`
+**Event:** `{ "type": "note", string, fret, beats, finger?, technique? }` or `{ "type": "rest", beats }`
+
+`technique` (optional): `h` hammer-on, `p` pull-off, `s` slide into the note, `pm` palm mute. Shown above the note in tab. Hammer-ons, pull-offs and slides are completed by the detector's legato events, so they don't need picking.
 
 ## Example
 
@@ -74,9 +76,7 @@ Dad Mode → Riff editor writes exactly this format. Custom riff ids start with 
 
 ## Planned extensions (version 2)
 
-- `chord` events (`{ type: "chord", shape: "Em", strum: "down" | "up", beats }`) and strum patterns.
-- `technique` markers on notes (hammer-on, pull-off, slide, palm mute).
-- Lesson wrapper with objective, demonstration steps, exercise list and optional harder challenge.
+- `chord` events inside riffs (strumming is covered by the lesson `rhythm` step for now).
 - MusicXML and Guitar Pro import where the file is authorised; export to MusicXML.
 
 Older versions will be migrated on load, so saved custom content keeps working.
@@ -95,8 +95,13 @@ Worlds live in `src/content/lessons/world-N.json` and are validated by `src/lib/
 | `tap` | `prompt`, `target {string, fret?}`, `hint` | The right string (and fret) is tapped on the fretboard |
 | `play` | `prompt`, `target {string, fret}`, `finger?`, `hint` | The microphone hears that note, or "I played it" without a mic |
 | `tuner` | `prompt` | All six strings tuned in the tuner, or "My guitar is tuned" |
+| `chord` | `chord`, `mode` (`strings`/`strum`), `prompt` | Every string heard, or the strum recognised, or self-check |
+| `changes` | `chords[]` (2–4), `rounds`, `prompt` | All changes strummed; average change time recorded |
+| `rhythm` | `prompt`, `patterns[]` (`quarters`, `eighths`, `campfire`, `chuck`, `gallop`; one per bar, repeating), `bars` (1–8), `bpm`, `chords[]?` (one per bar), `target` (0.3–1, default 0.7) | A run gets at least `target` of the strums on time (microphone or strum button) |
 | `exercise` | `prompt`, `riffId`, `section?`, `mode` (`wait`/`playalong`), `stars`, `bpm?` | The riff player run earns the stars. Must be the last step |
 
-Visuals: `guitar-parts`, `pick`, `fretboard { markers[], highlightStrings[], noteNames }`, `tab { notes[] }`.
+Chord ids: `Em Am E A D G C Fmini Dm F E5 A5 D5 G5`.
 
-Lessons unlock in order. Choosing "Seven Nation Army on one string" at setup, or "Unlock all lessons" in Dad Mode, opens the whole world.
+Visuals: `guitar-parts`, `pick`, `chord { chord }`, `fretboard { markers[], highlightStrings[], noteNames }`, `tab { notes[] }`.
+
+Lessons unlock in order, and each world opens when the previous world's boss is beaten. Choosing "Seven Nation Army on one string" at setup, or "Unlock all lessons" in Dad Mode, opens the whole world.

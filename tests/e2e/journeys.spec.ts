@@ -193,6 +193,7 @@ test.describe("Arcade (simulated microphone)", () => {
     page.on("pageerror", (e) => errors.push(e.message));
     await page.goto("/");
     await page.getByTestId("arcade-card").click();
+    await page.getByRole("link", { name: /Play Riff Runner/ }).click();
     await expect(page).toHaveURL(/riff-runner/);
     await page.getByRole("button", { name: "Turn on the microphone" }).click();
     await page.getByRole("radio", { name: "Practice" }).click();
@@ -284,7 +285,7 @@ test.describe("Chords and fresh start", () => {
     await expect(page.getByTestId("changes-done")).toContainText("average");
 
     await page.goto("/chords");
-    await expect(page.getByRole("img", { name: /chord diagram/ })).toHaveCount(9);
+    await expect(page.getByRole("img", { name: /chord diagram/ })).toHaveCount(15);
     await ctx.close();
   });
 

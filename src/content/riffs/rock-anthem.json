@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "id": "rock-anthem",
+  "title": "Rock Anthem",
+  "artist": "RiffQuest Original",
+  "licence": "original",
+  "description": "Palm mutes, hammer-ons and slides in one big stadium riff. The World 5 boss.",
+  "difficulty": 4,
+  "techniques": [
+    "palm muting",
+    "hammer-on",
+    "slide",
+    "eighth notes"
+  ],
+  "tags": [
+    "original",
+    "rock"
+  ],
+  "tempo": {
+    "default": 80,
+    "min": 50,
+    "max": 150,
+    "challenge": 120
+  },
+  "instructions": [
+    "Verse: palm-muted chugs with a hammer-on at the end of each bar.",
+    "Chorus: slide up the low E with finger 3, then the A string.",
+    "Outro: four chugs and a big open E to finish."
+  ],
+  "tips": [
+    "Practise each section on its own first.",
+    "Hold the last note and wave at the crowd."
+  ],
+  "sections": [
+    {
+      "id": "verse",
+      "name": "Verse",
+      "repeat": 2,
+      "events": [
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0,
+          "technique": "pm"
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0,
+          "technique": "pm"
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0,
+          "technique": "pm"
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0,
+          "technique": "pm"
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 3,
+          "beats": 0.5,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0,
+          "technique": "pm"
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 2,
+          "technique": "h"
+        }
+      ]
+    },
+    {
+      "id": "chorus",
+      "name": "Chorus",
+      "repeat": 2,
+      "events": [
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 3,
+          "beats": 0.5,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 5,
+          "beats": 0.5,
+          "finger": 3,
+          "technique": "s"
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 3,
+          "beats": 0.5,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 2,
+          "beats": 1,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 2,
+          "technique": "h"
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "name": "Outro",
+      "repeat": 1,
+      "events": [
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0,
+          "technique": "pm"
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0,
+          "technique": "pm"
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0,
+          "technique": "pm"
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0,
+          "technique": "pm"
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 2,
+          "finger": 0
+        }
+      ]
+    }
+  ]
+}

@@ -117,7 +117,7 @@ export function Toggle({
         className={`focus-ring relative mt-0.5 h-8 w-14 shrink-0 rounded-full transition-colors ${checked ? "bg-neon" : "bg-amp-600"}`}
       >
         <span
-          className={`absolute top-1 h-6 w-6 rounded-full bg-bone shadow transition-transform ${checked ? "translate-x-7" : "translate-x-1"}`}
+          className={`absolute left-0 top-1 h-6 w-6 rounded-full bg-bone shadow transition-transform ${checked ? "translate-x-7" : "translate-x-1"}`}
         />
       </button>
     </div>

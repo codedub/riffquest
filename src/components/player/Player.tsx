@@ -22,7 +22,7 @@ import { Results } from "./Results";
 import { findLesson } from "@/content/lessons";
 import { exerciseOf, type ExerciseStep, type Lesson } from "@/lib/lesson/lessons";
 
-type Mode = "wait" | "playalong" | "practice";
+export type Mode = "wait" | "playalong" | "practice";
 type Phase = "ready" | "demo" | "countin" | "playing" | "results";
 
 interface Feedback {
@@ -37,16 +37,30 @@ const MODE_INFO: Record<Mode, string> = {
   practice: "No score. Loop the riff or one section as many times as you like.",
 };
 
-export function Player({ riff }: { riff: Riff }) {
+/**
+ * When `external` is set (Dad vs Me, concerts) the run is not recorded here:
+ * the result goes to `onResult` and the usual results card is not shown.
+ */
+export interface ExternalRun {
+  onResult: (r: RunResult) => void;
+  mode?: Mode;
+  bpm?: number;
+  /** Shown above the player, e.g. "Eoin's turn". */
+  banner?: string;
+}
+
+export function Player({ riff, external }: { riff: Riff; external?: ExternalRun }) {
   const settings = useSettings();
   const progress = useProgress();
   const mic = useMicState();
   const tuning = TUNINGS[riff.tuning];
   const allowOctave = !settings.strictOctave;
 
-  const [mode, setMode] = useState<Mode>("wait");
+  const [mode, setMode] = useState<Mode>(external?.mode ?? "wait");
   const [section, setSection] = useState<string>("all");
-  const [bpm, setBpm] = useState(riff.tempo.default);
+  const [bpm, setBpm] = useState(external?.bpm ?? riff.tempo.default);
+  const externalRef = useRef(external);
+  externalRef.current = external;
   const [phase, setPhase] = useState<Phase>("ready");
   const [states, setStates] = useState<NoteState[]>([]);
   const [current, setCurrent] = useState(0);
@@ -156,6 +170,10 @@ export function Player({ riff }: { riff: Riff }) {
       setResult(r);
       setPhase("results");
       if (settings.soundEffects) getAudioEngine().playSfx("complete");
+      if (externalRef.current) {
+        externalRef.current.onResult(r);
+        return;
+      }
       const challengeTempo = Boolean(riff.tempo.challenge && r.bpm >= riff.tempo.challenge);
       setOutcome(
         recordRun(
@@ -472,6 +490,12 @@ export function Player({ riff }: { riff: Riff }) {
         )}
       </header>
 
+      {external?.banner && (
+        <p className="rounded-xl border border-blaze/40 bg-blaze/10 px-4 py-3 text-lg font-semibold text-bone" data-testid="external-banner">
+          {external.banner}
+        </p>
+      )}
+
       {lessonCtx && (
         <div className="flex flex-wrap items-center gap-3 rounded-xl border border-neon/30 bg-neon/10 px-4 py-3" data-testid="lesson-banner">
           <span className="flex-1 text-bone">
@@ -710,7 +734,7 @@ export function Player({ riff }: { riff: Riff }) {
       </section>
 
       <AnimatePresence>
-        {phase === "results" && result && (
+        {phase === "results" && result && !external && (
           <Results
             result={result}
             outcome={outcome}

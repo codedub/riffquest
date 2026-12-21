@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "id": "first-solo",
+  "title": "First Solo",
+  "artist": "RiffQuest Original",
+  "licence": "original",
+  "description": "A short solo built from the pentatonic scale. Step forward, the spotlight is yours.",
+  "difficulty": 3,
+  "techniques": [
+    "scale",
+    "lead guitar"
+  ],
+  "tags": [
+    "original",
+    "rock"
+  ],
+  "tempo": {
+    "default": 76,
+    "min": 45,
+    "max": 140,
+    "challenge": 110
+  },
+  "instructions": [
+    "Every note comes from the E minor pentatonic scale.",
+    "Stay on the thin strings: G, B and high e.",
+    "Let the long notes ring out."
+  ],
+  "tips": [
+    "Learn it in Wait for Me, then try Play Along.",
+    "Once it's in your fingers, change a few notes and make it yours."
+  ],
+  "sections": [
+    {
+      "id": "call",
+      "name": "Call",
+      "repeat": 1,
+      "events": [
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 3,
+          "beats": 1,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 0,
+          "beats": 1,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 2,
+          "beats": 1,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 0,
+          "beats": 1,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 3,
+          "beats": 0.5,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 2,
+          "beats": 2,
+          "finger": 2
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "name": "Answer",
+      "repeat": 1,
+      "events": [
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 0,
+          "beats": 1,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 3,
+          "beats": 1,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 3,
+          "beats": 0.5,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 0,
+          "beats": 1,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 4,
+          "fret": 2,
+          "beats": 1,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 2,
+          "finger": 0
+        }
+      ]
+    }
+  ]
+}

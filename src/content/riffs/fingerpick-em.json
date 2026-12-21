@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "id": "fingerpick-em",
+  "title": "Fingerpicking Em and Am",
+  "artist": "RiffQuest Original",
+  "licence": "original",
+  "description": "Pick the notes of a chord one at a time with your fingers. Soft and pretty.",
+  "difficulty": 2,
+  "techniques": [
+    "fingerpicking",
+    "arpeggio"
+  ],
+  "tags": [
+    "original",
+    "fingerstyle"
+  ],
+  "tempo": {
+    "default": 66,
+    "min": 40,
+    "max": 120,
+    "challenge": 96
+  },
+  "instructions": [
+    "Hold the chord shape the whole bar.",
+    "Thumb plays the thick strings, fingers play G, B and high e.",
+    "Let every note ring into the next."
+  ],
+  "tips": [
+    "p is your thumb, i your first finger, m your middle, a your ring.",
+    "Keep your thumb slightly ahead of your fingers."
+  ],
+  "sections": [
+    {
+      "id": "em",
+      "name": "E minor",
+      "repeat": 1,
+      "events": [
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 4,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        }
+      ]
+    },
+    {
+      "id": "am",
+      "name": "A minor",
+      "repeat": 1,
+      "events": [
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 1,
+          "beats": 0.5,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 1,
+          "beats": 0.5,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 4,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 3
+        }
+      ]
+    }
+  ]
+}

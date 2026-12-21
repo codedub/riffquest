@@ -231,3 +231,70 @@ export function noiseFloorFromSamples(levels: number[]): number {
   const sorted = [...levels].sort((a, b) => a - b);
   return sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * 0.9))];
 }
+
+/**
+ * Strum onset detector for rhythm exercises. It runs on a low-passed copy of
+ * the microphone (below ~600 Hz), where guitar strums are strong and the app's
+ * own high-pitched beat ticks are absent, so the player's strums are counted
+ * but the metronome coming out of the speaker is not.
+ */
+export class StrumDetector {
+  private history: { time: number; rms: number }[] = [];
+  private lastOnset = -Infinity;
+  private wasActive = false;
+  /**
+   * An onset is a level that clearly exceeds the loudest moment of the recent
+   * past (25–120 ms ago). Comparing with the recent peak rather than one earlier
+   * frame ignores the natural beating of several ringing strings.
+   */
+  constructor(
+    public gate: number,
+    private ratio = 1.3,
+    private refractoryMs = 90,
+  ) {}
+
+  process(time: number, rms: number): boolean {
+    let peak = 0;
+    for (const h of this.history) if (h.time >= time - 120 && h.time <= time - 25) peak = Math.max(peak, h.rms);
+    this.history.push({ time, rms });
+    while (this.history.length && this.history[0].time < time - 200) this.history.shift();
+    // Hysteresis: "sounding" ends only well below the gate, so a decaying
+    // chord that wobbles around the gate does not count as a new strum.
+    let onset = false;
+    if (rms >= this.gate && time - this.lastOnset >= this.refractoryMs && (!this.wasActive ? rms >= this.gate * 1.5 : rms > peak * this.ratio)) {
+      onset = true;
+      this.lastOnset = time;
+    }
+    if (rms >= this.gate * 1.5) this.wasActive = true;
+    else if (rms < this.gate * 0.5) this.wasActive = false;
+    return onset;
+  }
+}
+
+/** RBJ biquad low-pass, used by tests to mirror the browser's BiquadFilterNode. */
+export function lowpass(signal: Float32Array, sampleRate: number, cutoff: number, q = 0.707): Float32Array {
+  const w0 = (2 * Math.PI * cutoff) / sampleRate;
+  const alpha = Math.sin(w0) / (2 * q);
+  const cos = Math.cos(w0);
+  const b0 = (1 - cos) / 2;
+  const b1 = 1 - cos;
+  const b2 = (1 - cos) / 2;
+  const a0 = 1 + alpha;
+  const a1 = -2 * cos;
+  const a2 = 1 - alpha;
+  const out = new Float32Array(signal.length);
+  let x1 = 0;
+  let x2 = 0;
+  let y1 = 0;
+  let y2 = 0;
+  for (let i = 0; i < signal.length; i++) {
+    const x = signal[i];
+    const y = (b0 * x + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2) / a0;
+    out[i] = y;
+    x2 = x1;
+    x1 = x;
+    y2 = y1;
+    y1 = y;
+  }
+  return out;
+}

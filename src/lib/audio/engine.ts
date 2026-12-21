@@ -12,9 +12,11 @@
  * All processing is local. No audio is recorded, stored or uploaded.
  */
 import { McLeodPitchDetector, rms, type PitchResult } from "./pitch";
-import { NoteTracker, gateFromNoiseFloor, noiseFloorFromSamples, type NoteEvent } from "./tracker";
+import { NoteTracker, StrumDetector, gateFromNoiseFloor, noiseFloorFromSamples, type NoteEvent } from "./tracker";
 import { synthesizePluck } from "./synth";
 import { midiToFrequency } from "../music/notes";
+
+export type AmpId = "clean" | "crunch" | "lead" | "space";
 
 export type MicState = "idle" | "requesting" | "live" | "denied" | "unsupported" | "insecure" | "error";
 
@@ -41,6 +43,12 @@ class AudioEngine {
   private analyser: AnalyserNode | null = null;
   private sink: GainNode | null = null;
   private chordAnalyser: AnalyserNode | null = null;
+  private rhythmAnalyser: AnalyserNode | null = null;
+  private rhythmBuffer: Float32Array<ArrayBuffer> = new Float32Array(1024);
+  readonly strums = new StrumDetector(0.006);
+  private strumListeners = new Set<Listener<number>>();
+  private ampIn: GainNode | null = null;
+  amp: AmpId = "clean";
   private chordBuffer: Float32Array<ArrayBuffer> = new Float32Array(CHORD_WINDOW);
   private trackMuted = false;
   private heardSignal = false;
@@ -77,6 +85,7 @@ class AudioEngine {
       this.master = this.ctx.createGain();
       this.master.gain.value = 0.9;
       this.master.connect(this.ctx.destination);
+      this.buildAmp();
     }
     if (this.ctx.state !== "running") await this.ctx.resume();
     return this.ctx;
@@ -96,6 +105,7 @@ class AudioEngine {
 
   setLevels(noiseFloor: number, sensitivity: number): void {
     this.tracker.setGate(gateFromNoiseFloor(noiseFloor, sensitivity));
+    this.strums.gate = this.tracker.gate * 0.6;
   }
 
   async startMic(): Promise<MicState> {
@@ -163,6 +173,15 @@ class AudioEngine {
     this.chordAnalyser = ctx.createAnalyser();
     this.chordAnalyser.fftSize = CHORD_WINDOW;
     this.chordAnalyser.smoothingTimeConstant = 0;
+    // Low band (< 600 Hz) for strum timing: guitar strums are strong here, the app's ticks are not
+    const lp = ctx.createBiquadFilter();
+    lp.type = "lowpass";
+    lp.frequency.value = 600;
+    this.rhythmAnalyser = ctx.createAnalyser();
+    this.rhythmAnalyser.fftSize = 1024;
+    this.rhythmAnalyser.smoothingTimeConstant = 0;
+    this.source.connect(lp).connect(this.rhythmAnalyser);
+    this.rhythmAnalyser.connect(this.sink);
     this.source.connect(this.analyser);
     this.source.connect(this.chordAnalyser);
     this.analyser.connect(this.sink);
@@ -263,6 +282,10 @@ class AudioEngine {
     this.frameListeners.forEach((fn) => fn(frame));
     const ev = this.tracker.process({ time, rms: level, pitch, suppressed });
     if (ev) this.noteListeners.forEach((fn) => fn(ev));
+    if (this.rhythmAnalyser && this.strumListeners.size > 0 && !suppressed) {
+      this.rhythmAnalyser.getFloatTimeDomainData(this.rhythmBuffer);
+      if (this.strums.process(time, rms(this.rhythmBuffer))) this.strumListeners.forEach((fn) => fn(time));
+    }
   }
 
   onFrame(fn: Listener<LiveFrame>): () => void {
@@ -277,6 +300,12 @@ class AudioEngine {
     this.onsetListeners.add(fn);
     return () => this.onsetListeners.delete(fn);
   }
+  /** Strum onsets from the low band (rhythm exercises). */
+  onStrum(fn: Listener<number>): () => void {
+    this.strumListeners.add(fn);
+    return () => this.strumListeners.delete(fn);
+  }
+
   onState(fn: Listener<MicState>): () => void {
     this.stateListeners.add(fn);
     return () => this.stateListeners.delete(fn);
@@ -320,12 +349,117 @@ class AudioEngine {
     g.gain.setValueAtTime(opts.gain ?? 0.8, start);
     g.gain.setValueAtTime(opts.gain ?? 0.8, start + dur);
     g.gain.exponentialRampToValueAtTime(0.0001, start + dur + 0.12);
-    src.connect(g).connect(this.master);
+    src.connect(g).connect(this.ampIn ?? this.master);
     src.start(start);
     src.stop(start + dur + 0.15);
     const endMs = (start + dur + 0.2) * 1000;
     if (opts.suppress !== false) this.suppress(endMs);
     return endMs;
+  }
+
+  /** Virtual amps colour the built-in guitar sound (unlocked by level). */
+  setAmp(id: AmpId): void {
+    if (this.amp === id) return;
+    this.amp = id;
+    if (this.ctx) this.buildAmp();
+  }
+
+  private buildAmp(): void {
+    const ctx = this.ctx!;
+    this.ampIn?.disconnect();
+    const input = ctx.createGain();
+    if (this.amp === "clean") {
+      input.connect(this.master!);
+    } else {
+      const drive = this.amp === "crunch" ? 6 : this.amp === "lead" ? 30 : 2;
+      const shaper = ctx.createWaveShaper();
+      const curve = new Float32Array(1024);
+      for (let i = 0; i < curve.length; i++) {
+        const x = (i / (curve.length - 1)) * 2 - 1;
+        curve[i] = Math.tanh(drive * x) / Math.tanh(drive);
+      }
+      shaper.curve = curve;
+      const tone = ctx.createBiquadFilter();
+      tone.type = "lowpass";
+      tone.frequency.value = this.amp === "lead" ? 3800 : 5200;
+      const level = ctx.createGain();
+      level.gain.value = this.amp === "lead" ? 0.45 : 0.6;
+      input.connect(shaper).connect(tone).connect(level).connect(this.master!);
+      if (this.amp === "space" || this.amp === "lead") {
+        const delay = ctx.createDelay(1);
+        delay.delayTime.value = this.amp === "space" ? 0.32 : 0.22;
+        const fb = ctx.createGain();
+        fb.gain.value = this.amp === "space" ? 0.38 : 0.2;
+        level.connect(delay).connect(fb).connect(delay);
+        fb.connect(this.master!);
+      }
+    }
+    this.ampIn = input;
+  }
+
+  /** High tick (energy above 3 kHz) for rhythm work: the strum detector cannot hear it. */
+  playTick(atMs: number, accent = false): void {
+    this.noiseHit(atMs, { type: "highpass", freq: accent ? 5500 : 7000, q: 0.7, len: 0.025, gain: accent ? 1.1 : 0.7, decay: 8 });
+  }
+
+  /** Synth drums for the Jam Room (kick, snare, hat). */
+  playDrum(kind: "kick" | "snare" | "hat", atMs: number, gain = 1): void {
+    const ctx = this.ctx;
+    if (!ctx || !this.master) return;
+    const t = Math.max(ctx.currentTime, atMs / 1000);
+    if (kind === "hat") return this.noiseHit(atMs, { type: "highpass", freq: 7000, q: 0.7, len: 0.05, gain: 0.5 * gain, decay: 6 });
+    if (kind === "snare") this.noiseHit(atMs, { type: "bandpass", freq: 1800, q: 0.8, len: 0.16, gain: 0.9 * gain, decay: 3 });
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = kind === "kick" ? "sine" : "triangle";
+    o.frequency.setValueAtTime(kind === "kick" ? 130 : 200, t);
+    o.frequency.exponentialRampToValueAtTime(kind === "kick" ? 45 : 140, t + (kind === "kick" ? 0.18 : 0.08));
+    g.gain.setValueAtTime((kind === "kick" ? 1 : 0.35) * gain, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + (kind === "kick" ? 0.35 : 0.12));
+    o.connect(g).connect(this.master);
+    o.start(t);
+    o.stop(t + 0.4);
+  }
+
+  /** Simple bass voice for the backing band. */
+  playBass(midi: number, atMs: number, durationMs: number, gain = 0.5): void {
+    const ctx = this.ctx;
+    if (!ctx || !this.master) return;
+    const t = Math.max(ctx.currentTime, atMs / 1000);
+    const o = ctx.createOscillator();
+    o.type = "triangle";
+    o.frequency.value = midiToFrequency(midi);
+    const lp = ctx.createBiquadFilter();
+    lp.type = "lowpass";
+    lp.frequency.value = 700;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(gain, t + 0.01);
+    g.gain.setValueAtTime(gain, t + durationMs / 1000 - 0.05);
+    g.gain.linearRampToValueAtTime(0, t + durationMs / 1000);
+    o.connect(lp).connect(g).connect(this.master);
+    o.start(t);
+    o.stop(t + durationMs / 1000 + 0.05);
+  }
+
+  private noiseHit(atMs: number, o: { type: BiquadFilterType; freq: number; q: number; len: number; gain: number; decay: number }): void {
+    const ctx = this.ctx;
+    if (!ctx || !this.master) return;
+    const t = Math.max(ctx.currentTime, atMs / 1000);
+    const len = Math.floor(ctx.sampleRate * o.len);
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, o.decay);
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    const f = ctx.createBiquadFilter();
+    f.type = o.type;
+    f.frequency.value = o.freq;
+    f.Q.value = o.q;
+    const g = ctx.createGain();
+    g.gain.value = o.gain;
+    src.connect(f).connect(g).connect(this.master);
+    src.start(t);
   }
 
   /** Unpitched woodblock-style click so it cannot be mistaken for a note. */

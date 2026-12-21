@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "id": "arpeggio-ride",
+  "title": "Arpeggio Ride",
+  "artist": "RiffQuest Original",
+  "licence": "original",
+  "description": "Four chords picked one note at a time: C, A minor, G and E minor.",
+  "difficulty": 3,
+  "techniques": [
+    "fingerpicking",
+    "arpeggio",
+    "chord changes"
+  ],
+  "tags": [
+    "original",
+    "fingerstyle"
+  ],
+  "tempo": {
+    "default": 64,
+    "min": 40,
+    "max": 120,
+    "challenge": 92
+  },
+  "instructions": [
+    "Each bar is one chord. Make the shape before the bar starts.",
+    "Start each bar on the chord's lowest note with your thumb.",
+    "Keep the rhythm even: eight notes per bar."
+  ],
+  "tips": [
+    "Change chord on the last note of the bar if you need a head start.",
+    "Slow it down until the changes are smooth, then speed up."
+  ],
+  "sections": [
+    {
+      "id": "c",
+      "name": "C",
+      "repeat": 1,
+      "events": [
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 3,
+          "beats": 0.5,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 4,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 1,
+          "beats": 0.5,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 1,
+          "beats": 0.5,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 4,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 2
+        }
+      ]
+    },
+    {
+      "id": "am",
+      "name": "A minor",
+      "repeat": 1,
+      "events": [
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 4,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 1,
+          "beats": 0.5,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 1,
+          "beats": 0.5,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 4,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 2
+        }
+      ]
+    },
+    {
+      "id": "g",
+      "name": "G",
+      "repeat": 1,
+      "events": [
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 3,
+          "beats": 0.5,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 4,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 3,
+          "beats": 0.5,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        }
+      ]
+    },
+    {
+      "id": "em",
+      "name": "E minor",
+      "repeat": 1,
+      "events": [
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 4,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        }
+      ]
+    }
+  ]
+}

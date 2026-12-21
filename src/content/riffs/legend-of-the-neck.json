@@ -1,0 +1,338 @@
+{
+  "schemaVersion": 1,
+  "id": "legend-of-the-neck",
+  "title": "Legend of the Neck",
+  "artist": "RiffQuest Original",
+  "licence": "original",
+  "description": "Fingerpicking, a singing melody and a slide, all in one piece. The World 6 boss and the final test.",
+  "difficulty": 4,
+  "techniques": [
+    "fingerpicking",
+    "arpeggio",
+    "slide",
+    "melody"
+  ],
+  "tags": [
+    "original",
+    "fingerstyle"
+  ],
+  "tempo": {
+    "default": 70,
+    "min": 45,
+    "max": 130,
+    "challenge": 100
+  },
+  "instructions": [
+    "Intro and ending: pick the E minor and C chords one note at a time.",
+    "Theme: the melody climbs the high e string with a slide to fret 5.",
+    "Keep it gentle and let notes ring."
+  ],
+  "tips": [
+    "Master each section in Practice mode before the full run.",
+    "This is the last boss. Take it at your own speed: stars come with practice."
+  ],
+  "sections": [
+    {
+      "id": "intro",
+      "name": "Intro",
+      "repeat": 1,
+      "events": [
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 4,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 3,
+          "beats": 0.5,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 4,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 1,
+          "beats": 0.5,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 1,
+          "beats": 0.5,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 4,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 2
+        }
+      ]
+    },
+    {
+      "id": "theme",
+      "name": "Theme",
+      "repeat": 1,
+      "events": [
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 0,
+          "beats": 1,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 3,
+          "beats": 1,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 5,
+          "beats": 1,
+          "finger": 3,
+          "technique": "s"
+        },
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 3,
+          "beats": 1,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 3,
+          "beats": 0.5,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 0,
+          "beats": 1,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 2,
+          "beats": 2,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 0,
+          "beats": 1,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 3,
+          "beats": 1,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 0,
+          "beats": 2,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 4,
+          "fret": 2,
+          "beats": 1,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 2,
+          "finger": 0
+        }
+      ]
+    },
+    {
+      "id": "ending",
+      "name": "Ending",
+      "repeat": 1,
+      "events": [
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 4,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 4,
+          "finger": 0
+        }
+      ]
+    }
+  ]
+}

@@ -9,6 +9,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { RIFFS, getRiff } from "@/content/riffs";
 import { lastNDays, levelInfo, currentStreak, dayKey } from "@/lib/game/progression";
+import { insights } from "@/lib/game/plan";
 import {
   dadStore,
   hashPin,
@@ -90,6 +91,83 @@ export function PinGate({ hasPin, onUnlock }: { hasPin: boolean; onUnlock: () =>
       </Button>
       {hasPin && <p className="text-xs text-steel">Forgotten it? Clearing this site’s data in the browser resets the PIN and all progress on this device.</p>}
     </form>
+  );
+}
+
+function Insights() {
+  const progress = useProgress();
+  const dad = useDad();
+  const [coachAvailable, setCoachAvailable] = useState<boolean | null>(null);
+  useEffect(() => {
+    fetch("/api/coach", { headers: { "x-riffquest": "1" } })
+      .then((r) => r.json())
+      .then((b) => setCoachAvailable(Boolean(b.available)))
+      .catch(() => setCoachAvailable(false));
+  }, []);
+  const ins = insights(progress.runs, RIFFS);
+  const pct = (x: number | null) => (x === null ? "–" : `${Math.round(x * 100)}%`);
+  const trend = ins.accuracyThisWeek !== null && ins.accuracyLastWeek !== null ? ins.accuracyThisWeek - ins.accuracyLastWeek : null;
+  const d = progress.duels ?? { player: 0, dad: 0, draws: 0 };
+  return (
+    <Section title="Insights" hint="Worked out from his riff runs. Techniques need at least two runs before they show up.">
+      <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {[
+          ["Accuracy this week", pct(ins.accuracyThisWeek)],
+          ["Last week", pct(ins.accuracyLastWeek)],
+          ["Trend", trend === null ? "–" : trend > 0.03 ? "Improving" : trend < -0.03 ? "Dipping" : "Steady"],
+          ["Dad vs Me", `${d.player}–${d.dad}${d.draws ? ` (${d.draws} draws)` : ""}`],
+        ].map(([k, v]) => (
+          <div key={k} className="rounded-xl bg-stage-900 p-3">
+            <dt className="text-xs font-semibold text-steel">{k}</dt>
+            <dd className="mt-1 font-bold text-bone">{v}</dd>
+          </div>
+        ))}
+      </dl>
+      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        <div className="rounded-xl bg-stage-900 p-4">
+          <p className="text-sm font-semibold text-blaze-light">Needs attention</p>
+          {ins.needsWork.length ? (
+            <ul className="mt-1 space-y-1 text-bone">
+              {ins.needsWork.map((t) => (
+                <li key={t.technique}>
+                  {t.technique} <span className="text-steel">({pct(t.accuracy)} over {t.runs} runs)</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-1 text-sm text-steel">Nothing stands out yet.</p>
+          )}
+        </div>
+        <div className="rounded-xl bg-stage-900 p-4">
+          <p className="text-sm font-semibold text-neon">Going well</p>
+          {ins.strongest.length ? (
+            <ul className="mt-1 space-y-1 text-bone">
+              {ins.strongest.map((t) => (
+                <li key={t.technique}>
+                  {t.technique} <span className="text-steel">({pct(t.accuracy)})</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-1 text-sm text-steel">Play a few more riffs to see strengths.</p>
+          )}
+          {ins.favourite && <p className="mt-2 text-sm text-steel">Most played: {getRiff(ins.favourite.riffId)?.title ?? "a custom riff"} ({ins.favourite.plays}×)</p>}
+        </div>
+      </div>
+      <div className="mt-4 rounded-xl border border-white/10 p-4">
+        <Toggle
+          id="coach"
+          label="AI coach tips on his home screen"
+          description={
+            coachAvailable === false
+              ? "Not set up on this server. It needs COACH_ENABLED and an Anthropic API key in the server's .env (see DEPLOYMENT.md)."
+              : "Sends only practice numbers (level, minutes, accuracy by technique) to the AI service. No name, no audio, no messages. One tip a day."
+          }
+          checked={dad.coachEnabled && coachAvailable !== false}
+          onChange={(v) => dadStore.set({ coachEnabled: v })}
+        />
+      </div>
+    </Section>
   );
 }
 
@@ -256,6 +334,8 @@ function DadPanel() {
           )}
         </div>
       </Section>
+
+      <Insights />
 
       <Section title="Progress">
         <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">

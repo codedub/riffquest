@@ -12,6 +12,7 @@ import { noteName } from "@/lib/music/notes";
 import { STRING_NAMES } from "@/lib/music/describe";
 import { ACHIEVEMENTS, currentStreak, dailyChallenge, dayKey, levelInfo, DAILY_BONUS_XP, type Challenge } from "@/lib/game/progression";
 import { orderForPlayer, recommendNext } from "@/lib/game/recommend";
+import { WEEKLY_XP, dailyPlan, weekKey, weeklyChallenge, weeklyProgress } from "@/lib/game/plan";
 import { useDad, useHydrated, useProfile, useProgress, useSettings } from "@/lib/store/local";
 import { Fretboard, type FretMarker } from "./Fretboard";
 import { Logo } from "./Logo";
@@ -21,11 +22,13 @@ import { WORLDS } from "@/content/lessons";
 import { nextLesson } from "@/lib/lesson/lessons";
 import { useSyncStatus } from "@/lib/sync/client";
 import { SyncBadge } from "./SyncBadge";
+import { CoachCard } from "./CoachCard";
 import { findAnyRiff, riffHref, useCustomRiffs } from "@/lib/store/customRiffs";
 
-type Filter = "all" | "dad" | "game" | "one" | "classic" | "original";
+type Filter = "all" | "mine" | "dad" | "game" | "one" | "classic" | "original";
 const FILTERS: { id: Filter; label: string }[] = [
   { id: "all", label: "All riffs" },
+  { id: "mine", label: "My riffs" },
   { id: "dad", label: "From Dad" },
   { id: "game", label: "Game music" },
   { id: "one", label: "One string" },
@@ -76,6 +79,21 @@ export function Home() {
   const lessonNext = nextLesson(WORLDS, progress.lessons ?? {});
   const daily = dailyChallenge(RIFFS, Object.keys(progress.best), today);
   const dailyDone = Boolean(progress.dailyDone[today]);
+  const plan = dailyPlan({
+    worlds: WORLDS,
+    riffs: RIFFS,
+    lessons: progress.lessons ?? {},
+    best: progress.best,
+    runs: progress.runs,
+    arcade: progress.arcade ?? {},
+    practiceToday: progress.practice[today] ?? 0,
+    goalMinutes: profile.dailyGoalMin,
+    today,
+  });
+  const week = weekKey(today);
+  const weekly = weeklyChallenge(week);
+  const weeklyNow = Math.min(weekly.goal, weeklyProgress(weekly, progress, week));
+  const weeklyDone = Boolean(progress.weekly?.[week]?.done);
   const recent = Object.entries(progress.achievements)
     .sort((a, b) => b[1].localeCompare(a[1]))
     .slice(0, 3)
@@ -87,7 +105,8 @@ export function Home() {
     const fromDad = customs.filter((c) => c.published).map((c) => c.riff);
     const ordered = [...fromDad, ...orderForPlayer(RIFFS, profile)];
     return ordered.filter((r) => {
-      if (filter === "dad") return r.id.startsWith("custom-");
+      if (filter === "dad") return r.id.startsWith("custom-") && !r.tags.includes("my riff");
+      if (filter === "mine") return r.tags.includes("my riff");
       if (filter === "game") return r.tags.includes("game music");
       if (filter === "classic") return r.tags.includes("classic");
       if (filter === "original") return r.licence === "original";
@@ -211,16 +230,57 @@ export function Home() {
         )}
       </section>
 
-      <Link href="/arcade/riff-runner" className="panel focus-ring mt-3 flex items-center gap-4 p-5 hover:bg-amp-700/80" data-testid="arcade-card">
-        <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-volt to-blaze text-white">
-          <Icon name="play" />
-        </span>
-        <span className="min-w-0 flex-1">
-          <span className="display-wide block text-xl text-bone">Riff Runner</span>
-          <span className="block text-sm text-steel">Arcade: hit the notes as they fly down the highway</span>
-        </span>
-        <span className="text-sm font-semibold text-volt-light">Play</span>
-      </Link>
+      {/* Today's plan and weekly challenge */}
+      <section className="mt-6 grid items-start gap-3 lg:grid-cols-[1.6fr_1fr]" aria-label="Today’s plan">
+        <div className="panel p-5" data-testid="daily-plan">
+          <div className="flex items-baseline justify-between gap-3">
+            <h2 className="display text-3xl text-bone">Today’s plan</h2>
+            <p className="text-sm text-steel">about {plan.reduce((a, x) => a + x.minutes, 0)} min</p>
+          </div>
+          <ol className="mt-3 space-y-2">
+            {plan.map((item) => (
+              <li key={item.id}>
+                <Link href={item.href} className={`focus-ring flex items-center gap-3 rounded-2xl border px-4 py-3 hover:border-volt ${item.done ? "border-neon/40 bg-neon/10" : "border-white/10 bg-stage-900"}`}>
+                  <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg ${item.done ? "bg-neon text-stage-950" : "bg-amp-700 text-steel"}`}>{item.done ? <Icon name="check" size={18} /> : <Icon name="play" size={14} />}</span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-semibold text-bone">{item.title}</span>
+                    <span className="block truncate text-sm text-steel">{item.detail}</span>
+                  </span>
+                  <span className="text-sm text-steel-dim">{item.minutes} min</span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div className="panel flex flex-col p-5" data-testid="weekly">
+          <p className="text-sm font-semibold text-neon">Weekly challenge</p>
+          <p className="display-wide mt-1 text-xl text-bone">{weekly.title}</p>
+          <div className="mt-4 h-3 overflow-hidden rounded-full bg-amp-700" role="progressbar" aria-label="Weekly challenge progress" aria-valuenow={weeklyNow} aria-valuemin={0} aria-valuemax={weekly.goal}>
+            <div className={`h-full rounded-full ${weeklyDone ? "bg-neon" : "bg-gradient-to-r from-volt to-blaze"}`} style={{ width: `${(weeklyNow / weekly.goal) * 100}%` }} />
+          </div>
+          <p className="mt-2 text-sm text-steel">
+            {weeklyDone ? `Done! +${WEEKLY_XP} XP earned.` : `${weeklyNow} of ${weekly.goal} ${weekly.unit}. Reward +${WEEKLY_XP} XP. A new one starts every Monday.`}
+          </p>
+        </div>
+      </section>
+
+      <CoachCard />
+
+      <nav className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6" aria-label="Play modes">
+        {[
+          { href: "/arcade", name: "Arcade", text: "Six games", testId: "arcade-card" },
+          { href: "/jam", name: "Jam Room", text: "Backing band" },
+          { href: "/concert", name: "Concerts", text: "Play a show" },
+          { href: "/duel", name: "Dad vs Me", text: "Friendly duel" },
+          { href: "/riff-maker", name: "Riff Maker", text: "Write a riff" },
+          { href: "/studio", name: "Studio", text: "Amps and stage" },
+        ].map((t) => (
+          <Link key={t.href} href={t.href} data-testid={t.testId} className="panel focus-ring flex flex-col p-4 hover:bg-amp-700/80">
+            <span className="display-wide text-lg text-bone">{t.name}</span>
+            <span className="text-sm text-steel">{t.text}</span>
+          </Link>
+        ))}
+      </nav>
 
       {recent.length > 0 && (
         <section className="mt-6 flex flex-wrap items-center gap-2" aria-label="Recent achievements">
@@ -263,7 +323,7 @@ export function Home() {
                   <div className="min-w-0 flex-1">
                     <p className="display-wide truncate text-xl text-bone group-hover:text-white">
                       {r.title}
-                      {r.id.startsWith("custom-") && <span className="ml-2 align-middle rounded-md bg-blaze/15 px-2 py-0.5 font-sans text-xs font-bold text-blaze-light">From Dad</span>}
+                      {r.id.startsWith("custom-") && <span className="ml-2 align-middle rounded-md bg-blaze/15 px-2 py-0.5 font-sans text-xs font-bold text-blaze-light">{r.tags.includes("my riff") ? "My riff" : "From Dad"}</span>}
                       {r.tags.includes("game music") && <span className="ml-2 align-middle rounded-md bg-neon/15 px-2 py-0.5 font-sans text-xs font-bold text-neon">Game</span>}
                     </p>
                     <p className="truncate text-sm text-steel">

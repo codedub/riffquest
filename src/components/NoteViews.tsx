@@ -90,6 +90,11 @@ export function TabView({ notes, totalBeats, beatsPerBar, states, playhead, tuni
               <text x={x} y={y(n.string) + 6} textAnchor="middle" fontSize="18" fontWeight="800" fill={c.text} fontFamily="Manrope Variable, sans-serif">
                 {label}
               </text>
+              {n.technique && (
+                <text x={x - PPB * 0.5} y={y(n.string) - 16} textAnchor="middle" fontSize="15" fontWeight="800" fill="#FFB46B" fontFamily="Manrope Variable, sans-serif">
+                  {n.technique === "s" ? "/" : n.technique === "pm" ? "PM" : n.technique}
+                </text>
+              )}
             </g>
           );
         })}

@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "id": "chug-life",
+  "title": "Chug Life",
+  "artist": "RiffQuest Original",
+  "licence": "original",
+  "description": "Heavy palm-muted chugs on the low E with little bursts of open notes. Your first metal riff.",
+  "difficulty": 2,
+  "techniques": [
+    "palm muting",
+    "eighth notes"
+  ],
+  "tags": [
+    "original",
+    "rock"
+  ],
+  "tempo": {
+    "default": 80,
+    "min": 50,
+    "max": 150,
+    "challenge": 120
+  },
+  "instructions": [
+    "PM means palm mute: rest the side of your picking hand on the strings right by the bridge.",
+    "Muted notes should sound short and chunky, not dead.",
+    "Lift your hand off for the notes without PM."
+  ],
+  "tips": [
+    "Too muffled? Slide your palm a little closer to the bridge.",
+    "Keep the chugs all down-strokes for a heavier sound."
+  ],
+  "sections": [
+    {
+      "id": "chug",
+      "name": "Chug",
+      "repeat": 2,
+      "events": [
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0,
+          "technique": "pm"
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0,
+          "technique": "pm"
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0,
+          "technique": "pm"
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0,
+          "technique": "pm"
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0,
+          "technique": "pm"
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0,
+          "technique": "pm"
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 3,
+          "beats": 0.5,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0,
+          "technique": "pm"
+        }
+      ]
+    },
+    {
+      "id": "break",
+      "name": "Break",
+      "repeat": 2,
+      "events": [
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0,
+          "technique": "pm"
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0,
+          "technique": "pm"
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0,
+          "technique": "pm"
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0,
+          "technique": "pm"
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 3,
+          "beats": 0.5,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0,
+          "technique": "pm"
+        }
+      ]
+    }
+  ]
+}

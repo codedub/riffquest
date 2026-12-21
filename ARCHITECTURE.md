@@ -52,7 +52,18 @@ Fonts are self-hosted from npm (`@fontsource-variable/saira`, `@fontsource-varia
 | `lib/audio/engine.ts` | Browser-only owner of AudioContext, mic, playback, suppression | Browser |
 | `lib/lesson/*` | Riff schema (zod) and timeline expansion | Yes |
 | `lib/game/scoring.ts` | Wait for Me and Play Along sessions, stars, XP, tempo advice | Yes |
+| `lib/audio/chroma.ts` | Chord recognition from pitch-class profiles; rivals grouped by chord kind | Yes |
+| `lib/audio/tracker.ts` (`StrumDetector`) | Strum onsets on the low band, for rhythm scoring | Yes |
+| `lib/audio/jam.ts` | Jam Room drum patterns, progressions, bass lines, scales, tap tempo | Yes |
+| `lib/game/rhythm.ts` | Strumming patterns and rhythm rounds (scored with Play Along windows) | Yes |
+| `lib/game/games.ts` | Rules and round generators for Fret Finder, Echo, String Defender, Chord Rush, Rhythm Hero | Yes |
+| `lib/game/plan.ts` | Daily plan, spaced review, weekly challenge, Dad insights | Yes |
+| `lib/game/stage.ts` | Dad vs Me scoring, concert venues, setlists, crowd rating | Yes |
 | `lib/store/local.ts` | Settings and progress on the device | Browser |
+| `components/arcade/GameShell.tsx` | Shared level/mode picker, scoring and results for Arcade games | Browser |
+| `components/rhythm/useRhythmRun.ts` | Count-in, beat ticks, strum listening and scoring for one rhythm round | Browser |
+| `server/coach.ts` | Optional AI coach adapter (off by default) | Yes |
+| `public/sw.js` | Offline cache for pages and app files; API is network-only | Browser |
 
 ## 4. Design system
 
@@ -83,7 +94,11 @@ Fonts are self-hosted from npm (`@fontsource-variable/saira`, `@fontsource-varia
 - **Players:** "Who's playing?" on a new device; "Switch player" in Dad Mode saves and clears the device. Supports his brother later.
 - **Protection:** the whole site sits behind the family password at Caddy. The API also requires an app header, rejects cross-origin writes, validates and size-limits state (512 KB), and rate-limits by IP. The database is only on RiffQuest's private Docker network.
 
-## 6. Data model (later phases, draft)
+## 6. Data model
+
+What is stored today: one row per player (`players`, JSON state with optimistic version) and one row per custom riff (`custom_riffs`). Progress includes riff bests, runs, lessons, arcade bests, chord-change times, concerts, Riff Maker count, weekly counters and the Dad vs Me tally; every field has a merge rule (`lib/sync/merge.ts`) so two devices never lose each other's progress, and a reset (newer epoch) wins outright. Spaced review and insights are derived from runs rather than stored.
+
+A fuller multi-user model, if per-user accounts are added later:
 
 ```
 Family        id, name, created_at
@@ -109,6 +124,6 @@ Device-local stores (`riffquest.settings.v1`, `riffquest.progress.v1`) become th
 - Microphone audio is processed in memory only and discarded every 10 ms.
 
 
-## 8. Optional AI coach (Phase 5)
+## 8. Optional AI coach
 
-Disabled by default. Designed as a server-side adapter (`/api/coach`) that receives only aggregated practice statistics (no names, no audio), with parent opt-in, a parent-visible transcript and a restricted system prompt. The core app never depends on it.
+Off by default at three levels: the server needs `COACH_ENABLED=true` and `ANTHROPIC_API_KEY`, then Dad switches it on in Dad Mode. `/api/coach` accepts only a strict schema of aggregated numbers (level, streak, minutes this week, lessons done, next lesson title, accuracy by technique, trend); anything else, such as a name or free text, is rejected. The system prompt limits the reply to one short practice tip with no questions, links or mentions of other services. A per-server daily cap (`COACH_DAILY_LIMIT`) limits cost. The tip is cached on the device for the day. Nothing else in the app depends on it.

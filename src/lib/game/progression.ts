@@ -163,6 +163,12 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   { key: "combo-25", name: "Combo King", description: "Hit 25 notes in a row in Riff Runner.", icon: "bolt" },
   { key: "world-2", name: "Riff Rookie", description: "Beat the World 2 boss.", icon: "crown" },
   { key: "world-3", name: "Chord Hero", description: "Beat the World 3 boss.", icon: "crown" },
+  { key: "world-4", name: "Rhythm Machine", description: "Beat the World 4 boss.", icon: "crown" },
+  { key: "world-5", name: "Rockstar", description: "Beat the World 5 boss.", icon: "crown" },
+  { key: "world-6", name: "Guitar Legend", description: "Beat the final boss in World 6.", icon: "crown" },
+  { key: "arcade-all", name: "Arcade Regular", description: "Play every game in the Arcade.", icon: "game" },
+  { key: "concert", name: "Live on Stage", description: "Finish a full concert.", icon: "crown" },
+  { key: "songwriter", name: "Songwriter", description: "Save a riff you made in Riff Maker.", icon: "riff" },
   { key: "first-riff", name: "First Riff", description: "Finish your first riff.", icon: "riff" },
   { key: "perfect", name: "Perfect Performance", description: "Finish a riff with 100% accuracy.", icon: "star" },
   { key: "three-stars-5", name: "Star Collector", description: "Get 3 stars on five different riffs.", icon: "star" },
@@ -179,6 +185,9 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   { key: "level-10", name: "Street Performer", description: "Reach level 10.", icon: "crown" },
 ];
 
+/** Every Arcade game id; used for the "play them all" trophy. */
+export const ARCADE_GAMES = ["riff-runner", "rhythm-hero", "fret-finder", "echo", "string-defender", "chord-rush"] as const;
+
 export interface AchievementContext {
   xp: number;
   notesPlayed: number;
@@ -190,6 +199,8 @@ export interface AchievementContext {
   gameRiffIds: string[];
   lessons?: Record<string, unknown>;
   arcade?: Record<string, { bestCombo: number; plays: number }>;
+  concerts?: number;
+  songsWritten?: number;
   today?: string;
 }
 
@@ -205,6 +216,12 @@ export function earnedAchievements(ctx: AchievementContext): string[] {
   has("world-1", Boolean(ctx.lessons?.["w1-boss-neon-run"]));
   has("world-2", Boolean(ctx.lessons?.["w2-boss-thunder-train"]));
   has("world-3", Boolean(ctx.lessons?.["w3-boss-campfire"]));
+  has("world-4", Boolean(ctx.lessons?.["w4-boss-drum-off"]));
+  has("world-5", Boolean(ctx.lessons?.["w5-boss-rock-anthem"]));
+  has("world-6", Boolean(ctx.lessons?.["w6-boss-legend"]));
+  has("arcade-all", ARCADE_GAMES.every((g) => Object.entries(ctx.arcade ?? {}).some(([k, a]) => k.startsWith(`${g}:`) && a.plays >= 1)));
+  has("concert", (ctx.concerts ?? 0) >= 1);
+  has("songwriter", (ctx.songsWritten ?? 0) >= 1);
   has("arcade-first", Object.values(ctx.arcade ?? {}).some((a) => a.plays >= 1));
   has("combo-25", Object.values(ctx.arcade ?? {}).some((a) => a.bestCombo >= 25));
   has("first-riff", ctx.runs.some((r) => r.stars >= 1));
@@ -235,6 +252,39 @@ export interface Finish {
   body: [string, string];
   accent: string;
 }
+
+export interface AmpDef {
+  id: "clean" | "crunch" | "lead" | "space";
+  name: string;
+  description: string;
+  unlockLevel: number;
+}
+
+/** Virtual amps for the built-in guitar sound (demos, Jam Room, Riff Maker). */
+export const AMPS: AmpDef[] = [
+  { id: "clean", name: "Clean Combo", description: "Bright and clear, like an acoustic.", unlockLevel: 1 },
+  { id: "crunch", name: "Garage Crunch", description: "A little bit of grit for rock riffs.", unlockLevel: 4 },
+  { id: "lead", name: "Neon Lead", description: "Big distortion and a short echo for solos.", unlockLevel: 7 },
+  { id: "space", name: "Space Echo", description: "Dreamy repeats that float away.", unlockLevel: 10 },
+];
+
+export interface StageDef {
+  id: string;
+  name: string;
+  unlockLevel: number;
+  /** Two light-wash colours for the backdrop. */
+  lights: [string, string];
+  floor: string;
+}
+
+/** Studio backdrops for the whole app, unlocked by level. */
+export const STAGES: StageDef[] = [
+  { id: "bedroom", name: "Bedroom", unlockLevel: 1, lights: ["rgba(157,92,255,0.20)", "rgba(61,255,154,0.10)"], floor: "#172144" },
+  { id: "garage", name: "Garage", unlockLevel: 3, lights: ["rgba(255,138,42,0.22)", "rgba(255,210,63,0.10)"], floor: "#2A1C14" },
+  { id: "club", name: "Rock Club", unlockLevel: 6, lights: ["rgba(255,92,168,0.22)", "rgba(157,92,255,0.14)"], floor: "#2A1030" },
+  { id: "arena", name: "Arena", unlockLevel: 10, lights: ["rgba(61,214,255,0.22)", "rgba(61,255,154,0.14)"], floor: "#0E2436" },
+  { id: "festival", name: "Sunset Festival", unlockLevel: 14, lights: ["rgba(255,138,42,0.26)", "rgba(255,92,168,0.16)"], floor: "#301822" },
+];
 
 /** Original guitar finishes, unlocked by level. Never purchasable. */
 export const FINISHES: Finish[] = [

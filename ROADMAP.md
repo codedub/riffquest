@@ -38,20 +38,23 @@ Target: usable gift build. Recommended order, so a useful version exists at ever
 11. 🔶 Offline: progress and Dad's riffs already work offline once loaded; a service worker for full offline start-up is still to do
 12. Docker deployment to the confirmed subdomain
 
-## Phase 3: Full learning platform 🔶
+## Phase 3: Full learning platform ✅ (version 1.0)
 
-Done in 0.5: World 3 (chords) with string-by-string and strum checks, chord lab, chord-change timing, reset progress.
+- ✅ Worlds 1–6 (55 lessons, six bosses), chord checks, strumming drills, techniques, pentatonic, fingerpicking, barre chord
+- ✅ Rules-based adaptive practice: daily plan (warm-up, due review, next lesson, game), spaced review from riff results, weekly challenges
+- ✅ Dad Mode insights (accuracy trend, techniques needing attention, strengths), Dad vs Me, co-op view in the Jam Room
 
+## Phase 4: Gaming and immersion ✅ (version 1.0)
 
-Complete Worlds 1–6 curriculum; chord exercises (string checks, guided strumming, self-assessment, then chroma matching); rules-based adaptive learning and spaced repetition; personalised daily plan (tune, warm-up, new skill, favourite riff, arcade); advanced progress charts; full parent dashboard; Dad vs Me (same riff, compare accuracy, timing and chord-change speed, turn-based on one device) and co-op mode (Dad chords, child melody).
-
-## Phase 4: Gaming and immersion ⬜
-
-String Defender, Chord Rush, Fret Finder, Echo Challenge, Rhythm Hero, Boss Battles; virtual guitar collection (single-cut, double-cut, acoustic, V-style, modern metal, finishes, amps); upgradeable bedroom-to-studio space; virtual concerts and venues; Jam Room (metronome, tap tempo, drum machine, rock/pop/blues/acoustic patterns, count-in, looping progressions, key and scale suggestions, mixer).
+- ✅ String Defender, Fret Finder, Echo Challenge, Chord Rush, Rhythm Hero (plus Riff Runner); world bosses
+- ✅ Studio: amps for the built-in guitar sound, stage backdrops; guitar finishes and badges
+- ✅ Virtual concerts at six venues; Jam Room with drum machine, bass, chords, four styles, four keys, tap tempo, count-in, mixer, scale display
+- ✅ Offline service worker
+- ✅ Optional AI coach, off by default
 
 ## Phase 5: Advanced features ⬜
 
-Neural polyphonic chord recognition (optional download); optional AI coach (off by default, parent controls, minimal data); additional instruments; expanded content; MusicXML import.
+Neural polyphonic chord recognition (optional download); per-user accounts; additional instruments and tunings; expanded content; MusicXML import.
 
 ## Song wishlist by realistic learning difficulty
 

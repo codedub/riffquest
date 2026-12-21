@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "id": "pentatonic-climb",
+  "title": "Pentatonic Climb",
+  "artist": "RiffQuest Original",
+  "licence": "original",
+  "description": "The E minor pentatonic scale, up and down. The five-note scale behind most rock solos.",
+  "difficulty": 2,
+  "techniques": [
+    "scale",
+    "eighth notes",
+    "all six strings"
+  ],
+  "tags": [
+    "original",
+    "scale"
+  ],
+  "tempo": {
+    "default": 70,
+    "min": 40,
+    "max": 140,
+    "challenge": 110
+  },
+  "instructions": [
+    "Two notes on every string: open, then fret 2 or 3.",
+    "Fret 2 uses finger 2, fret 3 uses finger 3.",
+    "Climb from the thickest string to the thinnest, then back down."
+  ],
+  "tips": [
+    "Say the string names as you go: E, A, D, G, B, E.",
+    "Once you know it, every note in it sounds good over E minor."
+  ],
+  "sections": [
+    {
+      "id": "up",
+      "name": "Up",
+      "repeat": 1,
+      "events": [
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 3,
+          "beats": 0.5,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 4,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 4,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 3,
+          "beats": 0.5,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 3,
+          "beats": 0.5,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 0,
+          "beats": 2,
+          "finger": 0
+        }
+      ]
+    },
+    {
+      "id": "down",
+      "name": "Down",
+      "repeat": 1,
+      "events": [
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 3,
+          "beats": 0.5,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 4,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 4,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 3,
+          "beats": 0.5,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 3,
+          "finger": 0
+        }
+      ]
+    }
+  ]
+}

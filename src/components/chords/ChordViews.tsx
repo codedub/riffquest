@@ -29,12 +29,20 @@ export function ChordDiagram({ id, size = 180, highlightString }: { id: ChordId;
   const top = 46;
   const fretH = 36;
   const col = (i: number) => x0 + (left ? 5 - i : i) * gap; // i: 0 = string 6
+  const fretted = c.frets.filter((f): f is number => f !== null && f > 0);
+  const base = Math.max(...fretted, 0) > 4 ? Math.min(...fretted) : 1;
+  const rel = (f: number) => f - base + 1;
+  const barreStrings = c.frets.map((f, i) => (f === base && c.fingers[i] === 1 ? i : -1)).filter((i) => i >= 0);
+  const barre = barreStrings.length >= 3 ? barreStrings : [];
   return (
     <svg viewBox={`0 0 ${W} ${H}`} width={size} height={(size * H) / W} role="img" aria-label={`${c.name} chord diagram`}>
       <text x={W / 2} y="20" textAnchor="middle" fontSize="20" fontWeight="800" fill="#EEF0F7" fontFamily="Saira Variable, sans-serif">
-        {c.id === "Fmini" ? "F" : c.id}
+        {c.label ?? c.id}
       </text>
-      <rect x={x0 - 1} y={top - 5} width={gap * 5 + 2} height="6" rx="2" fill="#E9E3D3" />
+      {base === 1 && <rect x={x0 - 1} y={top - 5} width={gap * 5 + 2} height="6" rx="2" fill="#E9E3D3" />}
+      {barre.length > 0 && (
+        <rect x={Math.min(col(barre[0]), col(barre[barre.length - 1])) - 9} y={top + 0.5 * fretH - 9} width={Math.abs(col(barre[barre.length - 1]) - col(barre[0])) + 18} height="18" rx="9" fill="#9D5CFF" opacity="0.55" />
+      )}
       {[0, 1, 2, 3, 4].map((f) => (
         <line key={f} x1={x0} x2={x0 + gap * 5} y1={top + f * fretH} y2={top + f * fretH} stroke="#4A5170" strokeWidth={f === 0 ? 0 : 2} />
       ))}
@@ -53,8 +61,8 @@ export function ChordDiagram({ id, size = 180, highlightString }: { id: ChordId;
               <circle cx={col(i)} cy={top - 16} r="5.5" fill="none" stroke="#3DFF9A" strokeWidth="2" />
             ) : (
               <g>
-                <circle cx={col(i)} cy={top + (fret - 0.5) * fretH} r="9" fill={hot ? "#C3A0FF" : "#9D5CFF"} />
-                <text x={col(i)} y={top + (fret - 0.5) * fretH + 4.5} textAnchor="middle" fontSize="12" fontWeight="800" fill="#fff" fontFamily="Manrope Variable, sans-serif">
+                <circle cx={col(i)} cy={top + (rel(fret) - 0.5) * fretH} r="9" fill={hot ? "#C3A0FF" : "#9D5CFF"} />
+                <text x={col(i)} y={top + (rel(fret) - 0.5) * fretH + 4.5} textAnchor="middle" fontSize="12" fontWeight="800" fill="#fff" fontFamily="Manrope Variable, sans-serif">
                   {finger}
                 </text>
               </g>
@@ -62,7 +70,7 @@ export function ChordDiagram({ id, size = 180, highlightString }: { id: ChordId;
           </g>
         );
       })}
-      {["1", "2", "3", "4"].map((n, f) => (
+      {[0, 1, 2, 3].map((f) => String(base + f)).map((n, f) => (
         <text key={n} x={x0 + gap * 5 + 12} y={top + (f + 0.5) * fretH + 4} fontSize="10" fill="#6A7394" fontFamily="Manrope Variable, sans-serif">
           {n}
         </text>
@@ -73,7 +81,7 @@ export function ChordDiagram({ id, size = 180, highlightString }: { id: ChordId;
 
 /* ------------------------------------------------------------------ */
 
-function useStrumJudge(target: ChordId | null, candidates: ChordId[] | undefined, onVerdict: (v: ChordVerdict) => void) {
+export function useStrumJudge(target: ChordId | null, candidates: ChordId[] | undefined, onVerdict: (v: ChordVerdict) => void) {
   const cb = useRef(onVerdict);
   cb.current = onVerdict;
   const tgt = useRef(target);

@@ -1,0 +1,317 @@
+{
+  "schemaVersion": 1,
+  "id": "greensleeves",
+  "title": "Greensleeves",
+  "artist": "Traditional",
+  "licence": "public-domain",
+  "licenceNote": "Traditional English tune, 16th century. Arranged for RiffQuest.",
+  "description": "A famous English folk tune, hundreds of years old. Three beats in a bar, like a waltz.",
+  "difficulty": 3,
+  "techniques": [
+    "melody",
+    "3/4 time",
+    "dotted rhythm"
+  ],
+  "tags": [
+    "classic",
+    "public domain"
+  ],
+  "timeSignature": {
+    "beatsPerBar": 3,
+    "beatUnit": 4
+  },
+  "tempo": {
+    "default": 80,
+    "min": 50,
+    "max": 140,
+    "challenge": 116
+  },
+  "instructions": [
+    "Count 1-2-3, 1-2-3: three beats in every bar.",
+    "Most of the tune is on the G, B and high e strings.",
+    "Long-short notes (dotted rhythms) give it a lilt."
+  ],
+  "tips": [
+    "Hum it first: you've probably heard it in films and games.",
+    "Fret 1 notes use finger 1, fret 3 uses finger 3."
+  ],
+  "sections": [
+    {
+      "id": "first",
+      "name": "First half",
+      "repeat": 1,
+      "events": [
+        {
+          "type": "rest",
+          "beats": 2
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 2,
+          "beats": 1,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 1,
+          "beats": 2,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 3,
+          "beats": 1,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 0,
+          "beats": 1.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 1,
+          "beats": 0.5,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 0,
+          "beats": 1,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 3,
+          "beats": 2,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 0,
+          "beats": 1,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 0,
+          "beats": 1.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 0,
+          "beats": 1,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 1,
+          "beats": 2,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 2,
+          "beats": 1,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 2,
+          "beats": 1.5,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 1,
+          "beats": 0.5,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 2,
+          "beats": 1,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 0,
+          "beats": 2,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 1,
+          "beats": 1,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 4,
+          "fret": 2,
+          "beats": 2,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 2,
+          "beats": 1,
+          "finger": 2
+        }
+      ]
+    },
+    {
+      "id": "second",
+      "name": "Second half",
+      "repeat": 1,
+      "events": [
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 1,
+          "beats": 2,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 3,
+          "beats": 1,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 0,
+          "beats": 1.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 1,
+          "beats": 0.5,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 0,
+          "beats": 1,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 3,
+          "beats": 2,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 0,
+          "beats": 1,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 0,
+          "beats": 1.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 0,
+          "beats": 1,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 1,
+          "beats": 1.5,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 2,
+          "beats": 1,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 1,
+          "beats": 1.5,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 4,
+          "fret": 4,
+          "beats": 0.5,
+          "finger": 4
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 1,
+          "beats": 1,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 2,
+          "beats": 3,
+          "finger": 2
+        }
+      ]
+    }
+  ]
+}

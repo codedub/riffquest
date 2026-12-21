@@ -1,0 +1,335 @@
+{
+  "id": 4,
+  "title": "The Rhythm Machine",
+  "description": "Strumming patterns, muted chucks and changing chords in time with the beat.",
+  "lessons": [
+    {
+      "id": "w4-feel-the-beat",
+      "title": "Feel the beat",
+      "objective": "Strum in time with a steady beat.",
+      "minutes": 4,
+      "xp": 35,
+      "steps": [
+        {
+          "type": "info",
+          "title": "Music has a heartbeat",
+          "body": [
+            "Every song has a steady beat underneath it, like a heartbeat. Musicians count it: 1, 2, 3, 4, then round again.",
+            "Four beats make a bar. Strumming in time with the beat is what makes a guitar sound like a song."
+          ]
+        },
+        {
+          "type": "info",
+          "title": "How the check works",
+          "body": [
+            "You'll hear a tick on every beat. The loud tick is beat 1.",
+            "Strum the open strings (or E minor) every time you see an arrow. The app listens to when you strum, not which notes, so only timing counts.",
+            "No microphone handy? Tap the big strum button instead."
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "How many beats are in one bar here?",
+          "options": [
+            "4",
+            "2",
+            "8"
+          ],
+          "answer": 0,
+          "explain": "Four beats in a bar, counted 1, 2, 3, 4."
+        },
+        {
+          "type": "rhythm",
+          "prompt": "Strum down on every beat",
+          "patterns": [
+            "quarters"
+          ],
+          "bars": 2,
+          "bpm": 70,
+          "target": 0.7
+        }
+      ]
+    },
+    {
+      "id": "w4-down-up",
+      "title": "Down and up",
+      "objective": "Strum eighth notes: down on the beat, up in between.",
+      "minutes": 5,
+      "xp": 40,
+      "steps": [
+        {
+          "type": "info",
+          "title": "Twice as many strums",
+          "body": [
+            "Count “1 and 2 and 3 and 4 and”. Strum down on the numbers and up on every “and”.",
+            "Keep your strumming hand moving down and up all the time, like a pendulum, even when you miss a strum."
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "When do you strum up?",
+          "options": [
+            "On the “and” between beats",
+            "On beat 1",
+            "Only at the end"
+          ],
+          "answer": 0,
+          "explain": "Down on the numbers, up on the “and”."
+        },
+        {
+          "type": "rhythm",
+          "prompt": "Down-up with E minor",
+          "patterns": [
+            "eighths"
+          ],
+          "bars": 2,
+          "bpm": 65,
+          "target": 0.7,
+          "chords": [
+            "Em",
+            "Em"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w4-campfire",
+      "title": "The campfire strum",
+      "objective": "Play the most famous strumming pattern.",
+      "minutes": 6,
+      "xp": 45,
+      "steps": [
+        {
+          "type": "info",
+          "title": "Down, down-up, up-down-up",
+          "body": [
+            "This pattern is used in thousands of songs. Say it out loud: “down, down-up, up-down-up”.",
+            "The secret: your hand keeps moving down and up all the time. On the gaps you just miss the strings."
+          ]
+        },
+        {
+          "type": "rhythm",
+          "prompt": "Campfire strum on G",
+          "patterns": [
+            "campfire"
+          ],
+          "bars": 2,
+          "bpm": 66,
+          "target": 0.7,
+          "chords": [
+            "G",
+            "G"
+          ]
+        },
+        {
+          "type": "rhythm",
+          "prompt": "Now a bit faster",
+          "patterns": [
+            "campfire"
+          ],
+          "bars": 2,
+          "bpm": 78,
+          "target": 0.65,
+          "chords": [
+            "G",
+            "G"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w4-chuck",
+      "title": "The chuck",
+      "objective": "Add a muted “chuck” on beats 2 and 4.",
+      "minutes": 5,
+      "xp": 45,
+      "steps": [
+        {
+          "type": "info",
+          "title": "Make a drum with your guitar",
+          "body": [
+            "A chuck is a strum with the side of your strumming hand resting on the strings, so it sounds like a snare drum.",
+            "The x on the lane means chuck. Strum, chuck, strum, chuck."
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "What does the x mean?",
+          "options": [
+            "A muted chuck",
+            "Skip the beat",
+            "Play louder"
+          ],
+          "answer": 0,
+          "explain": "Rest your hand on the strings and strum for a chuck."
+        },
+        {
+          "type": "rhythm",
+          "prompt": "Strum and chuck with E minor and A minor",
+          "patterns": [
+            "chuck"
+          ],
+          "bars": 4,
+          "bpm": 70,
+          "target": 0.7,
+          "chords": [
+            "Em",
+            "Am"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w4-changes-in-time",
+      "title": "Changes in time",
+      "objective": "Change chords without losing the beat.",
+      "minutes": 6,
+      "xp": 50,
+      "steps": [
+        {
+          "type": "info",
+          "title": "Keep the beat going",
+          "body": [
+            "Real songs change chord while the beat keeps going. If your fingers are late, keep strumming anyway: the beat matters most.",
+            "Start moving to the next chord on the last up-strum of the bar."
+          ]
+        },
+        {
+          "type": "changes",
+          "chords": [
+            "G",
+            "C"
+          ],
+          "rounds": 4,
+          "prompt": "Warm up: G to C"
+        },
+        {
+          "type": "rhythm",
+          "prompt": "Campfire strum: G then C",
+          "patterns": [
+            "campfire"
+          ],
+          "bars": 4,
+          "bpm": 64,
+          "target": 0.65,
+          "chords": [
+            "G",
+            "C"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w4-gallop",
+      "title": "The gallop",
+      "objective": "Play a fast galloping rhythm.",
+      "minutes": 5,
+      "xp": 45,
+      "steps": [
+        {
+          "type": "info",
+          "title": "Like a horse running",
+          "body": [
+            "The gallop is “down, down-up” on every beat: one long, two short.",
+            "It sounds great on rock songs. Keep it light and relaxed."
+          ]
+        },
+        {
+          "type": "rhythm",
+          "prompt": "Gallop on E minor",
+          "patterns": [
+            "gallop"
+          ],
+          "bars": 2,
+          "bpm": 56,
+          "target": 0.6,
+          "chords": [
+            "Em",
+            "Em"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w4-four-chord-song",
+      "title": "Four-chord song",
+      "objective": "Strum G, D, E minor and C in time.",
+      "minutes": 7,
+      "xp": 55,
+      "steps": [
+        {
+          "type": "info",
+          "title": "The magic four",
+          "body": [
+            "G, D, E minor and C in that order is one of the most used chord sequences in pop music.",
+            "Once you can strum it in time, you can play along with a huge number of songs."
+          ]
+        },
+        {
+          "type": "changes",
+          "chords": [
+            "G",
+            "D",
+            "Em",
+            "C"
+          ],
+          "rounds": 2,
+          "prompt": "Practise the four changes"
+        },
+        {
+          "type": "rhythm",
+          "prompt": "Down-up through all four chords",
+          "patterns": [
+            "eighths"
+          ],
+          "bars": 4,
+          "bpm": 62,
+          "target": 0.65,
+          "chords": [
+            "G",
+            "D",
+            "Em",
+            "C"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w4-boss-drum-off",
+      "title": "Boss: Drum-Off",
+      "objective": "Keep perfect time through a mix of patterns.",
+      "minutes": 8,
+      "xp": 80,
+      "boss": true,
+      "steps": [
+        {
+          "type": "info",
+          "title": "The drummer challenges you",
+          "body": [
+            "Four bars, four different patterns, four chords. Stay locked to the beat all the way through.",
+            "Get 75% of the strums on the beat to win."
+          ]
+        },
+        {
+          "type": "rhythm",
+          "prompt": "Drum-Off: campfire, chuck, down-up, campfire",
+          "patterns": [
+            "campfire",
+            "chuck",
+            "eighths",
+            "campfire"
+          ],
+          "bars": 4,
+          "bpm": 72,
+          "target": 0.75,
+          "chords": [
+            "G",
+            "C",
+            "D",
+            "G"
+          ]
+        }
+      ]
+    }
+  ]
+}

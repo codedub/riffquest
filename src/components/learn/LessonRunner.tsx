@@ -17,6 +17,7 @@ import { MicPanel } from "../MicPanel";
 import { Button, Icon, LinkButton, Stars, buttonClass } from "../ui";
 import { LessonVisual, StaticTab } from "./Visuals";
 import { ChordChanges, ChordCheck } from "../chords/ChordViews";
+import { RhythmDrill } from "../rhythm/RhythmDrill";
 
 export function LessonRunner({ lesson }: { lesson: Lesson }) {
   const hydrated = useHydrated();
@@ -133,6 +134,15 @@ function StepView({ step, lesson, stepIndex, onReady }: { step: LessonStep; less
           <h2 className="display text-4xl text-bone">{step.prompt}</h2>
           <div className="mt-5">
             <ChordCheck key={`${step.chord}-${step.mode}`} id={step.chord} mode={step.mode} onDone={onReady} />
+          </div>
+        </div>
+      );
+    case "rhythm":
+      return (
+        <div>
+          <h2 className="display text-4xl text-bone">{step.prompt}</h2>
+          <div className="mt-5">
+            <RhythmDrill key={stepIndex} patterns={step.patterns} bars={step.bars} bpm={step.bpm} chords={step.chords} target={step.target} onDone={onReady} />
           </div>
         </div>
       );

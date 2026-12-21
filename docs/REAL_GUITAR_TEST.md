@@ -50,7 +50,20 @@ If a string will not light up, try sensitivity 70% and move the device closer. N
 
 If most notes are "late" or "early" by the same amount, adjust Timing in Sound check by that amount.
 
-## 5. Also note
+## 5. Version 1.0 checks, 10 minutes
+
+| Check | Where | Pass if |
+|---|---|---|
+| Strum timing | `/learn/w4-feel-the-beat`, last step, 70 BPM | Strumming Em on each tick gives mostly Perfect or Great; ticks alone (not strumming) add no strums |
+| Extra strums | Same drill | Talking or tapping the guitar body is not counted as a strum (note any false strums) |
+| Hammer-on | `/play/hammer-time`, Wait for Me | The hammered note completes without picking it (note how hard you had to hammer) |
+| Slide | `/play/slide-rider` | Sliding from fret 2 to 4 completes the second note |
+| Power chord | `/chords` → E5 → Strum check | E5 passes; a full E major strum doesn't pass as A5 |
+| Barre F | `/chords` → F → String by string | Each string is heard when it rings clearly |
+| Fret Finder | `/arcade/fret-finder`, Low E | Correct notes are accepted the first time |
+| Jam Room | `/jam` | Band is in time; with headphones on, played notes light up on the scale |
+
+## 6. Also note
 
 - Any note that was heard as the wrong octave (only matters if Strict octave is on)
 - Any false notes from talking, tapping or the metronome
