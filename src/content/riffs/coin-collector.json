@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "id": "coin-collector",
+  "title": "Coin Collector",
+  "artist": "RiffQuest Original",
+  "licence": "original",
+  "description": "A bright, bouncy 8-bit tune on the high e string. Climb the frets like you are grabbing coins.",
+  "difficulty": 2,
+  "techniques": [
+    "one-string melody",
+    "eighth notes",
+    "position shifts"
+  ],
+  "tags": [
+    "game music",
+    "original"
+  ],
+  "tempo": {
+    "default": 96,
+    "min": 50,
+    "max": 160,
+    "challenge": 140
+  },
+  "instructions": [
+    "Everything is on the high e string, the thinnest one.",
+    "The notes climb up the neck, then jump back down. Slide your hand, don't lift it off.",
+    "Short notes first, then hold the long one for two beats."
+  ],
+  "tips": [
+    "Pick lightly. The thin string is loud.",
+    "Try Wait for Me, then race it in Play Along."
+  ],
+  "sections": [
+    {
+      "id": "collect",
+      "name": "Collect",
+      "repeat": 2,
+      "events": [
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 3,
+          "beats": 0.5,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 5,
+          "beats": 0.5,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 7,
+          "beats": 0.5,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 8,
+          "beats": 1,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 7,
+          "beats": 1,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 5,
+          "beats": 0.5,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 3,
+          "beats": 0.5,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 5,
+          "beats": 0.5,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 7,
+          "beats": 0.5,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 3,
+          "beats": 2,
+          "finger": 1
+        }
+      ]
+    },
+    {
+      "id": "power-up",
+      "name": "Power-up",
+      "repeat": 1,
+      "events": [
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 7,
+          "beats": 0.5,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 8,
+          "beats": 0.5,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 10,
+          "beats": 0.5,
+          "finger": 4
+        },
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 12,
+          "beats": 0.5,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 10,
+          "beats": 1,
+          "finger": 4
+        },
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 12,
+          "beats": 1,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 12,
+          "beats": 0.5,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 10,
+          "beats": 0.5,
+          "finger": 4
+        },
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 8,
+          "beats": 0.5,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 7,
+          "beats": 0.5,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 5,
+          "beats": 2,
+          "finger": 3
+        }
+      ]
+    }
+  ]
+}

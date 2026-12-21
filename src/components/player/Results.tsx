@@ -2,11 +2,14 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import type { RunResult } from "@/lib/game/scoring";
+import type { RunOutcome } from "@/lib/store/local";
+import { ACHIEVEMENTS, titleForLevel } from "@/lib/game/progression";
 import { Button, Stars, buttonClass } from "../ui";
 
 const HEADLINES = ["Good effort. Keep at it!", "Riff complete!", "Great playing!", "Flawless!"];
 
-export function Results({ result, onAgain }: { result: RunResult; onAgain: (bpm?: number) => void }) {
+export function Results({ result, outcome, onAgain }: { result: RunResult; outcome: RunOutcome | null; onAgain: (bpm?: number) => void }) {
+  const levelledUp = outcome && outcome.levelAfter > outcome.levelBefore;
   const pct = Math.round(result.accuracy * 100);
   return (
     <motion.div
@@ -20,7 +23,7 @@ export function Results({ result, onAgain }: { result: RunResult; onAgain: (bpm?
       data-testid="results"
     >
       <motion.div
-        className="panel w-full max-w-lg border-volt/30 bg-amp-800 p-6 text-center shadow-glow sm:p-8"
+        className="panel max-h-[92dvh] w-full max-w-lg overflow-y-auto border-volt/30 bg-amp-800 p-6 text-center shadow-glow sm:p-8"
         initial={{ scale: 0.9, y: 20 }}
         animate={{ scale: 1, y: 0 }}
         transition={{ type: "spring", stiffness: 260, damping: 22 }}
@@ -40,13 +43,50 @@ export function Results({ result, onAgain }: { result: RunResult; onAgain: (bpm?
           ) : (
             <Stat label="First try" value={`${result.firstTry}/${result.totalNotes}`} />
           )}
-          <Stat label="XP earned" value={`+${result.xp}`} accent />
+          <Stat label="XP earned" value={`+${outcome?.xpGained ?? result.xp}`} accent />
         </dl>
 
         {result.mode === "playalong" && (
           <p className="mt-4 text-sm text-steel">
             {result.judgements.perfect} perfect · {result.judgements.great} great · {result.judgements.good} good · {result.judgements.miss} missed
           </p>
+        )}
+
+        {outcome && (levelledUp || outcome.dailyCompleted || outcome.dadCompleted || outcome.newAchievements.length > 0) && (
+          <motion.ul
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.45 }}
+            className="mt-5 space-y-2 text-left"
+            data-testid="rewards"
+          >
+            {levelledUp && (
+              <li className="rounded-xl border border-volt/40 bg-volt/15 px-4 py-3">
+                <p className="display-wide text-lg text-bone">Level {outcome.levelAfter}!</p>
+                <p className="text-sm text-volt-light">{titleForLevel(outcome.levelAfter)}. Check your collection for new unlocks.</p>
+              </li>
+            )}
+            {outcome.dadCompleted && (
+              <li className="rounded-xl border border-blaze/40 bg-blaze/10 px-4 py-3">
+                <p className="display-wide text-lg text-bone">Dad’s challenge complete! +50 XP</p>
+                {outcome.dadCompleted.reward && <p className="text-sm text-blaze-light">Your reward: {outcome.dadCompleted.reward}</p>}
+              </li>
+            )}
+            {outcome.dailyCompleted && (
+              <li className="rounded-xl border border-neon/30 bg-neon/10 px-4 py-3">
+                <p className="display-wide text-lg text-bone">Daily challenge complete! +25 XP</p>
+              </li>
+            )}
+            {outcome.newAchievements.map((k) => {
+              const a = ACHIEVEMENTS.find((x) => x.key === k);
+              return a ? (
+                <li key={k} className="rounded-xl bg-stage-900 px-4 py-3">
+                  <p className="font-bold text-bone">Achievement unlocked: {a.name}</p>
+                  <p className="text-sm text-steel">{a.description}</p>
+                </li>
+              ) : null;
+            })}
+          </motion.ul>
         )}
 
         {result.suggestion && <p className="mt-4 rounded-xl bg-volt/10 px-4 py-3 text-[0.95rem] font-semibold text-volt-light">{result.suggestion.message}</p>}

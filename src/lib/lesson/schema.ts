@@ -43,6 +43,8 @@ export const RiffSchema = z
     description: z.string().max(240),
     difficulty: z.number().int().min(1).max(5),
     techniques: z.array(z.string()).default([]),
+    /** Library groupings, e.g. "game music", "classic", "original". */
+    tags: z.array(z.string().max(30)).max(8).default([]),
     tuning: z.enum(["standard", "dropD"]).default("standard"),
     timeSignature: z
       .object({ beatsPerBar: z.number().int().min(1).max(12), beatUnit: z.union([z.literal(4), z.literal(8)]) })

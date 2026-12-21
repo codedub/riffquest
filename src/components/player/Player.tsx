@@ -12,7 +12,7 @@ import { useMicState, useNoteEvents } from "@/lib/audio/hooks";
 import { LookaheadScheduler, type ScheduledItem } from "@/lib/audio/scheduler";
 import { PlayAlongSession, WaitModeSession, type RunResult } from "@/lib/game/scoring";
 import { Playhead } from "@/lib/game/playhead";
-import { recordRun, settingsStore, useProgress, useSettings, type ViewMode } from "@/lib/store/local";
+import { recordPractice, recordRun, settingsStore, useProgress, useSettings, type RunOutcome, type ViewMode } from "@/lib/store/local";
 import { Fretboard, type FretMarker } from "../Fretboard";
 import { HighwayView, TabView, type NoteState } from "../NoteViews";
 import { MicPanel } from "../MicPanel";
@@ -52,6 +52,7 @@ export function Player({ riff }: { riff: Riff }) {
   const [flash, setFlash] = useState<FretMarker | null>(null);
   const [countIn, setCountIn] = useState<number | null>(null);
   const [result, setResult] = useState<RunResult | null>(null);
+  const [outcome, setOutcome] = useState<RunOutcome | null>(null);
   const [loops, setLoops] = useState(0);
   const [clickTrack, setClickTrack] = useState(true);
   const [guideNotes, setGuideNotes] = useState(false);
@@ -76,6 +77,13 @@ export function Player({ riff }: { riff: Riff }) {
   const stageRef = useRef<HTMLElement>(null);
   const feedbackId = useRef(0);
   phaseRef.current = phase;
+
+  // Practice time: counts while a run, count-in or demo is active
+  useEffect(() => {
+    if (phase !== "playing" && phase !== "countin" && phase !== "demo") return;
+    const t = setInterval(() => recordPractice(5), 5000);
+    return () => clearInterval(t);
+  }, [phase]);
 
   useEffect(() => {
     setTunedThisSession(sessionStorage.getItem("rq.tuned") === "1");
@@ -135,9 +143,12 @@ export function Player({ riff }: { riff: Riff }) {
       setResult(r);
       setPhase("results");
       if (settings.soundEffects) getAudioEngine().playSfx("complete");
-      recordRun(riff.id, { stars: r.stars, accuracy: r.accuracy, score: r.score, bpm: r.bpm, xp: r.xp, notes: r.hits });
+      const challengeTempo = Boolean(riff.tempo.challenge && r.bpm >= riff.tempo.challenge);
+      setOutcome(
+        recordRun(riff.id, { stars: r.stars, accuracy: r.accuracy, score: r.score, bpm: r.bpm, xp: r.xp, notes: r.hits, mode: r.mode, challengeTempo }),
+      );
     },
-    [riff.id, settings.soundEffects, stopEverything],
+    [riff.id, riff.tempo.challenge, settings.soundEffects, stopEverything],
   );
 
   /* ---------------- Listen (demo) ---------------- */
@@ -672,6 +683,7 @@ export function Player({ riff }: { riff: Riff }) {
         {phase === "results" && result && (
           <Results
             result={result}
+            outcome={outcome}
             onAgain={(newBpm) => {
               if (newBpm) setBpm(newBpm);
               setPhase("ready");

@@ -5,6 +5,19 @@
  * offline cache. Nothing in here is ever sent anywhere in Phase 1.
  */
 import { useSyncExternalStore } from "react";
+import { RIFFS } from "@/content/riffs";
+import {
+  challengeMet,
+  currentStreak,
+  dailyChallenge,
+  dayKey,
+  earnedAchievements,
+  levelInfo,
+  DAD_BONUS_XP,
+  DAILY_BONUS_XP,
+  type Challenge,
+  type RunRecord,
+} from "../game/progression";
 
 export type ViewMode = "fretboard" | "tab" | "highway" | "combined";
 export type MotionPref = "system" | "reduced" | "full";
@@ -57,9 +70,84 @@ export interface Progress {
   xp: number;
   notesPlayed: number;
   best: Record<string, RiffBest>;
+  /** Most recent runs first, capped at 300. */
+  runs: RunRecord[];
+  /** Seconds practised per local day (YYYY-MM-DD). */
+  practice: Record<string, number>;
+  /** Achievement key → ISO date unlocked. */
+  achievements: Record<string, string>;
+  tunedAll: boolean;
+  dailyDone: Record<string, boolean>;
+  dadChallengesDone: number;
+  bestStreak: number;
 }
 
-export const DEFAULT_PROGRESS: Progress = { xp: 0, notesPlayed: 0, best: {} };
+export const DEFAULT_PROGRESS: Progress = {
+  xp: 0,
+  notesPlayed: 0,
+  best: {},
+  runs: [],
+  practice: {},
+  achievements: {},
+  tunedAll: false,
+  dailyDone: {},
+  dadChallengesDone: 0,
+  bestStreak: 0,
+};
+
+export interface Profile {
+  onboarded: boolean;
+  nickname: string;
+  avatar: string;
+  guitarType: "acoustic" | "electric";
+  finish: string;
+  genres: string[];
+  dailyGoalMin: number;
+  /** What the player said they can already do at onboarding. */
+  canAlready: string[];
+  createdAt: string;
+}
+
+export const DEFAULT_PROFILE: Profile = {
+  onboarded: false,
+  nickname: "",
+  avatar: "bolt",
+  guitarType: "acoustic",
+  finish: "sunburst",
+  genres: [],
+  dailyGoalMin: 10,
+  canAlready: [],
+  createdAt: "",
+};
+
+export interface DadChallenge extends Challenge {
+  reward: string;
+  setAt: string;
+  completedAt?: string;
+}
+
+export interface DadSettings {
+  pinHash: string;
+  childName: string;
+  welcomeTitle: string;
+  welcomeMessage: string;
+  /** Show the gift reveal on the next launch. */
+  welcomePending: boolean;
+  note: string;
+  noteAt: string;
+  challenge: DadChallenge | null;
+}
+
+export const DEFAULT_DAD: DadSettings = {
+  pinHash: "",
+  childName: "",
+  welcomeTitle: "Happy Christmas!",
+  welcomeMessage: "",
+  welcomePending: false,
+  note: "",
+  noteAt: "",
+  challenge: null,
+};
 
 function createStore<T extends object>(key: string, defaults: T) {
   let state: T = defaults;
@@ -112,22 +200,117 @@ function createStore<T extends object>(key: string, defaults: T) {
 
 export const settingsStore = createStore<Settings>("riffquest.settings.v1", DEFAULT_SETTINGS);
 export const progressStore = createStore<Progress>("riffquest.progress.v1", DEFAULT_PROGRESS);
+export const profileStore = createStore<Profile>("riffquest.profile.v1", DEFAULT_PROFILE);
+export const dadStore = createStore<DadSettings>("riffquest.dad.v1", DEFAULT_DAD);
 
 export const useSettings = settingsStore.useStore;
 export const useProgress = progressStore.useStore;
+export const useProfile = profileStore.useStore;
+export const useDad = dadStore.useStore;
 
-/** Record a finished run. Bests only ever go up; earned progress is never removed. */
-export function recordRun(riffId: string, r: { stars: number; accuracy: number; score: number; bpm: number; xp: number; notes: number }) {
+/** Client-side hydration guard: true after the first render in the browser. */
+export function useHydrated(): boolean {
+  return useSyncExternalStore(
+    () => () => undefined,
+    () => true,
+    () => false,
+  );
+}
+
+export interface RunOutcome {
+  xpGained: number;
+  levelBefore: number;
+  levelAfter: number;
+  newAchievements: string[];
+  dailyCompleted: boolean;
+  dadCompleted: DadChallenge | null;
+}
+
+const GAME_RIFFS = RIFFS.filter((r) => r.tags.includes("game music")).map((r) => r.id);
+
+function unlockAchievements(p: Progress): { achievements: Record<string, string>; fresh: string[] } {
+  const bestStars = Object.fromEntries(Object.entries(p.best).map(([k, v]) => [k, v.stars]));
+  const earned = earnedAchievements({ ...p, bestStars, gameRiffIds: GAME_RIFFS });
+  const fresh = earned.filter((k) => !p.achievements[k]);
+  const now = new Date().toISOString();
+  const achievements = { ...p.achievements };
+  fresh.forEach((k) => (achievements[k] = now));
+  return { achievements, fresh };
+}
+
+/**
+ * Record a finished run. Bests only ever go up; earned progress is never removed.
+ * Also checks the daily challenge, Dad's challenge and achievements.
+ */
+export function recordRun(
+  riffId: string,
+  r: { stars: number; accuracy: number; score: number; bpm: number; xp: number; notes: number; mode: "wait" | "playalong"; challengeTempo: boolean },
+): RunOutcome {
+  const before = progressStore.get();
+  const day = dayKey();
+  const run: RunRecord = { riffId, mode: r.mode, stars: r.stars, accuracy: r.accuracy, bpm: r.bpm, xp: r.xp, day, at: new Date().toISOString(), challengeTempo: r.challengeTempo };
+
+  const daily = dailyChallenge(RIFFS, Object.keys(before.best), day);
+  const dailyCompleted = !before.dailyDone[day] && challengeMet(daily, run);
+
+  const dad = dadStore.get().challenge;
+  const dadCompleted = dad && !dad.completedAt && challengeMet(dad, run) ? { ...dad, completedAt: run.at } : null;
+  if (dadCompleted) dadStore.set({ challenge: dadCompleted });
+
+  const bonus = (dailyCompleted ? DAILY_BONUS_XP : 0) + (dadCompleted ? DAD_BONUS_XP : 0);
+  const prev = before.best[riffId];
+  const next: RiffBest = {
+    stars: Math.max(prev?.stars ?? 0, r.stars),
+    accuracy: Math.max(prev?.accuracy ?? 0, r.accuracy),
+    score: Math.max(prev?.score ?? 0, r.score),
+    bestBpm: r.stars >= 2 ? Math.max(prev?.bestBpm ?? 0, r.bpm) : prev?.bestBpm ?? 0,
+    plays: (prev?.plays ?? 0) + 1,
+    lastPlayed: run.at,
+  };
+  let updated: Progress = {
+    ...before,
+    xp: before.xp + r.xp + bonus,
+    notesPlayed: before.notesPlayed + r.notes,
+    best: { ...before.best, [riffId]: next },
+    runs: [run, ...before.runs].slice(0, 300),
+    dailyDone: dailyCompleted ? { ...before.dailyDone, [day]: true } : before.dailyDone,
+    dadChallengesDone: before.dadChallengesDone + (dadCompleted ? 1 : 0),
+  };
+  const { achievements, fresh } = unlockAchievements(updated);
+  updated = { ...updated, achievements };
+  progressStore.set(updated);
+  return {
+    xpGained: r.xp + bonus,
+    levelBefore: levelInfo(before.xp).level,
+    levelAfter: levelInfo(updated.xp).level,
+    newAchievements: fresh,
+    dailyCompleted,
+    dadCompleted,
+  };
+}
+
+/** Add practice time for today (called every few seconds while playing). */
+export function recordPractice(seconds: number): void {
+  const day = dayKey();
   progressStore.set((p) => {
-    const prev = p.best[riffId];
-    const next: RiffBest = {
-      stars: Math.max(prev?.stars ?? 0, r.stars),
-      accuracy: Math.max(prev?.accuracy ?? 0, r.accuracy),
-      score: Math.max(prev?.score ?? 0, r.score),
-      bestBpm: r.stars >= 2 ? Math.max(prev?.bestBpm ?? 0, r.bpm) : prev?.bestBpm ?? 0,
-      plays: (prev?.plays ?? 0) + 1,
-      lastPlayed: new Date().toISOString(),
-    };
-    return { xp: p.xp + r.xp, notesPlayed: p.notesPlayed + r.notes, best: { ...p.best, [riffId]: next } };
+    const practice = { ...p.practice, [day]: (p.practice[day] ?? 0) + seconds };
+    return { practice, bestStreak: Math.max(p.bestStreak, currentStreak(practice, day)) };
   });
+}
+
+/** Notes heard outside a scored run (sound check, free play) still count. */
+export function recordTunedAll(): string[] {
+  const p = progressStore.get();
+  if (p.tunedAll) return [];
+  const updated = { ...p, tunedAll: true };
+  const { achievements, fresh } = unlockAchievements(updated);
+  progressStore.set({ tunedAll: true, achievements });
+  return fresh;
+}
+
+/** SHA-256 of the PIN. Device-level protection for Dad Mode, not account security. */
+export async function hashPin(pin: string): Promise<string> {
+  const data = new TextEncoder().encode(`riffquest:${pin}`);
+  const digest = await crypto.subtle.digest("SHA-256", data);
+  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
 }

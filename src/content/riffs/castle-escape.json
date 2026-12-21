@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "id": "castle-escape",
+  "title": "Castle Escape",
+  "artist": "RiffQuest Original",
+  "licence": "original",
+  "description": "Creepy castle music on the low E string. Tiny one-fret steps make it sound sneaky.",
+  "difficulty": 2,
+  "techniques": [
+    "one-string riff",
+    "eighth notes",
+    "chromatic steps"
+  ],
+  "tags": [
+    "game music",
+    "original"
+  ],
+  "tempo": {
+    "default": 90,
+    "min": 50,
+    "max": 160,
+    "challenge": 130
+  },
+  "instructions": [
+    "All on the low E string, the thickest one.",
+    "Frets 1, 2 and 3 sit right next to each other. One finger per fret.",
+    "Keep it quiet and sneaky, then go big on the boss door."
+  ],
+  "tips": [
+    "Use finger 1 for fret 1, finger 2 for fret 2 and finger 3 for fret 3.",
+    "Mute the string with your picking hand at the end for a dramatic stop."
+  ],
+  "sections": [
+    {
+      "id": "dungeon",
+      "name": "Dungeon",
+      "repeat": 2,
+      "events": [
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 1,
+          "beats": 0.5,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 3,
+          "beats": 0.5,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 1,
+          "beats": 0.5,
+          "finger": 1
+        }
+      ]
+    },
+    {
+      "id": "boss-door",
+      "name": "Boss door",
+      "repeat": 1,
+      "events": [
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 5,
+          "beats": 0.5,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 4,
+          "beats": 0.5,
+          "finger": 4
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 3,
+          "beats": 0.5,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 4,
+          "beats": 0.5,
+          "finger": 4
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 1,
+          "beats": 1,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 2,
+          "finger": 0
+        },
+        {
+          "type": "rest",
+          "beats": 2
+        }
+      ]
+    }
+  ]
+}

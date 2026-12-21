@@ -20,6 +20,13 @@
 - [x] 74 unit tests, 8 browser tests with simulated microphone
 - [x] Dockerfile, Compose, Caddy site block, deploy script, docs
 
+## Done (Christmas build, part 1)
+
+- [x] Game music pack: Korobeiniki and Mountain King (public domain), Coin Collector and Castle Escape (original); tags and library filters
+- [x] Progression: levels and titles, streaks, daily goal, daily challenge, 16 achievements, finishes and badges (93 unit tests)
+- [x] Gift reveal, onboarding, dashboard, collection, Dad Mode with PIN
+- [x] Christmas-morning browser test
+
 ## Next
 
 - [ ] Run docs/REAL_GUITAR_TEST.md on iPad, phone and laptop; record results in this file

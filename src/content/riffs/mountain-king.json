@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "id": "mountain-king",
+  "title": "Mountain King",
+  "artist": "Edvard Grieg (arr. RiffQuest)",
+  "licence": "public-domain",
+  "licenceNote": "From 'In the Hall of the Mountain King' by Edvard Grieg (1875), in the public domain. This low-string arrangement is original to RiffQuest.",
+  "description": "Sneaky, spooky and it gets faster and faster. A boss-level classic on the three thickest strings.",
+  "difficulty": 3,
+  "techniques": [
+    "string crossing",
+    "eighth notes",
+    "speeding up"
+  ],
+  "tags": [
+    "game music",
+    "classic"
+  ],
+  "tempo": {
+    "default": 80,
+    "min": 50,
+    "max": 170,
+    "challenge": 150
+  },
+  "instructions": [
+    "Uses the low E, A and D strings.",
+    "Start slow and sneaky. When you can play it cleanly, push the tempo up every time.",
+    "The long notes get a full beat. Everything else is two notes per beat."
+  ],
+  "tips": [
+    "In the original, the orchestra speeds up until it is chaos. Try the challenge tempo!",
+    "Keep your first finger ready on fret 2 of the A string."
+  ],
+  "sections": [
+    {
+      "id": "sneak",
+      "name": "Sneak",
+      "repeat": 1,
+      "events": [
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 3,
+          "beats": 0.5,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 3,
+          "beats": 0.5,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 2,
+          "beats": 1,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 1,
+          "beats": 0.5,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 1,
+          "beats": 1,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 1,
+          "beats": 0.5,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 0,
+          "beats": 1,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 3,
+          "beats": 0.5,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 3,
+          "beats": 0.5,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 4,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 4,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 3,
+          "beats": 0.5,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 4,
+          "fret": 0,
+          "beats": 2,
+          "finger": 0
+        }
+      ]
+    }
+  ]
+}

@@ -19,19 +19,20 @@ Goal: prove that a real acoustic guitar can control the app in a browser.
 - ✅ Docker, Compose, proxy examples, health check
 - ⬜ **Real guitar validation on iPad, phone and laptop** (docs/REAL_GUITAR_TEST.md) ← gate for Phase 2 detection tuning
 
-## Phase 2: Christmas MVP ⬜
+## Phase 2: Christmas MVP 🔶
 
 Target: usable gift build. Recommended order, so a useful version exists at every step:
 
-1. Server foundations: PostgreSQL + Prisma, migrations, seed, parent/child roles, PIN sign-in for the child, password for the parent, rate limiting, nightly backup
-2. Onboarding: nickname, avatar, virtual guitar, acoustic/electric, handedness, genres, artists, daily goal, mic setup, tuning, optional skip-ahead assessment ("I can already play Seven Nation Army on one string", "I know C and F")
-3. Christmas welcome message from Dad on first launch (editable in the parent dashboard)
-4. Home dashboard: level, XP bar, streak, practice time, daily goal ring, continue button, daily challenge, Dad's latest challenge, quick tuner
+1. ✅ Onboarding: nickname, badge, guitar type and finish, handedness, what he can already play (skip-ahead), daily goal, genres, sound check
+2. ✅ Christmas gift reveal with Dad's message on first launch (set in Dad Mode, "Wrap it up")
+3. ✅ Home dashboard: level, XP bar, streak, today's goal ring, totals, Start playing, daily challenge, Dad's challenge, Dad's note, latest trophies, riff filters
+4. ✅ Game music pack (Korobeiniki, Mountain King, Coin Collector, Castle Escape)
+4a. ⬜ Server foundations: PostgreSQL + Drizzle or Prisma, migrations, parent/child roles, PIN sign-in for the child, password for the parent, rate limiting, nightly backup, sync of the device-local progress
 5. World 1 (10 lessons) and the first 5 of World 2: 15 complete lessons with objective, demo, exercise, feedback, stars, harder challenge
 6. 10 playable riffs (original and public domain)
-7. XP, levels (career titles), achievements, trophy shelf
+7. ✅ XP, levels (career titles), 16 achievements, trophy cabinet, unlockable guitar finishes and badges
 8. Riff Runner arcade game (note highway, multiplier, difficulty levels, personal bests)
-9. Basic parent dashboard: practice history, accuracy trend, set challenge, send message, configure goal and welcome text, export JSON
+9. ✅ Basic parent dashboard (Dad Mode, device-local): practice history, per-riff bests, recent runs, set challenge with reward, home-screen note, goal, welcome text, export JSON
 10. Custom riff editor (visual, no code), preview, listen, test microphone scoring, publish to child's library, JSON import/export
 11. Service worker: offline practice of downloaded content, sync when back online
 12. Docker deployment to the confirmed subdomain

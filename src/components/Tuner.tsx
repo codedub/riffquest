@@ -10,6 +10,7 @@ import { median, nearestString, readingForString, tuningGuidance, IN_TUNE_CENTS,
 import { MicPanel, LevelMeter } from "./MicPanel";
 import { Button, Icon, Segmented, buttonClass } from "./ui";
 import { useLiveFrame } from "@/lib/audio/hooks";
+import { recordTunedAll } from "@/lib/store/local";
 
 const DEG_PER_CENT = 1.2; // ±50 cents → ±60°
 
@@ -75,7 +76,10 @@ export function Tuner() {
   }, [target, tuning]);
 
   useEffect(() => {
-    if (tuned.size === 6) sessionStorage.setItem("rq.tuned", "1");
+    if (tuned.size === 6) {
+      sessionStorage.setItem("rq.tuned", "1");
+      recordTunedAll();
+    }
   }, [tuned]);
 
   const guidance = reading ? tuningGuidance(reading.cents) : null;

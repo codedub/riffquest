@@ -1,0 +1,313 @@
+{
+  "schemaVersion": 1,
+  "id": "korobeiniki",
+  "title": "Korobeiniki",
+  "artist": "Russian folk song (arr. RiffQuest)",
+  "licence": "public-domain",
+  "licenceNote": "Traditional Russian folk song (1861), in the public domain. Famous as the tune of the Tetris video game. This arrangement is original to RiffQuest.",
+  "description": "The falling-blocks tune everyone knows. Your first melody across three strings: G, B and high e.",
+  "difficulty": 3,
+  "techniques": [
+    "melody",
+    "string crossing",
+    "dotted rhythm"
+  ],
+  "tags": [
+    "game music",
+    "classic"
+  ],
+  "tempo": {
+    "default": 84,
+    "min": 50,
+    "max": 160,
+    "challenge": 140
+  },
+  "instructions": [
+    "Line one uses the B string, with one note on the G string.",
+    "Line two climbs up to the high e string.",
+    "Listen first. You already know how this goes!"
+  ],
+  "tips": [
+    "The note after a long-short pair always feels like it is skipping. That is the dotted rhythm.",
+    "Learn each line in Practice mode, then put them together."
+  ],
+  "sections": [
+    {
+      "id": "line-one",
+      "name": "Line one",
+      "repeat": 1,
+      "events": [
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 5,
+          "beats": 1,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 1,
+          "beats": 0.5,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 3,
+          "beats": 1,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 1,
+          "beats": 0.5,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 2,
+          "beats": 1,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 1,
+          "beats": 0.5,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 5,
+          "beats": 1,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 3,
+          "beats": 0.5,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 1,
+          "beats": 0.5,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 0,
+          "beats": 1.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 1,
+          "beats": 0.5,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 3,
+          "beats": 1,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 5,
+          "beats": 1,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 1,
+          "beats": 1,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 2,
+          "beats": 1,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 2,
+          "beats": 2,
+          "finger": 2
+        }
+      ]
+    },
+    {
+      "id": "line-two",
+      "name": "Line two",
+      "repeat": 1,
+      "events": [
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 3,
+          "beats": 1.5,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 1,
+          "beats": 0.5,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 5,
+          "beats": 1,
+          "finger": 4
+        },
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 3,
+          "beats": 0.5,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 1,
+          "beats": 0.5,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 0,
+          "beats": 1.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 1,
+          "beats": 0.5,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 0,
+          "beats": 1,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 3,
+          "beats": 0.5,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 1,
+          "beats": 0.5,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 0,
+          "beats": 1,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 1,
+          "beats": 0.5,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 3,
+          "beats": 1,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 0,
+          "beats": 1,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 1,
+          "beats": 1,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 2,
+          "beats": 1,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 2,
+          "beats": 1,
+          "finger": 2
+        },
+        {
+          "type": "rest",
+          "beats": 1
+        }
+      ]
+    }
+  ]
+}

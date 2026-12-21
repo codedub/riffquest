@@ -4,7 +4,7 @@ A gamified guitar learning web app that listens to a real acoustic guitar throug
 
 Built as a private family project. No adverts, no tracking, no purchases, no public profiles. Microphone audio is analysed on the device and never recorded, stored or uploaded.
 
-## Current status: Phase 1 (technical proof of concept)
+## Current status: Phase 1 complete, Christmas build (Phase 2) in progress
 
 | Area | Status |
 |---|---|
@@ -17,10 +17,13 @@ Built as a private family project. No adverts, no tracking, no purchases, no pub
 | Karplus-Strong guitar synthesis for demos and tap-to-hear | Done |
 | Wait for Me, Play Along and Practice modes, section looping, adjustable tempo | Done |
 | Scoring, stars, XP and tempo advice; progress saved on the device | Done |
-| Four playable riffs (three original, one public domain) | Done |
+| Eight playable riffs: five original, three public domain (incl. a game music pack: Korobeiniki, Mountain King, Coin Collector, Castle Escape) | Done |
 | No-microphone fallback ("I played it") | Done |
 | Docker image, Compose file, Caddy site block, deploy script, health check | Written; image not built in the dev sandbox (see Testing) |
-| Accounts, parent dashboard, lessons, arcade, sync | Phase 2 onwards (see ROADMAP.md) |
+| Christmas gift reveal with Dad's message, onboarding (name, badge, guitar, hand, skills, goal, genres) | Done |
+| Levels and career titles, XP, streaks, daily goal, daily challenge, 16 achievements, trophy cabinet, guitar finishes and badges | Done |
+| Dad Mode (PIN): welcome message, "Wrap it up", Dad's challenge with real-world reward, home-screen note, progress, export | Done (device-local) |
+| Server accounts and sync, World 1 lessons, arcade, riff editor | Next (see ROADMAP.md) |
 
 ## Quick start
 
@@ -55,8 +58,8 @@ Open that address on the iPad, accept the certificate warning, then allow the mi
 
 **Simulated tests (automated, all passing)**
 
-- 74 unit tests: note and frequency maths, string and fret mapping, pitch detection on generated sine, harmonic, noisy, missing-fundamental and Karplus-Strong plucked-string signals at 44.1 and 48 kHz, onset and anti-repeat logic, scoring, XP, tempo advice, lesson schema, timeline, tuner guidance, latency calibration and the scheduler.
-- 8 browser tests in headless Chrome. Chrome's fake microphone plays a generated WAV of synthesised guitar plucks, so the full chain (getUserMedia → Web Audio → detector → scoring → UI) runs in a real browser. One test completes a whole riff in Wait for Me from the "microphone" alone.
+- 93 unit tests: note and frequency maths, string and fret mapping, pitch detection on generated sine, harmonic, noisy, missing-fundamental and Karplus-Strong plucked-string signals at 44.1 and 48 kHz, onset and anti-repeat logic, scoring, XP, tempo advice, lesson schema, timeline, tuner guidance, latency calibration and the scheduler.
+- 9 browser tests in headless Chrome, including the full Christmas-morning journey (Dad wraps the gift, the gift opens, onboarding, tailored dashboard, Dad's challenge). Chrome's fake microphone plays a generated WAV of synthesised guitar plucks, so the full chain (getUserMedia → Web Audio → detector → scoring → UI) runs in a real browser. One test completes a whole riff in Wait for Me from the "microphone" alone.
 
 **Not yet tested**
 
