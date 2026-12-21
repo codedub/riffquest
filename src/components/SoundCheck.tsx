@@ -9,6 +9,7 @@ import { STRING_NUMBERS, TUNINGS, type StringNumber } from "@/lib/music/guitar";
 import { noteName, notesMatch } from "@/lib/music/notes";
 import { settingsStore, useSettings, type MotionPref } from "@/lib/store/local";
 import { LevelMeter, MicPanel } from "./MicPanel";
+import { MicHealth } from "./MicHealth";
 import { Button, Icon, RangeSlider, Segmented, Toggle } from "./ui";
 
 function Step({ n, title, children, done }: { n: number; title: string; children: React.ReactNode; done?: boolean }) {
@@ -108,6 +109,7 @@ export function SoundCheck() {
         {live ? (
           <div className="space-y-3">
             <LevelMeter frame={frame} />
+            <MicHealth always />
             <div className="flex flex-wrap items-center gap-x-6 gap-y-1 text-sm text-steel" aria-live="polite">
               <span>
                 Hearing:{" "}

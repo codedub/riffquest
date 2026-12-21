@@ -45,6 +45,7 @@ test.describe("Key journeys (simulated microphone)", () => {
     await page.goto("/setup");
     await page.getByRole("button", { name: /turn on the microphone/i }).click();
     await expect(page.getByTestId("live-note")).not.toHaveText("nothing yet", { timeout: 15_000 });
+    await expect(page.getByTestId("mic-health")).toContainText("signal is arriving");
     // all six string tiles turn green within one loop of the fixture (~11 s)
     await expect(page.locator(".border-neon")).toHaveCount(6, { timeout: 25_000 });
   });

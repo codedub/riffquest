@@ -16,6 +16,7 @@ import { recordPractice, recordRun, settingsStore, useProgress, useSettings, typ
 import { Fretboard, type FretMarker } from "../Fretboard";
 import { HighwayView, TabView, type NoteState } from "../NoteViews";
 import { MicPanel } from "../MicPanel";
+import { MicHealth } from "../MicHealth";
 import { Button, Icon, RangeSlider, Segmented, Stars, Toggle } from "../ui";
 import { Results } from "./Results";
 import { findLesson } from "@/content/lessons";
@@ -613,6 +614,7 @@ export function Player({ riff }: { riff: Riff }) {
       </div>
 
       {mic !== "live" && <MicPanel compact />}
+      <MicHealth />
 
       {/* Controls */}
       <section className="grid gap-4 lg:grid-cols-[1fr_1fr]" aria-label="Practice options">

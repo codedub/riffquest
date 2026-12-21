@@ -88,7 +88,17 @@ Planned approach:
 - Per-device profiles (iPad vs phone) for gate and latency.
 - Recording-free regression tests using authorised recordings of real guitars.
 
-## 9. iOS and Safari notes (to verify on hardware)
+## 9. iOS and Safari notes
+
+Measures in the engine (version 0.3.1):
+
+- The microphone is opened first, then a fresh AudioContext is created. A context created before the microphone can deliver silence on iPad/iPhone.
+- The analyser feeds a silent (gain 0) node connected to the speakers. Safari only processes nodes that lead to the destination; without this the analyser reads zeros. Nothing from the microphone is audible.
+- The context is resumed whenever it is suspended or "interrupted" (backgrounding, calls, Siri), on return to the page and on the next tap.
+- Watchdog: if a live microphone reads exact digital silence for 2.5 s, the audio graph is rebuilt automatically (up to twice).
+- Sound check, Tuner, Player and Riff Runner show a "no sound is reaching RiffQuest" panel with iPad-specific causes (Bluetooth headphones taking over the microphone, another app using it, Safari website permission) and technical details to report.
+
+Still to verify on hardware:
 
 - The AudioContext and microphone start only from a tap; the engine is built for that.
 - iOS may ignore the request to disable voice processing on some versions; if detection is weak, raise sensitivity.

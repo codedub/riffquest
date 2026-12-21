@@ -13,6 +13,7 @@ import { recordArcade, recordPractice, useHydrated, useProgress, useSettings, ty
 import type { TimedNote } from "@/lib/lesson/timeline";
 import { HighwayCanvas, type GemState, type HighwayHandle } from "./HighwayCanvas";
 import { MicPanel } from "../MicPanel";
+import { MicHealth } from "../MicHealth";
 import { Button, Icon, RangeSlider, Segmented, Stars, Toggle, buttonClass } from "../ui";
 
 const GAME = "riff-runner";
@@ -287,6 +288,7 @@ export function RiffRunner() {
       </section>
 
       {mic !== "live" && <MicPanel compact />}
+      <MicHealth />
 
       {!running && (
         <section className="grid gap-4 lg:grid-cols-[1.3fr_1fr]" aria-label="Game options">

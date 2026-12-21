@@ -8,6 +8,7 @@ import { noteName } from "@/lib/music/notes";
 import { STRING_NAMES } from "@/lib/music/describe";
 import { median, nearestString, readingForString, tuningGuidance, IN_TUNE_CENTS, type StringReading } from "@/lib/music/tuner";
 import { MicPanel, LevelMeter } from "./MicPanel";
+import { MicHealth } from "./MicHealth";
 import { Button, Icon, Segmented, buttonClass } from "./ui";
 import { useLiveFrame } from "@/lib/audio/hooks";
 import { recordTunedAll } from "@/lib/store/local";
@@ -117,6 +118,7 @@ export function Tuner() {
       </header>
 
       {mic !== "live" && <MicPanel />}
+      <MicHealth />
 
       <section className="panel relative overflow-hidden px-4 pb-6 pt-4 sm:px-8" aria-label="Tuning gauge">
         <div className="mx-auto max-w-xl">

@@ -37,6 +37,11 @@ class AudioEngine {
   private stream: MediaStream | null = null;
   private source: MediaStreamAudioSourceNode | null = null;
   private analyser: AnalyserNode | null = null;
+  private sink: GainNode | null = null;
+  private trackMuted = false;
+  private heardSignal = false;
+  private silentSince = 0;
+  private repairs = 0;
   private buffer: Float32Array<ArrayBuffer> = new Float32Array(WINDOW);
   private detector: McLeodPitchDetector | null = null;
   readonly tracker = new NoteTracker({ gate: 0.01 });
@@ -96,29 +101,24 @@ class AudioEngine {
     if (!navigator.mediaDevices?.getUserMedia) return this.setState("unsupported");
     this.setState("requesting");
     try {
-      const ctx = await this.ensureContext();
-      const raw = {
-        echoCancellation: false,
-        noiseSuppression: false,
-        autoGainControl: false,
-        channelCount: 1,
-      };
+      // 1. Microphone first. On iPad/iPhone Safari, an AudioContext that was
+      //    created before the microphone opened can deliver silence, so the
+      //    context is (re)built after the stream exists.
+      const raw = { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 };
       try {
         this.stream = await navigator.mediaDevices.getUserMedia({ audio: raw });
       } catch (e) {
-        if ((e as Error).name === "OverconstrainedError") {
-          this.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        } else throw e;
+        if ((e as Error).name === "OverconstrainedError") this.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        else throw e;
       }
-      this.source = ctx.createMediaStreamSource(this.stream);
-      this.analyser = ctx.createAnalyser();
-      this.analyser.fftSize = WINDOW;
-      this.analyser.smoothingTimeConstant = 0;
-      this.source.connect(this.analyser);
-      this.detector = new McLeodPitchDetector({ sampleRate: ctx.sampleRate, windowSize: WINDOW });
-      this.tracker.reset();
+      await this.rebuildContext();
+      this.wireInput();
+      const track = this.stream.getAudioTracks()[0];
+      track?.addEventListener("ended", () => this.stopMic("error"));
+      track?.addEventListener("mute", () => (this.trackMuted = true));
+      track?.addEventListener("unmute", () => (this.trackMuted = false));
+      this.installResumeHandlers();
       this.timer = setInterval(() => this.poll(), POLL_MS);
-      this.stream.getAudioTracks()[0]?.addEventListener("ended", () => this.stopMic("error"));
       return this.setState("live");
     } catch (e) {
       const err = e as Error;
@@ -128,10 +128,75 @@ class AudioEngine {
     }
   }
 
+  /** Close any existing context and start a fresh one (keeps the master output chain). */
+  private async rebuildContext(): Promise<AudioContext> {
+    if (this.ctx) {
+      try {
+        await this.ctx.close();
+      } catch {
+        /* already closed */
+      }
+      this.ctx = null;
+      this.pluckCache.clear();
+    }
+    return this.ensureContext();
+  }
+
+  /**
+   * mic → analyser → silent gain → speakers. Safari only processes nodes that
+   * lead to the destination; without this sink the analyser reads all zeros.
+   * The gain is 0, so nothing from the microphone is ever heard.
+   */
+  private wireInput(): void {
+    const ctx = this.ctx!;
+    this.source?.disconnect();
+    this.source = ctx.createMediaStreamSource(this.stream!);
+    this.analyser = ctx.createAnalyser();
+    this.analyser.fftSize = WINDOW;
+    this.analyser.smoothingTimeConstant = 0;
+    this.sink = ctx.createGain();
+    this.sink.gain.value = 0;
+    this.source.connect(this.analyser);
+    this.analyser.connect(this.sink);
+    this.sink.connect(ctx.destination);
+    this.detector = new McLeodPitchDetector({ sampleRate: ctx.sampleRate, windowSize: WINDOW });
+    this.tracker.reset();
+    this.silentSince = 0;
+    this.heardSignal = false;
+  }
+
+  private resumeInstalled = false;
+  /** iOS suspends or "interrupts" audio when the app is backgrounded or a call comes in. */
+  private installResumeHandlers(): void {
+    if (this.resumeInstalled) return;
+    this.resumeInstalled = true;
+    const resume = () => {
+      if (this.ctx && this.ctx.state !== "running" && this.micState === "live") this.ctx.resume().catch(() => undefined);
+    };
+    document.addEventListener("visibilitychange", () => document.visibilityState === "visible" && resume());
+    window.addEventListener("pointerdown", resume, { passive: true });
+    window.addEventListener("focus", resume);
+  }
+
+  /** What the Sound check shows when the microphone seems silent. */
+  diagnostics(): { contextState: string; sampleRate: number; receiving: boolean; trackMuted: boolean; device: string; repaired: boolean } {
+    const track = this.stream?.getAudioTracks()[0];
+    return {
+      contextState: this.ctx?.state ?? "none",
+      sampleRate: this.ctx?.sampleRate ?? 0,
+      receiving: this.heardSignal,
+      trackMuted: this.trackMuted || Boolean(track?.muted),
+      device: track?.label || "unknown",
+      repaired: this.repairs > 0,
+    };
+  }
+
   stopMic(next: MicState = "idle"): void {
     if (this.timer) clearInterval(this.timer);
     this.timer = null;
     this.source?.disconnect();
+    this.sink?.disconnect();
+    this.sink = null;
     this.stream?.getTracks().forEach((t) => t.stop());
     this.stream = null;
     this.source = null;
@@ -147,9 +212,24 @@ class AudioEngine {
 
   private poll(): void {
     if (!this.analyser || !this.detector) return;
+    if (this.ctx && this.ctx.state !== "running") this.ctx.resume().catch(() => undefined);
     this.analyser.getFloatTimeDomainData(this.buffer);
     const level = rms(this.buffer);
     const time = this.now();
+    // Watchdog: a live microphone is never exactly silent. If it is, rebuild the graph once.
+    if (level > 0) {
+      this.heardSignal = true;
+      this.silentSince = 0;
+    } else if (!this.heardSignal) {
+      const nowMs = performance.now();
+      if (!this.silentSince) this.silentSince = nowMs;
+      else if (nowMs - this.silentSince > 2500 && this.repairs < 2) {
+        this.repairs++;
+        this.silentSince = 0;
+        this.rebuildContext().then(() => this.wireInput());
+        return;
+      }
+    }
     const suppressed = time < this.suppressUntil;
     const pitch = level >= this.tracker.gate * 0.8 ? this.detector.detect(this.buffer) : null;
     const frame: LiveFrame = { time, rms: level, gate: this.tracker.gate, pitch, suppressed };
