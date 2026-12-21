@@ -112,7 +112,7 @@ test.describe("v1.0 features (simulated microphone)", () => {
     await page.getByTestId("maker-title").fill("Dragon Attack");
     await page.getByTestId("maker-save").click();
     await expect(page.getByRole("status")).toContainText("Saved");
-    await page.goto("/");
+    await page.goto("/riffs");
     await page.getByRole("button", { name: "My riffs" }).click();
     await expect(page.getByRole("link", { name: /Dragon Attack/ })).toBeVisible();
   });
@@ -127,6 +127,27 @@ test.describe("v1.0 features (simulated microphone)", () => {
     await page.goto("/duel");
     await page.getByTestId("duel-start").click();
     await expect(page.getByTestId("external-banner")).toContainText("Tester's turn");
+  });
+
+  test("main actions stay on screen without scrolling (iPad landscape)", async ({ page }) => {
+    await page.setViewportSize({ width: 1024, height: 768 });
+    await page.goto("/learn/w1-meet-your-guitar");
+    await expect(page.getByTestId("lesson-next")).toBeInViewport({ ratio: 1 });
+    await page.goto("/play/neon-run");
+    await expect(page.getByTestId("start")).toBeInViewport({ ratio: 1 });
+    await page.goto("/learn/w4-campfire?step=1");
+    await expect(page.getByTestId("rhythm-start")).toBeInViewport({ ratio: 1 });
+    await page.goto("/arcade/fret-finder");
+    await expect(page.getByRole("button", { name: "Turn on the microphone" })).toBeInViewport({ ratio: 1 });
+    await page.getByRole("button", { name: "Turn on the microphone" }).click();
+    await expect(page.getByTestId("game-start")).toBeInViewport({ ratio: 1 });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/play/neon-run");
+    await expect(page.getByTestId("start")).toBeInViewport({ ratio: 1 });
+    await page.goto("/");
+    await expect(page.getByRole("navigation", { name: "Main" }).last().getByRole("link", { name: "More" })).toBeInViewport();
+    await page.getByRole("navigation", { name: "Main" }).last().getByRole("link", { name: "More" }).click();
+    await expect(page.getByRole("link", { name: /Fret explorer/ })).toBeVisible();
   });
 
   test("offline support is registered and the API is never cached", async ({ page }) => {

@@ -66,6 +66,13 @@
 - [x] Offline service worker; optional AI coach (off by default)
 - [x] 172 unit tests, 27 browser tests
 
+## Done (version 1.1)
+
+- [x] Family sign-in page with a year-long device cookie, attempt limits, sign-out in Dad Mode (off until `FAMILY_PASSCODE` is set)
+- [x] Action bar pinned to the bottom: lessons (Back, Next, Start), riff player (Start, Listen first, Stop), games (Start or Turn on the microphone); strum drill Start moved above the lane
+- [x] Main navigation (Home, Learn, Riffs, Arcade, More); Riffs, More and Fret explorer screens; shorter home screen led by today's plan
+- [x] 178 unit tests, 28 browser tests
+
 ## Next
 
 - [ ] Run docs/REAL_GUITAR_TEST.md on iPad, phone and laptop; record results in this file

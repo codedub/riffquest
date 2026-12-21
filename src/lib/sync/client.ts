@@ -115,7 +115,12 @@ function identity() {
 }
 
 async function request(path: string, init?: RequestInit): Promise<Response> {
-  return fetch(path, { ...init, headers: { ...HEADERS, ...(init?.headers ?? {}) }, cache: "no-store" });
+  const res = await fetch(path, { ...init, headers: { ...HEADERS, ...(init?.headers ?? {}) }, cache: "no-store" });
+  // Signed out (new device, or the family passcode changed): go to the sign-in page
+  if (res.status === 401 && typeof window !== "undefined" && !window.location.pathname.startsWith("/signin")) {
+    window.location.replace(`/signin?next=${encodeURIComponent(window.location.pathname + window.location.search)}`);
+  }
+  return res;
 }
 
 /** Push local state; merge and retry once if the server has moved on. */

@@ -1,74 +1,31 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo } from "react";
 import { motion } from "framer-motion";
 import { RIFFS } from "@/content/riffs";
-import { getAudioEngine } from "@/lib/audio/engine";
-import { useMicState, useNoteEvents } from "@/lib/audio/hooks";
-import { stringsUsed, estimatedSeconds } from "@/lib/lesson/timeline";
-import { TUNINGS, positionsForMidi, type StringNumber } from "@/lib/music/guitar";
-import { noteName } from "@/lib/music/notes";
-import { STRING_NAMES } from "@/lib/music/describe";
 import { ACHIEVEMENTS, currentStreak, dailyChallenge, dayKey, levelInfo, DAILY_BONUS_XP, type Challenge } from "@/lib/game/progression";
 import { orderForPlayer, recommendNext } from "@/lib/game/recommend";
 import { WEEKLY_XP, dailyPlan, weekKey, weeklyChallenge, weeklyProgress } from "@/lib/game/plan";
-import { useDad, useHydrated, useProfile, useProgress, useSettings } from "@/lib/store/local";
-import { Fretboard, type FretMarker } from "./Fretboard";
-import { Logo } from "./Logo";
-import { Avatar, GuitarArt } from "./Art";
-import { Button, DifficultyPips, Icon, LinkButton, Stars } from "./ui";
+import { useDad, useHydrated, useProfile, useProgress } from "@/lib/store/local";
+import { Avatar } from "./Art";
+import { Icon, LinkButton, Stars, type IconName } from "./ui";
+import { RiffRow } from "./RiffLibrary";
 import { WORLDS } from "@/content/lessons";
 import { nextLesson } from "@/lib/lesson/lessons";
-import { useSyncStatus } from "@/lib/sync/client";
-import { SyncBadge } from "./SyncBadge";
 import { CoachCard } from "./CoachCard";
 import { findAnyRiff, riffHref, useCustomRiffs } from "@/lib/store/customRiffs";
-
-type Filter = "all" | "mine" | "dad" | "game" | "one" | "classic" | "original";
-const FILTERS: { id: Filter; label: string }[] = [
-  { id: "all", label: "All riffs" },
-  { id: "mine", label: "My riffs" },
-  { id: "dad", label: "From Dad" },
-  { id: "game", label: "Game music" },
-  { id: "one", label: "One string" },
-  { id: "classic", label: "Classics" },
-  { id: "original", label: "Originals" },
-];
 
 export function Home() {
   const hydrated = useHydrated();
   const router = useRouter();
   const progress = useProgress();
-  const settings = useSettings();
   const profile = useProfile();
   const dad = useDad();
-  const mic = useMicState();
-  const sync = useSyncStatus();
-  const [markers, setMarkers] = useState<FretMarker[]>([]);
-  const [heard, setHeard] = useState<string | null>(null);
-  const [filter, setFilter] = useState<Filter>("all");
-
   const needsWelcome = hydrated && !profile.onboarded;
   useEffect(() => {
     if (needsWelcome) router.replace("/welcome");
   }, [needsWelcome, router]);
-
-  const light = useCallback((midi: number, kind: FretMarker["kind"]) => {
-    setHeard(noteName(midi));
-    setMarkers(positionsForMidi(TUNINGS.standard, midi, 15).map((p) => ({ ...p, kind, label: noteName(midi, false), key: `${kind}-${p.string}-${p.fret}-${Date.now()}` })));
-  }, []);
-  useNoteEvents((ev) => light(ev.midi, "correct"));
-  const onTap = useCallback(
-    async (s: StringNumber, f: number) => {
-      const e = getAudioEngine();
-      await e.ensureContext();
-      const midi = TUNINGS.standard.strings[s - 1] + f;
-      e.playNote(midi, { durationMs: 1400 });
-      light(midi, "detected");
-    },
-    [light],
-  );
 
   const today = dayKey();
   const lvl = levelInfo(progress.xp);
@@ -101,54 +58,22 @@ export function Home() {
     .filter(Boolean);
 
   const customs = useCustomRiffs();
-  const riffs = useMemo(() => {
-    const fromDad = customs.filter((c) => c.published).map((c) => c.riff);
-    const ordered = [...fromDad, ...orderForPlayer(RIFFS, profile)];
-    return ordered.filter((r) => {
-      if (filter === "dad") return r.id.startsWith("custom-") && !r.tags.includes("my riff");
-      if (filter === "mine") return r.tags.includes("my riff");
-      if (filter === "game") return r.tags.includes("game music");
-      if (filter === "classic") return r.tags.includes("classic");
-      if (filter === "original") return r.licence === "original";
-      if (filter === "one") return stringsUsed(r).length === 1;
-      return true;
-    });
-  }, [filter, profile, customs]);
+  const picks = useMemo(() => {
+    const newest = customs.filter((c) => c.published).slice(0, 1).map((c) => c.riff);
+    const ordered = orderForPlayer(RIFFS, profile);
+    const unplayed = ordered.filter((r) => !progress.best[r.id]);
+    const improve = ordered.filter((r) => progress.best[r.id] && progress.best[r.id].stars < 3);
+    const out: typeof RIFFS = [];
+    for (const r of [...newest, next, ...improve.slice(0, 1), ...unplayed, ...ordered]) if (r && !out.some((x) => x.id === r.id)) out.push(r);
+    return out.slice(0, 4);
+  }, [customs, profile, progress.best, next]);
 
   if (!hydrated || needsWelcome) return null;
 
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col px-4 pb-12 pt-4 sm:px-8">
-      <header className="flex items-center justify-between gap-3">
-        <Logo />
-        <nav className="flex items-center gap-1" aria-label="Main">
-          <SyncBadge status={sync.status} compact />
-          <LinkButton href="/learn" variant="ghost">
-            <Icon name="play" /> <span className="hidden md:inline">World map</span>
-          </LinkButton>
-          <LinkButton href="/chords" variant="ghost">
-            <Icon name="check" /> <span className="hidden sm:inline">Chords</span>
-          </LinkButton>
-          <LinkButton href="/arcade" variant="ghost">
-            <Icon name="ear" /> <span className="hidden md:inline">Arcade</span>
-          </LinkButton>
-          <LinkButton href="/collection" variant="ghost">
-            <Icon name="check" /> <span className="hidden lg:inline">Collection</span>
-          </LinkButton>
-          <LinkButton href="/tuner" variant="ghost">
-            <Icon name="tuner" /> <span className="hidden lg:inline">Tuner</span>
-          </LinkButton>
-          <LinkButton href="/setup" variant="ghost">
-            <Icon name="settings" /> <span className="hidden lg:inline">Sound check</span>
-          </LinkButton>
-          <Link href="/dad" className="focus-ring ml-1 rounded-lg px-2 py-1 text-xs font-semibold text-steel-dim hover:text-steel">
-            Dad
-          </Link>
-        </nav>
-      </header>
-
+    <main className="mx-auto flex w-full max-w-6xl flex-col px-4 pb-12 sm:px-8">
       {/* Player hero */}
-      <section className="mt-8 grid items-center gap-6 lg:grid-cols-[1fr_auto]">
+      <section className="mt-6 grid items-center gap-6 lg:grid-cols-[1fr_auto]">
         <div className="flex items-center gap-5">
           <Link href="/collection" aria-label="Your collection">
             <Avatar id={profile.avatar} size={84} />
@@ -197,41 +122,8 @@ export function Home() {
         </div>
       </section>
 
-      {/* Stats strip */}
-      <section className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label="Your practice">
-        <Stat label={streak > 0 ? "Day streak" : "Streak"} value={streak > 0 ? String(streak) : "–"} sub={streak > 0 ? (progress.practice[today] ?? 0) >= 60 ? "Played today" : "Play today to keep it going" : "Play today to start one"} tone="blaze" />
-        <GoalRing minutes={todayMin} goal={profile.dailyGoalMin} />
-        <Stat label="Total practice" value={totalMin >= 60 ? `${Math.floor(totalMin / 60)}h ${totalMin % 60}m` : `${totalMin} min`} sub={`${progress.notesPlayed.toLocaleString("en-GB")} notes played`} />
-        <Stat label="Best streak" value={String(Math.max(progress.bestStreak, streak))} sub="days in a row" />
-      </section>
-
-      {/* Challenges and note */}
-      <section className="mt-6 grid gap-3 md:grid-cols-2" aria-label="Challenges">
-        <ChallengeCard heading="Daily challenge" challenge={daily} done={dailyDone} reward={`+${DAILY_BONUS_XP} XP`} testId="daily" />
-        {dad.challenge ? (
-          <ChallengeCard heading="Dad’s challenge" challenge={dad.challenge} done={Boolean(dad.challenge.completedAt)} reward={dad.challenge.reward ? `Reward: ${dad.challenge.reward}` : "+50 XP"} accent testId="dad-challenge" />
-        ) : dad.note ? null : (
-          <div className="panel flex items-center gap-4 p-5">
-            <GuitarArt type={profile.guitarType} finish={profile.finish} width={46} />
-            <div>
-              <p className="font-semibold text-bone">Your {profile.guitarType} guitar</p>
-              <p className="text-sm text-steel">New finishes unlock at higher levels.</p>
-              <Link href="/collection" className="text-sm font-semibold text-volt-light hover:underline">
-                See your collection
-              </Link>
-            </div>
-          </div>
-        )}
-        {dad.note && (
-          <div className="panel border-blaze/30 p-5 md:col-span-2" data-testid="dad-note">
-            <p className="text-sm font-semibold text-blaze-light">Note from Dad</p>
-            <p className="mt-1 whitespace-pre-line text-lg text-bone">{dad.note}</p>
-          </div>
-        )}
-      </section>
-
       {/* Today's plan and weekly challenge */}
-      <section className="mt-6 grid items-start gap-3 lg:grid-cols-[1.6fr_1fr]" aria-label="Today’s plan">
+      <section className="mt-8 grid items-start gap-3 md:grid-cols-[1.5fr_1fr]" aria-label="Today’s plan">
         <div className="panel p-5" data-testid="daily-plan">
           <div className="flex items-baseline justify-between gap-3">
             <h2 className="display text-3xl text-bone">Today’s plan</h2>
@@ -252,6 +144,12 @@ export function Home() {
             ))}
           </ol>
         </div>
+        <div className="flex flex-col gap-3">
+
+        <ChallengeCard heading="Daily challenge" challenge={daily} done={dailyDone} reward={`+${DAILY_BONUS_XP} XP`} testId="daily" />
+        {dad.challenge ? (
+          <ChallengeCard heading="Dad’s challenge" challenge={dad.challenge} done={Boolean(dad.challenge.completedAt)} reward={dad.challenge.reward ? `Reward: ${dad.challenge.reward}` : "+50 XP"} accent testId="dad-challenge" />
+        ) : null}
         <div className="panel flex flex-col p-5" data-testid="weekly">
           <p className="text-sm font-semibold text-neon">Weekly challenge</p>
           <p className="display-wide mt-1 text-xl text-bone">{weekly.title}</p>
@@ -262,22 +160,47 @@ export function Home() {
             {weeklyDone ? `Done! +${WEEKLY_XP} XP earned.` : `${weeklyNow} of ${weekly.goal} ${weekly.unit}. Reward +${WEEKLY_XP} XP. A new one starts every Monday.`}
           </p>
         </div>
+        </div>
+      </section>
+
+      {dad.note && (
+        <section className="mt-3" aria-label="Note from Dad">
+          <div className="panel border-blaze/30 p-5" data-testid="dad-note">
+            <p className="text-sm font-semibold text-blaze-light">Note from Dad</p>
+            <p className="mt-1 whitespace-pre-line text-lg text-bone">{dad.note}</p>
+          </div>
+        </section>
+      )}
+
+      {/* Stats strip */}
+      <section className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label="Your practice">
+        <Stat label={streak > 0 ? "Day streak" : "Streak"} value={streak > 0 ? String(streak) : "–"} sub={streak > 0 ? (progress.practice[today] ?? 0) >= 60 ? "Played today" : "Play today to keep it going" : "Play today to start one"} tone="blaze" />
+        <GoalRing minutes={todayMin} goal={profile.dailyGoalMin} />
+        <Stat label="Total practice" value={totalMin >= 60 ? `${Math.floor(totalMin / 60)}h ${totalMin % 60}m` : `${totalMin} min`} sub={`${progress.notesPlayed.toLocaleString("en-GB")} notes played`} />
+        <Stat label="Best streak" value={String(Math.max(progress.bestStreak, streak))} sub="days in a row" />
       </section>
 
       <CoachCard />
 
       <nav className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6" aria-label="Play modes">
-        {[
-          { href: "/arcade", name: "Arcade", text: "Six games", testId: "arcade-card" },
-          { href: "/jam", name: "Jam Room", text: "Backing band" },
-          { href: "/concert", name: "Concerts", text: "Play a show" },
-          { href: "/duel", name: "Dad vs Me", text: "Friendly duel" },
-          { href: "/riff-maker", name: "Riff Maker", text: "Write a riff" },
-          { href: "/studio", name: "Studio", text: "Amps and stage" },
-        ].map((t) => (
-          <Link key={t.href} href={t.href} data-testid={t.testId} className="panel focus-ring flex flex-col p-4 hover:bg-amp-700/80">
-            <span className="display-wide text-lg text-bone">{t.name}</span>
-            <span className="text-sm text-steel">{t.text}</span>
+        {(
+          [
+            { href: "/arcade", name: "Arcade", text: "Six games", icon: "game", testId: "arcade-card" },
+            { href: "/jam", name: "Jam Room", text: "Backing band", icon: "band" },
+            { href: "/concert", name: "Concerts", text: "Play a show", icon: "stage" },
+            { href: "/duel", name: "Dad vs Me", text: "Friendly duel", icon: "duel" },
+            { href: "/riff-maker", name: "Riff Maker", text: "Write a riff", icon: "pencil" },
+            { href: "/studio", name: "Studio", text: "Amps and stage", icon: "amp" },
+          ] as { href: string; name: string; text: string; icon: IconName; testId?: string }[]
+        ).map((t) => (
+          <Link key={t.href} href={t.href} data-testid={t.testId} className="panel focus-ring flex flex-col gap-2 p-4 hover:bg-amp-700/80">
+            <span className="grid h-10 w-10 place-items-center rounded-xl bg-volt/15 text-volt-light">
+              <Icon name={t.icon} size={22} />
+            </span>
+            <span>
+              <span className="display-wide block text-lg leading-tight text-bone">{t.name}</span>
+              <span className="block text-sm text-steel">{t.text}</span>
+            </span>
           </Link>
         ))}
       </nav>
@@ -293,83 +216,25 @@ export function Home() {
         </section>
       )}
 
-      {/* Riffs */}
+      {/* A few riffs to play next */}
       <section className="mt-10" aria-labelledby="riffs-heading">
-        <div className="flex flex-wrap items-end justify-between gap-3">
+        <div className="flex items-end justify-between gap-3">
           <h2 id="riffs-heading" className="display text-4xl text-bone">
-            Riffs
+            Riffs for you
           </h2>
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter riffs">
-            {FILTERS.map((f) => (
-              <button
-                key={f.id}
-                type="button"
-                aria-pressed={filter === f.id}
-                onClick={() => setFilter(f.id)}
-                className={`focus-ring rounded-full px-4 py-2 text-sm font-semibold ${filter === f.id ? "bg-volt text-white" : "bg-amp-700 text-steel hover:text-bone"}`}
-              >
-                {f.label}
-              </button>
-            ))}
-          </div>
+          <Link href="/riffs" className="focus-ring rounded-lg px-2 py-2 font-semibold text-volt-light hover:underline">
+            See all {RIFFS.length} riffs
+          </Link>
         </div>
         <ul className="mt-4 divide-y divide-white/[0.06] overflow-hidden rounded-2xl border border-white/[0.07] bg-amp-800/70">
-          {riffs.map((r) => {
-            const best = progress.best[r.id];
-            const strings = stringsUsed(r);
-            return (
-              <li key={r.id}>
-                <Link href={riffHref(r.id)} className="focus-ring group flex items-center gap-4 px-4 py-4 transition-colors hover:bg-white/[0.04] sm:px-6">
-                  <div className="min-w-0 flex-1">
-                    <p className="display-wide truncate text-xl text-bone group-hover:text-white">
-                      {r.title}
-                      {r.id.startsWith("custom-") && <span className="ml-2 align-middle rounded-md bg-blaze/15 px-2 py-0.5 font-sans text-xs font-bold text-blaze-light">{r.tags.includes("my riff") ? "My riff" : "From Dad"}</span>}
-                      {r.tags.includes("game music") && <span className="ml-2 align-middle rounded-md bg-neon/15 px-2 py-0.5 font-sans text-xs font-bold text-neon">Game</span>}
-                    </p>
-                    <p className="truncate text-sm text-steel">
-                      {r.artist} · {strings.length === 1 ? `${STRING_NAMES[strings[0]]} only` : `${strings.length} strings`} · about {Math.max(1, Math.round(estimatedSeconds(r) / 30) / 2)} min
-                    </p>
-                  </div>
-                  <DifficultyPips level={r.difficulty} />
-                  <span className="hidden w-[84px] justify-end sm:flex">{best ? <Stars count={best.stars} size={20} /> : <span className="text-sm text-steel-dim">New</span>}</span>
-                  <span className="grid h-11 w-11 place-items-center rounded-full bg-volt/15 text-volt-light transition-colors group-hover:bg-volt group-hover:text-white">
-                    <Icon name="play" size={18} />
-                  </span>
-                </Link>
-              </li>
-            );
-          })}
+          {picks.map((r) => (
+            <li key={r.id}>
+              <RiffRow riff={r} />
+            </li>
+          ))}
         </ul>
       </section>
-
-      {/* Free play */}
-      <section className="mt-10" aria-label="Try the fretboard">
-        <h2 className="display text-3xl text-bone">Fret explorer</h2>
-        <div className="panel mt-3 overflow-hidden px-2 pb-3 pt-4 sm:px-5">
-          <Fretboard tuning={TUNINGS.standard} handedness={settings.handedness} markers={markers} showNoteNames onTap={onTap} ariaLabel="Interactive fretboard. Tap a fret to hear it." />
-          <div className="mt-2 flex flex-wrap items-center justify-between gap-3 px-2">
-            <p className="text-sm text-steel" aria-live="polite">
-              {heard ? (
-                <>
-                  <span className="font-semibold text-neon">{heard}</span> can be played in every lit-up spot.
-                </>
-              ) : mic === "live" ? (
-                "Play any note on your guitar and watch where it lives on the neck."
-              ) : (
-                "Tap any fret to hear it, or switch on the mic and play your guitar."
-              )}
-            </p>
-            {mic !== "live" && (
-              <Button variant="secondary" onClick={() => getAudioEngine().startMic()} disabled={mic === "requesting"}>
-                <Icon name="mic" /> Listen to my guitar
-              </Button>
-            )}
-          </div>
-        </div>
-      </section>
-
-      <footer className="mt-12 text-sm text-steel-dim">All riffs are original RiffQuest music or public-domain melodies. Progress is saved on this device and backed up to the RiffQuest server.</footer>
-    </div>
+    </main>
   );
 }
 

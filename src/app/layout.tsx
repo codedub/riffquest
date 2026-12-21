@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { StageBackground } from "@/components/StageBackground";
 import { AppEffects } from "@/components/AppEffects";
+import { MainNav } from "@/components/MainNav";
 
 export const metadata: Metadata = {
   title: "RiffQuest",
@@ -28,7 +29,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en-GB">
       <body className="antialiased">
         <StageBackground />
-        <AppEffects>{children}</AppEffects>
+        <AppEffects>
+          <MainNav />
+          {children}
+        </AppEffects>
       </body>
     </html>
   );

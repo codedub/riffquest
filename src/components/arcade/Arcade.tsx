@@ -1,5 +1,4 @@
 "use client";
-import Link from "next/link";
 import { arcadeKey, DIFFICULTIES } from "@/lib/game/arcade";
 import { useDad, useHydrated, useProgress } from "@/lib/store/local";
 import { Icon, LinkButton } from "../ui";
@@ -20,14 +19,11 @@ export function Arcade() {
   const bestOf = (game: string) => Math.max(0, ...DIFFICULTIES.map((d) => progress.arcade?.[arcadeKey(game, d.id)]?.score ?? 0));
   const played = (game: string) => DIFFICULTIES.some((d) => progress.arcade?.[arcadeKey(game, d.id)]);
   return (
-    <div className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 pb-12 pt-4 sm:px-6">
-      <header className="flex items-center gap-3">
-        <Link href="/" className="focus-ring grid h-11 w-11 place-items-center rounded-xl text-steel hover:bg-white/5 hover:text-bone" aria-label="Back to home">
-          <Icon name="back" />
-        </Link>
-        <h1 className="display text-4xl text-bone">Arcade</h1>
-      </header>
-      <p className="text-steel">Your guitar is the controller in every game.</p>
+    <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 pb-12 pt-6 sm:px-8">
+      <div>
+        <h1 className="display text-5xl text-bone">Arcade</h1>
+        <p className="mt-1 text-steel">Your guitar is the controller in every game.</p>
+      </div>
 
       <section className="panel relative overflow-hidden p-6 sm:p-8">
         <div className="absolute inset-y-0 right-0 w-1/2 bg-[radial-gradient(circle_at_80%_50%,rgba(157,92,255,0.35),transparent_60%)]" aria-hidden="true" />
@@ -39,7 +35,7 @@ export function Arcade() {
         </LinkButton>
       </section>
 
-      <ul className="grid gap-3 sm:grid-cols-2" aria-label="More games">
+      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-label="More games">
         {GAMES.map((g) => {
           const locked = g.needs && !dad.lessonsUnlocked && !progress.lessons?.[g.needs.lesson];
           return (

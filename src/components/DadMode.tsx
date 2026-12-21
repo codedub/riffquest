@@ -94,6 +94,29 @@ export function PinGate({ hasPin, onUnlock }: { hasPin: boolean; onUnlock: () =>
   );
 }
 
+/** Only shown when the family sign-in is switched on for this server. */
+function SignOutButton() {
+  const [required, setRequired] = useState(false);
+  useEffect(() => {
+    fetch("/api/session", { headers: { "x-riffquest": "1" } })
+      .then((r) => r.json())
+      .then((b) => setRequired(Boolean(b.required)))
+      .catch(() => undefined);
+  }, []);
+  if (!required) return null;
+  return (
+    <Button
+      onClick={async () => {
+        await fetch("/api/session", { method: "DELETE", headers: { "x-riffquest": "1" } });
+        window.location.replace("/signin");
+      }}
+      data-testid="sign-out"
+    >
+      Sign this device out
+    </Button>
+  );
+}
+
 function Insights() {
   const progress = useProgress();
   const dad = useDad();
@@ -467,6 +490,7 @@ function DadPanel() {
           >
             Change PIN
           </Button>
+          <SignOutButton />
         </div>
       </Section>
     </>

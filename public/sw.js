@@ -5,7 +5,7 @@
  * network, and the app's own sync queues changes until it is back online.
  * Microphone audio never passes through here.
  */
-const VERSION = "rq-v1-1.0.0";
+const VERSION = "rq-v1-1.1.0";
 const SHELL = ["/", "/learn", "/tuner", "/arcade", "/chords", "/jam", "/manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {
@@ -32,6 +32,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith("/api/")) return; // network only
+  if (url.pathname.startsWith("/signin")) return; // never cached
 
   // Built files never change under the same name: cache first
   if (url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/fonts/") || /\.(woff2?|png|svg|ico|wav)$/.test(url.pathname)) {
@@ -52,6 +53,8 @@ self.addEventListener("fetch", (event) => {
   event.respondWith(
     fetch(req)
       .then((res) => {
+        // Sent to the sign-in page: pass the redirect on and cache nothing
+        if (res.redirected) return Response.redirect(res.url, 302);
         if (res.ok && res.type === "basic") {
           const copy = res.clone();
           caches.open(VERSION).then((c) => c.put(req, copy));

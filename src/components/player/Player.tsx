@@ -17,7 +17,7 @@ import { Fretboard, type FretMarker } from "../Fretboard";
 import { HighwayView, TabView, type NoteState } from "../NoteViews";
 import { MicPanel } from "../MicPanel";
 import { MicHealth } from "../MicHealth";
-import { Button, Icon, RangeSlider, Segmented, Stars, Toggle } from "../ui";
+import { ActionBar, Button, Icon, RangeSlider, Segmented, Stars, Toggle } from "../ui";
 import { Results } from "./Results";
 import { findLesson } from "@/content/lessons";
 import { exerciseOf, type ExerciseStep, type Lesson } from "@/lib/lesson/lessons";
@@ -31,6 +31,7 @@ interface Feedback {
   id: number;
 }
 
+const MODE_LABEL: Record<Mode, string> = { wait: "Wait for me", playalong: "Play along", practice: "Practice" };
 const MODE_INFO: Record<Mode, string> = {
   wait: "The riff waits for you. Play each note when you’re ready.",
   playalong: "The riff keeps moving at the tempo you pick. Hit each note in time.",
@@ -459,7 +460,7 @@ export function Player({ riff, external }: { riff: Riff; external?: ExternalRun 
   const viewProps = { notes, totalBeats: timeline.totalBeats, beatsPerBar: riff.timeSignature.beatsPerBar, states, playhead, tuning };
 
   return (
-    <div ref={containerRef} className="mx-auto flex min-h-dvh w-full max-w-[1400px] flex-col gap-4 overflow-y-auto px-3 pb-6 pt-3 sm:px-6">
+    <div ref={containerRef} className="mx-auto flex min-h-dvh w-full max-w-[1400px] flex-col gap-4 overflow-y-auto px-3 pt-3 sm:px-6">
       {/* Top bar */}
       <header className="flex items-center gap-3">
         <Link href="/" className="focus-ring grid h-11 w-11 shrink-0 place-items-center rounded-xl text-steel hover:bg-white/5 hover:text-bone" aria-label="Back to home">
@@ -618,24 +619,7 @@ export function Player({ riff, external }: { riff: Riff; external?: ExternalRun 
         </div>
       </section>
 
-      {/* Main actions */}
-      <div className="flex flex-wrap items-center gap-3">
-        {!busy ? (
-          <>
-            <Button variant="go" size="xl" onClick={start} disabled={needsMic} data-testid="start" className="min-w-[200px] flex-1 sm:flex-none">
-              <Icon name="play" size={26} /> {mode === "playalong" ? "Start play along" : mode === "practice" ? "Start practice" : "Start"}
-            </Button>
-            <Button variant="secondary" size="xl" onClick={listen} className="flex-1 sm:flex-none">
-              <Icon name="ear" size={24} /> Listen first
-            </Button>
-          </>
-        ) : (
-          <Button variant="warn" size="xl" onClick={stop} data-testid="stop" className="min-w-[200px]">
-            <Icon name="stop" size={22} /> Stop
-          </Button>
-        )}
-        <p className="min-w-[220px] flex-1 text-sm text-steel">{needsMic ? "Play Along needs the microphone so it can hear your timing." : MODE_INFO[mode]}</p>
-      </div>
+      <p className="px-1 text-sm text-steel">{needsMic ? "Play Along needs the microphone so it can hear your timing." : MODE_INFO[mode]}</p>
 
       {mic !== "live" && <MicPanel compact />}
       <MicHealth />
@@ -732,6 +716,28 @@ export function Player({ riff, external }: { riff: Riff; external?: ExternalRun 
         </ul>
         {riff.licenceNote && <p className="mt-3 text-xs text-steel-dim">{riff.licenceNote}</p>}
       </section>
+
+      {phase !== "results" && (
+        <ActionBar width="max-w-[1400px]">
+          {!busy ? (
+            <>
+              <Button variant="go" size="lg" onClick={start} disabled={needsMic} data-testid="start" className="min-w-[160px] flex-1 sm:flex-none sm:px-10">
+                <Icon name="play" size={22} /> {mode === "playalong" ? "Start play along" : mode === "practice" ? "Start practice" : "Start"}
+              </Button>
+              <Button variant="secondary" size="lg" onClick={listen} className="flex-1 sm:flex-none">
+                <Icon name="ear" size={20} /> Listen first
+              </Button>
+            </>
+          ) : (
+            <Button variant="warn" size="lg" onClick={stop} data-testid="stop" className="min-w-[160px]">
+              <Icon name="stop" size={20} /> Stop
+            </Button>
+          )}
+          <span className="hidden flex-1 text-right text-sm text-steel md:block">
+            {MODE_LABEL[mode]} · {bpm} BPM
+          </span>
+        </ActionBar>
+      )}
 
       <AnimatePresence>
         {phase === "results" && result && !external && (

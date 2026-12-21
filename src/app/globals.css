@@ -147,3 +147,10 @@ html[data-motion="reduced"] *::after {
 :fullscreen {
   background: #060914;
 }
+
+/* Room for the phone tab bar on the five main screens */
+@media (max-width: 767px) {
+  body:has(nav[data-tabbar]) {
+    padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+  }
+}

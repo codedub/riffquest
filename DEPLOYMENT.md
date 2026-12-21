@@ -100,6 +100,27 @@ The script pulls, rebuilds, restarts and checks health. If the health check fail
 
 **Roll back:** `git log --oneline` → `git checkout <previous-commit>` → `docker compose up -d --build` → `git checkout main` once fixed.
 
+## Family sign-in (replaces the password pop-up)
+
+The browser's username and password pop-up (basic auth in Caddy) is asked for again and again on iPads and cannot be remembered by a home-screen app. Version 1.1 has its own sign-in page: one family passcode, typed once per device, remembered for a year in a secure cookie.
+
+It is off until you set a passcode, so nothing changes on the server until you do these steps **in this order**:
+
+1. Choose a passcode of at least 8 characters (three random words are easy for a child and hard to guess) and add it to `/opt/riffquest/.env`:
+   ```
+   FAMILY_PASSCODE=your-three-words
+   ```
+2. `cd /opt/riffquest && sh scripts/deploy.sh`
+3. Open the site. After the old pop-up you should now also see the new "Family passcode" page. Sign in and check it works.
+4. Only then remove the pop-up: edit `/opt/craic-factory/caddy-sites/riffquest.caddy`, delete the `basic_auth { ... }` block (three lines), and reload Caddy:
+   ```
+   cd /opt/craic-factory && docker compose exec caddy caddy reload --config /etc/caddy/Caddyfile
+   ```
+
+How it protects the site: every page and API call needs the cookie; wrong guesses are limited to 8 per device address per 15 minutes and 40 per hour overall; the cookie is HTTP-only, so page scripts cannot read it. To sign one device out use Dad Mode → Settings and data → Sign this device out. To sign every device out, change the passcode and redeploy. To go back to the pop-up, restore the `basic_auth` block first, then empty `FAMILY_PASSCODE`.
+
+Do not remove the pop-up while `FAMILY_PASSCODE` is empty: the site would then be open to anyone with the address.
+
 ## Optional AI coach (off by default)
 
 The coach costs money per tip on your Anthropic account, so it stays off unless you set it up. To turn it on, add these to `/opt/riffquest/.env`, then run `sh scripts/deploy.sh`:

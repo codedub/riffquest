@@ -117,7 +117,7 @@ Device-local stores (`riffquest.settings.v1`, `riffquest.progress.v1`) become th
 
 ## 7. Security and privacy
 
-- No public registration. Current: family password at the proxy, Dad Mode behind a PIN. Later: per-user accounts with a parent password (argon2id) and child picture + PIN sign-in.
+- No public registration. Family sign-in (`lib/session.ts`, `middleware.ts`): one passcode, HMAC-signed HTTP-only cookie for a year, key derived from the passcode, attempt limits; off until `FAMILY_PASSCODE` is set, in which case the proxy's basic auth is the gate. Dad Mode behind a PIN. Later: per-user accounts with a parent password (argon2id) and child picture + PIN sign-in.
 - Sessions: HTTP-only, Secure, SameSite=Lax cookies; CSRF protection on mutations; rate limiting on sign-in.
 - Headers (live now): strict CSP (`default-src 'self'`), `Permissions-Policy: microphone=(self)`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, `nosniff`, COOP.
 - `robots: noindex`. No analytics, adverts, third-party scripts or fonts.

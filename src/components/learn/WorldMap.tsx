@@ -15,13 +15,13 @@ export function WorldMap() {
   const done = progress.lessons ?? {};
 
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 pb-14 pt-4 sm:px-6">
-      <header className="flex items-center gap-3">
-        <Link href="/" className="focus-ring grid h-11 w-11 place-items-center rounded-xl text-steel hover:bg-white/5 hover:text-bone" aria-label="Back to home">
-          <Icon name="back" />
-        </Link>
-        <h1 className="display text-4xl text-bone">World map</h1>
-      </header>
+    <main className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 pb-14 pt-6 sm:px-6">
+      <div>
+        <h1 className="display text-5xl text-bone">World map</h1>
+        <p className="mt-1 text-steel">
+          {Object.keys(done).length} of {WORLDS.reduce((n, w) => n + w.lessons.length, 0)} lessons done
+        </p>
+      </div>
 
       {WORLDS.map((w, wi) => {
         const unlockAll = dad.lessonsUnlocked || (w.id === 1 && profile.canAlready.includes("sna"));
@@ -109,6 +109,6 @@ export function WorldMap() {
         </ul>
       </section>
       )}
-    </div>
+    </main>
   );
 }

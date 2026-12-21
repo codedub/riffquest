@@ -15,6 +15,7 @@ test.describe("Key journeys (simulated microphone)", () => {
     await expect(page.getByRole("link", { name: /start playing/i })).toBeVisible();
     await expect(page.getByTestId("next-up")).toContainText("String Roll Call");
     await expect(page.getByTestId("daily")).toBeVisible();
+    await page.getByRole("navigation", { name: "Main" }).first().getByRole("link", { name: "Riffs" }).click();
     await page.getByRole("button", { name: "Game music" }).click();
     await expect(page.getByRole("link", { name: /Korobeiniki/ })).toBeVisible();
     await expect(page.getByRole("link", { name: /Robot Stomp/ })).toHaveCount(0);
@@ -246,7 +247,7 @@ test.describe("Riff editor", () => {
     await page.getByTestId("editor-publish").click();
     await expect(page.getByTestId("editor-msg")).toContainText("Published");
 
-    await page.goto("/");
+    await page.goto("/riffs");
     await page.getByRole("button", { name: "From Dad" }).click();
     await page.getByRole("link", { name: /Eoin Test Riff/ }).click();
     await expect(page.getByRole("heading", { name: "Eoin Test Riff" })).toBeVisible();

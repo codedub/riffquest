@@ -14,10 +14,22 @@ import { ACHIEVEMENTS, titleForLevel } from "@/lib/game/progression";
 import { completeLesson, settingsStore, useHydrated, useProgress, useSettings } from "@/lib/store/local";
 import { Fretboard, type FretMarker } from "../Fretboard";
 import { MicPanel } from "../MicPanel";
-import { Button, Icon, LinkButton, Stars, buttonClass } from "../ui";
+import { ActionBar, Button, Icon, LinkButton, Stars, buttonClass } from "../ui";
 import { LessonVisual, StaticTab } from "./Visuals";
 import { ChordChanges, ChordCheck } from "../chords/ChordViews";
 import { RhythmDrill } from "../rhythm/RhythmDrill";
+
+/** What still needs doing before Next lights up. */
+const HINTS: Partial<Record<LessonStep["type"], string>> = {
+  choice: "Pick the right answer to carry on",
+  checklist: "Tick each one to carry on",
+  tap: "Tap the right spot to carry on",
+  play: "Play the note to carry on",
+  tuner: "Tune up to carry on",
+  chord: "Play the chord to carry on",
+  changes: "Finish the changes to carry on",
+  rhythm: "Press Start and strum along",
+};
 
 export function LessonRunner({ lesson }: { lesson: Lesson }) {
   const hydrated = useHydrated();
@@ -46,7 +58,7 @@ export function LessonRunner({ lesson }: { lesson: Lesson }) {
   };
 
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col px-4 pb-8 pt-4 sm:px-6">
+    <div className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col px-4 pt-4 sm:px-6">
       <header className="flex items-center gap-3">
         <Link href="/learn" className="focus-ring grid h-11 w-11 shrink-0 place-items-center rounded-xl text-steel hover:bg-white/5 hover:text-bone" aria-label="Back to the world map">
           <Icon name="back" />
@@ -78,21 +90,28 @@ export function LessonRunner({ lesson }: { lesson: Lesson }) {
         )}
       </main>
 
-      {!finished && current.type !== "exercise" && (
-        <footer className="mt-8 flex items-center justify-between gap-3">
-          <Button variant="ghost" onClick={() => setStep((s) => s - 1)} disabled={step === 0}>
+      {!finished && (
+        <ActionBar>
+          <Button variant="ghost" size="lg" onClick={() => setStep((s) => s - 1)} disabled={step === 0}>
             Back
           </Button>
-          {last ? (
-            <Button variant="go" size="lg" onClick={finish} disabled={!(ready || autoReady)} data-testid="finish-lesson">
+          <span className="flex-1 text-right text-sm text-steel" aria-live="polite">
+            {current.type !== "exercise" && !(ready || autoReady) ? HINTS[current.type] : ""}
+          </span>
+          {current.type === "exercise" ? (
+            <LinkButton href={`/play/${current.riffId}?lesson=${lesson.id}`} variant="go" size="lg" className="min-w-[180px]">
+              <Icon name="play" size={22} /> {progress.lessons?.[lesson.id] ? "Play again" : "Start"}
+            </LinkButton>
+          ) : last ? (
+            <Button variant="go" size="lg" className="min-w-[180px]" onClick={finish} disabled={!(ready || autoReady)} data-testid="finish-lesson">
               Finish lesson
             </Button>
           ) : (
-            <Button variant="primary" size="lg" onClick={() => setStep((s) => s + 1)} disabled={!(ready || autoReady)} data-testid="lesson-next">
+            <Button variant="primary" size="lg" className="min-w-[180px]" onClick={() => setStep((s) => s + 1)} disabled={!(ready || autoReady)} data-testid="lesson-next">
               Next
             </Button>
           )}
-        </footer>
+        </ActionBar>
       )}
     </div>
   );
@@ -349,11 +368,6 @@ function ExerciseStep({ step, lesson }: { step: Extract<LessonStep, { type: "exe
           </p>
         </div>
         <Stars count={result?.stars ?? 0} max={3} size={24} />
-      </div>
-      <div className="mt-6 flex flex-wrap gap-3">
-        <LinkButton href={`/play/${riff.id}?lesson=${lesson.id}`} variant="go" size="xl" className="min-w-[240px]">
-          <Icon name="play" size={26} /> {result ? "Play again" : "Start"}
-        </LinkButton>
       </div>
       {result && <p className="mt-4 font-semibold text-neon">Lesson complete. Replay any time to improve your stars.</p>}
     </div>

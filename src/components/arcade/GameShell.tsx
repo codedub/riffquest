@@ -2,13 +2,14 @@
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 import { motion } from "framer-motion";
+import { getAudioEngine } from "@/lib/audio/engine";
 import { useMicState } from "@/lib/audio/hooks";
 import { arcadeKey, type Difficulty } from "@/lib/game/arcade";
 import { ACHIEVEMENTS, titleForLevel } from "@/lib/game/progression";
 import { recordArcade, recordPractice, useHydrated, useProgress, type ArcadeOutcome } from "@/lib/store/local";
 import { MicPanel } from "../MicPanel";
 import { MicHealth } from "../MicHealth";
-import { Button, Icon, Segmented, Stars, buttonClass } from "../ui";
+import { ActionBar, Button, Icon, Segmented, Stars, buttonClass } from "../ui";
 
 export interface GameLevel {
   id: Difficulty;
@@ -161,7 +162,7 @@ export function GameShell({
                   >
                     <p className="display-wide text-lg text-bone">{d.name}</p>
                     <p className="mt-1 text-xs text-steel">{d.description}</p>
-                    <p className="mt-2 text-xs font-semibold text-blaze-light">{best ? `Best ${best.score.toLocaleString("en-GB")}` : "No score yet"}</p>
+                    <p className={`mt-2 text-xs font-semibold ${best ? "text-blaze-light" : "text-steel-dim"}`}>{best ? `Best ${best.score.toLocaleString("en-GB")}` : "No score yet"}</p>
                   </button>
                 );
               })}
@@ -178,13 +179,24 @@ export function GameShell({
               />
               {extraOptions}
             </div>
-            <Button variant="go" size="xl" className="mt-6 w-full sm:w-auto sm:min-w-[260px]" onClick={start} disabled={mic !== "live"} data-testid="game-start">
-              <Icon name="play" size={26} /> {mode === "practice" ? "Start practice" : "Start"}
-            </Button>
-            {mic !== "live" && <p className="mt-3 text-sm text-blaze-light">Your guitar is the controller, so turn on the microphone below.</p>}
+            {mic !== "live" && <p className="mt-4 text-sm text-steel">Your guitar is the controller, so the microphone needs to be on. Sound is checked on this device and never recorded.</p>}
           </section>
-          {mic !== "live" && <MicPanel compact />}
+          {mic !== "live" && mic !== "idle" && mic !== "requesting" && <MicPanel compact />}
           <MicHealth />
+          <ActionBar width="max-w-5xl">
+            <span className="hidden flex-1 text-sm text-steel sm:block">
+              {levels.find((l) => l.id === level)?.name} · {mode === "practice" ? "Practice" : "Play for score"}
+            </span>
+            {mic === "live" ? (
+              <Button variant="go" size="lg" className="flex-1 sm:min-w-[260px] sm:flex-none" onClick={start} data-testid="game-start">
+                <Icon name="play" size={22} /> {mode === "practice" ? "Start practice" : "Start"}
+              </Button>
+            ) : (
+              <Button variant="primary" size="lg" className="flex-1 sm:min-w-[260px] sm:flex-none" onClick={() => getAudioEngine().startMic()} disabled={mic === "requesting"}>
+                <Icon name="mic" size={22} /> Turn on the microphone
+              </Button>
+            )}
+          </ActionBar>
         </>
       )}
     </div>

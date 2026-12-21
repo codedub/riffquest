@@ -49,7 +49,6 @@ export function RhythmDrill({
       <p className="text-steel">
         {p.description} Down arrows are strums towards the floor, up arrows back towards your face{patterns.some((x) => PATTERNS[x].hits.some((h) => h.dir === "mute")) ? ", and x means rest your strumming hand on the strings for a muted “chuck”" : ""}.
       </p>
-      <RhythmLane hits={hits} states={run.states} beat={run.beat} />
       <div className="flex min-h-[4rem] flex-wrap items-center gap-3">
         {busy ? (
           <>
@@ -72,6 +71,7 @@ export function RhythmDrill({
           </>
         )}
       </div>
+      <RhythmLane hits={hits} states={run.states} beat={run.beat} />
       {busy && (
         <Button size="xl" className="w-full" onPointerDown={run.tap} data-testid="strum-button">
           Tap to strum
