@@ -75,10 +75,17 @@ Monophonic pitch detection cannot reliably identify a full chord, and **no pitch
 
 Planned approach:
 
+**Implemented in version 0.5:**
+
+- **String by string:** every sounding string of the shape is picked alone and checked with the normal note detector. Reliable, and it tells him exactly which string is buzzing or muted.
+- **Strum check (beta):** 220 ms after a strum onset, 8192 samples (≈170 ms) are taken from a second analyser, Hann-windowed, FFT'd and folded into 12 pitch classes (70–1400 Hz). The result is compared, by Pearson correlation, with the profile each known shape should make (its notes plus decaying harmonics). It passes if the target correlates ≥ 0.70 and no other candidate chord is more than 0.03 better. In a lesson about two chords only those two are candidates.
+- On simulated strums all 8 shapes are recognised, wrong chords and E vs Em are rejected, and a strum with one missed string still passes. Real guitars are untested; self-check is offered after three tries.
+- Chord-change practice records the average time between successful strums per chord sequence.
+
 | Phase | Method | Notes |
 |---|---|---|
-| 2 | Chord exercises as **individual string checks** (play each string of the shape one at a time) plus **guided strumming** with strum-onset timing and **self-assessment** | Reliable with today's engine |
-| 3 | **Chroma template matching:** FFT → 12-bin pitch-class profile → cosine similarity with the target chord's template; accept/reject a known target rather than open-ended recognition | Good for "did you play Em or not" checks on open chords |
+| 2 ✅ | Chord exercises as **individual string checks** (play each string of the shape one at a time) plus **guided strumming** with strum-onset timing and **self-assessment** | Reliable with today's engine |
+| 3 ✅ (beta) | **Chroma template matching:** FFT → 12-bin pitch-class profile → cosine similarity with the target chord's template; accept/reject a known target rather than open-ended recognition | Good for "did you play Em or not" checks on open chords |
 | 5 | **Neural polyphonic transcription** in the browser (for example Spotify's Basic Pitch, Apache-2.0, via TensorFlow.js or ONNX Runtime Web) to detect individual notes in a chord and spot muted or missing strings | Model size (~20 MB) and CPU cost on older iPads need testing; offered as an optional download |
 
 ## 8. Planned engine improvements

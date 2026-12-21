@@ -1,0 +1,462 @@
+{
+  "id": 3,
+  "title": "The Chord Hero",
+  "description": "Your first chords: E minor, A minor, C, E, A, D, G and an easy F, and switching between them like in real songs.",
+  "lessons": [
+    {
+      "id": "w3-chord-basics",
+      "title": "What's a chord?",
+      "objective": "Read a chord diagram.",
+      "minutes": 4,
+      "xp": 30,
+      "steps": [
+        {
+          "type": "info",
+          "title": "Several notes at once",
+          "body": [
+            "A chord is a few notes played together. You hold a shape with your fretting hand and strum across the strings.",
+            "Songs are built from chords. Learn a handful and you can play thousands of songs."
+          ]
+        },
+        {
+          "type": "info",
+          "title": "Reading a chord diagram",
+          "body": [
+            "A chord diagram is a picture of the neck standing up. The lines going down are strings: thickest on the left, thinnest on the right.",
+            "Dots show where your fingers go, and the number in the dot is which finger.",
+            "○ above a string means play it open. × means don't play that string."
+          ],
+          "visual": {
+            "kind": "chord",
+            "chord": "C"
+          }
+        },
+        {
+          "type": "choice",
+          "question": "What does × above a string mean?",
+          "options": [
+            "Don't play that string",
+            "Play it open",
+            "Press it with finger 1"
+          ],
+          "answer": 0,
+          "explain": "× means skip that string when you strum."
+        },
+        {
+          "type": "choice",
+          "question": "What does the number in a dot tell you?",
+          "options": [
+            "Which finger to use",
+            "Which fret it is",
+            "How hard to press"
+          ],
+          "answer": 0,
+          "explain": "Finger 1 is your index finger, up to 4 for your little finger."
+        }
+      ]
+    },
+    {
+      "id": "w3-e-minor",
+      "title": "E minor",
+      "objective": "Play a clean E minor chord.",
+      "minutes": 5,
+      "xp": 35,
+      "steps": [
+        {
+          "type": "info",
+          "title": "Your first chord",
+          "body": [
+            "E minor uses just two fingers on fret 2: finger 2 on the A string and finger 3 on the D string.",
+            "All six strings ring. Strum from the thickest to the thinnest."
+          ],
+          "visual": {
+            "kind": "chord",
+            "chord": "Em"
+          }
+        },
+        {
+          "type": "chord",
+          "chord": "Em",
+          "mode": "strings",
+          "prompt": "Check each string of E minor"
+        },
+        {
+          "type": "chord",
+          "chord": "Em",
+          "mode": "strum",
+          "prompt": "Now strum E minor"
+        }
+      ]
+    },
+    {
+      "id": "w3-a-minor",
+      "title": "A minor",
+      "objective": "Play A minor and switch from E minor.",
+      "minutes": 6,
+      "xp": 40,
+      "steps": [
+        {
+          "type": "info",
+          "title": "Same shape, new place",
+          "body": [
+            "A minor looks like E minor moved across one string, plus finger 1 on the B string.",
+            "Don't strum the thickest string. Start from the A string."
+          ],
+          "visual": {
+            "kind": "chord",
+            "chord": "Am"
+          }
+        },
+        {
+          "type": "chord",
+          "chord": "Am",
+          "mode": "strings",
+          "prompt": "Check every string of A minor"
+        },
+        {
+          "type": "chord",
+          "chord": "Am",
+          "mode": "strum",
+          "prompt": "Strum A minor"
+        },
+        {
+          "type": "changes",
+          "chords": [
+            "Em",
+            "Am"
+          ],
+          "rounds": 2,
+          "prompt": "Switch between E minor and A minor"
+        }
+      ]
+    },
+    {
+      "id": "w3-c-major",
+      "title": "C major",
+      "objective": "Play a clean C major and change to it from A minor.",
+      "minutes": 6,
+      "xp": 40,
+      "steps": [
+        {
+          "type": "info",
+          "title": "The staircase",
+          "body": [
+            "C major: finger 3 on fret 3 of the A string, finger 2 on fret 2 of the D string, finger 1 on fret 1 of the B string.",
+            "Your fingers walk down like stairs. Skip the thickest string.",
+            "Finger 1 often touches the high e by accident. Curl it so the high e rings."
+          ],
+          "visual": {
+            "kind": "chord",
+            "chord": "C"
+          }
+        },
+        {
+          "type": "chord",
+          "chord": "C",
+          "mode": "strings",
+          "prompt": "Check every string of C major"
+        },
+        {
+          "type": "chord",
+          "chord": "C",
+          "mode": "strum",
+          "prompt": "Strum C major"
+        },
+        {
+          "type": "changes",
+          "chords": [
+            "Am",
+            "C"
+          ],
+          "rounds": 2,
+          "prompt": "A minor to C: only finger 3 moves"
+        }
+      ]
+    },
+    {
+      "id": "w3-e-and-a",
+      "title": "E and A major",
+      "objective": "Play E major and A major.",
+      "minutes": 7,
+      "xp": 40,
+      "steps": [
+        {
+          "type": "info",
+          "title": "Major means bright",
+          "body": [
+            "E major is E minor plus finger 1 on fret 1 of the G string. Hear how it turns happy?",
+            "A major squeezes three fingers into fret 2 on the D, G and B strings. Skip the low E."
+          ],
+          "visual": {
+            "kind": "chord",
+            "chord": "E"
+          }
+        },
+        {
+          "type": "chord",
+          "chord": "E",
+          "mode": "strings",
+          "prompt": "Check every string of E major"
+        },
+        {
+          "type": "chord",
+          "chord": "E",
+          "mode": "strum",
+          "prompt": "Strum E major"
+        },
+        {
+          "type": "info",
+          "title": "A major",
+          "body": [
+            "Fingers 1, 2 and 3 sit side by side in fret 2. If it feels crowded, angle your fingers a little."
+          ],
+          "visual": {
+            "kind": "chord",
+            "chord": "A"
+          }
+        },
+        {
+          "type": "chord",
+          "chord": "A",
+          "mode": "strings",
+          "prompt": "Check every string of A major"
+        },
+        {
+          "type": "chord",
+          "chord": "A",
+          "mode": "strum",
+          "prompt": "Strum A major"
+        }
+      ]
+    },
+    {
+      "id": "w3-d-major",
+      "title": "D major",
+      "objective": "Play D major on the four thin strings.",
+      "minutes": 6,
+      "xp": 40,
+      "steps": [
+        {
+          "type": "info",
+          "title": "The little triangle",
+          "body": [
+            "D major lives on the four thinnest strings. Your fingers make a small triangle.",
+            "Start strumming from the D string. The two thickest strings stay quiet."
+          ],
+          "visual": {
+            "kind": "chord",
+            "chord": "D"
+          }
+        },
+        {
+          "type": "chord",
+          "chord": "D",
+          "mode": "strings",
+          "prompt": "Check every string of D major"
+        },
+        {
+          "type": "chord",
+          "chord": "D",
+          "mode": "strum",
+          "prompt": "Strum D major"
+        },
+        {
+          "type": "changes",
+          "chords": [
+            "A",
+            "D"
+          ],
+          "rounds": 2,
+          "prompt": "A to D"
+        }
+      ]
+    },
+    {
+      "id": "w3-g-major",
+      "title": "G major",
+      "objective": "Play G major, the big stretch.",
+      "minutes": 7,
+      "xp": 45,
+      "steps": [
+        {
+          "type": "info",
+          "title": "Big and full",
+          "body": [
+            "G major stretches from the thickest string to the thinnest: finger 2 on the low E, finger 1 on the A, finger 3 on the high e, all near fret 3.",
+            "All six strings ring. It's one of the most-used chords in the world."
+          ],
+          "visual": {
+            "kind": "chord",
+            "chord": "G"
+          }
+        },
+        {
+          "type": "chord",
+          "chord": "G",
+          "mode": "strings",
+          "prompt": "Check every string of G major"
+        },
+        {
+          "type": "chord",
+          "chord": "G",
+          "mode": "strum",
+          "prompt": "Strum G major"
+        },
+        {
+          "type": "changes",
+          "chords": [
+            "G",
+            "D"
+          ],
+          "rounds": 2,
+          "prompt": "G to D and back"
+        }
+      ]
+    },
+    {
+      "id": "w3-easy-f",
+      "title": "Easy F",
+      "objective": "Play the easy F chord on four strings.",
+      "minutes": 7,
+      "xp": 45,
+      "steps": [
+        {
+          "type": "info",
+          "title": "F without the pain",
+          "body": [
+            "Full F is famously hard. This easy version uses four strings.",
+            "Finger 1 lies flat across the B and high e strings at fret 1. Finger 2 on the G string, fret 2. Finger 3 on the D string, fret 3.",
+            "Strum only the four thinnest strings."
+          ],
+          "visual": {
+            "kind": "chord",
+            "chord": "Fmini"
+          }
+        },
+        {
+          "type": "chord",
+          "chord": "Fmini",
+          "mode": "strings",
+          "prompt": "Check every string of easy F"
+        },
+        {
+          "type": "chord",
+          "chord": "Fmini",
+          "mode": "strum",
+          "prompt": "Strum easy F"
+        },
+        {
+          "type": "changes",
+          "chords": [
+            "C",
+            "Fmini"
+          ],
+          "rounds": 2,
+          "prompt": "C to F: a classic change"
+        }
+      ]
+    },
+    {
+      "id": "w3-two-chord-song",
+      "title": "Two-chord songs",
+      "objective": "Keep switching between two chords smoothly.",
+      "minutes": 6,
+      "xp": 45,
+      "steps": [
+        {
+          "type": "info",
+          "title": "Plenty of songs use just two chords",
+          "body": [
+            "The secret to sounding like a real guitarist is changing chords without stopping.",
+            "Strum down once for each chord to start. Speed comes later.",
+            "Tip: look for fingers that can stay put or slide between the two shapes."
+          ],
+          "visual": {
+            "kind": "chord",
+            "chord": "Em"
+          }
+        },
+        {
+          "type": "choice",
+          "question": "Between E minor and D major, what's the best plan?",
+          "options": [
+            "Move your fingers as a group, ready before the strum",
+            "Lift every finger off and find them one by one",
+            "Stop the song while you change"
+          ],
+          "answer": 0,
+          "explain": "Moving as a group is faster. You'll get quicker every day."
+        },
+        {
+          "type": "changes",
+          "chords": [
+            "Em",
+            "D"
+          ],
+          "rounds": 4,
+          "prompt": "E minor and D, four times through"
+        }
+      ]
+    },
+    {
+      "id": "w3-three-chord-song",
+      "title": "Three-chord songs",
+      "objective": "Play the G, C and D changes behind thousands of songs.",
+      "minutes": 7,
+      "xp": 50,
+      "steps": [
+        {
+          "type": "info",
+          "title": "Three chords and the truth",
+          "body": [
+            "G, C and D together are behind a huge number of rock, pop and folk songs.",
+            "Strum each chord once, then change. Watch the Next chord so your fingers are ready."
+          ]
+        },
+        {
+          "type": "changes",
+          "chords": [
+            "G",
+            "C",
+            "D"
+          ],
+          "rounds": 3,
+          "prompt": "G, C, D, three times"
+        }
+      ]
+    },
+    {
+      "id": "w3-boss-campfire",
+      "title": "Boss: Campfire Chords",
+      "objective": "Beat the World 3 boss: four chords in a row.",
+      "minutes": 8,
+      "xp": 80,
+      "boss": true,
+      "steps": [
+        {
+          "type": "info",
+          "title": "Boss battle",
+          "body": [
+            "G, E minor, C and D: one of the most famous chord loops ever.",
+            "Play it three times through. Your average change time is saved, so you can beat it next time."
+          ],
+          "visual": {
+            "kind": "chord",
+            "chord": "G"
+          }
+        },
+        {
+          "type": "changes",
+          "chords": [
+            "G",
+            "Em",
+            "C",
+            "D"
+          ],
+          "rounds": 3,
+          "prompt": "Campfire loop: G, E minor, C, D"
+        }
+      ]
+    }
+  ]
+}

@@ -40,6 +40,12 @@ function mergeRecordMax(a: Record<string, number> = {}, b: Record<string, number
   return out;
 }
 
+function mergeMin(a: Record<string, number> = {}, b: Record<string, number> = {}) {
+  const out = { ...a };
+  for (const [k, v] of Object.entries(b)) out[k] = out[k] === undefined ? v : Math.min(out[k], v);
+  return out;
+}
+
 function mergeEarliest(a: Record<string, string> = {}, b: Record<string, string> = {}) {
   const out = { ...a };
   for (const [k, v] of Object.entries(b)) out[k] = out[k] && out[k] < v ? out[k] : v;
@@ -71,6 +77,10 @@ function mergeArcade(a: Progress["arcade"] = {}, b: Progress["arcade"] = {}): Pr
 }
 
 export function mergeProgress(a: Partial<Progress> = {}, b: Partial<Progress> = {}): Partial<Progress> {
+  // A reset (newer epoch) wins outright: progress from before it is discarded.
+  const ea = a.epoch ?? 0;
+  const eb = b.epoch ?? 0;
+  if (ea !== eb) return ea > eb ? a : b;
   return {
     ...a,
     ...b,
@@ -86,6 +96,8 @@ export function mergeProgress(a: Partial<Progress> = {}, b: Partial<Progress> = 
     bestStreak: maxNum(a.bestStreak, b.bestStreak),
     lessons: mergeLessons(a.lessons, b.lessons),
     arcade: mergeArcade(a.arcade, b.arcade),
+    chordChanges: mergeMin(a.chordChanges, b.chordChanges),
+    epoch: ea,
   };
 }
 

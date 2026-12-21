@@ -85,3 +85,17 @@ describe("arcade bests merge", () => {
     expect(m.arcade!["riff-runner:hard"].score).toBe(100);
   });
 });
+
+describe("reset (epoch)", () => {
+  it("a reset beats older progress from any device, in either order", () => {
+    const old = { epoch: 0, xp: 5000, achievements: { "first-riff": "2026-12-20" }, lessons: { "w1-meet-your-guitar": { stars: 3, completedAt: "x" } } };
+    const fresh = { epoch: 1766300000000, xp: 0, achievements: {}, lessons: {} };
+    expect(mergeProgress(old, fresh)).toEqual(fresh);
+    expect(mergeProgress(fresh, old)).toEqual(fresh);
+  });
+  it("progress after the reset merges normally", () => {
+    const a = { epoch: 7, xp: 40, runs: [] };
+    const b = { epoch: 7, xp: 60, runs: [] };
+    expect(mergeProgress(a, b).xp).toBe(60);
+  });
+});

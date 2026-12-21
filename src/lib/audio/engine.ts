@@ -30,6 +30,8 @@ type Listener<T> = (v: T) => void;
 
 const POLL_MS = 10;
 const WINDOW = 2048;
+/** Longer window for chord checks: 170 ms at 48 kHz resolves low strings. */
+export const CHORD_WINDOW = 8192;
 
 class AudioEngine {
   ctx: AudioContext | null = null;
@@ -38,6 +40,8 @@ class AudioEngine {
   private source: MediaStreamAudioSourceNode | null = null;
   private analyser: AnalyserNode | null = null;
   private sink: GainNode | null = null;
+  private chordAnalyser: AnalyserNode | null = null;
+  private chordBuffer: Float32Array<ArrayBuffer> = new Float32Array(CHORD_WINDOW);
   private trackMuted = false;
   private heardSignal = false;
   private silentSince = 0;
@@ -156,8 +160,13 @@ class AudioEngine {
     this.analyser.smoothingTimeConstant = 0;
     this.sink = ctx.createGain();
     this.sink.gain.value = 0;
+    this.chordAnalyser = ctx.createAnalyser();
+    this.chordAnalyser.fftSize = CHORD_WINDOW;
+    this.chordAnalyser.smoothingTimeConstant = 0;
     this.source.connect(this.analyser);
+    this.source.connect(this.chordAnalyser);
     this.analyser.connect(this.sink);
+    this.chordAnalyser.connect(this.sink);
     this.sink.connect(ctx.destination);
     this.detector = new McLeodPitchDetector({ sampleRate: ctx.sampleRate, windowSize: WINDOW });
     this.tracker.reset();
@@ -176,6 +185,23 @@ class AudioEngine {
     document.addEventListener("visibilitychange", () => document.visibilityState === "visible" && resume());
     window.addEventListener("pointerdown", resume, { passive: true });
     window.addEventListener("focus", resume);
+  }
+
+  /** The latest ~170 ms of microphone audio, for chord checking. */
+  captureChordWindow(): { samples: Float32Array; sampleRate: number } | null {
+    if (!this.chordAnalyser || !this.ctx) return null;
+    this.chordAnalyser.getFloatTimeDomainData(this.chordBuffer);
+    return { samples: Float32Array.from(this.chordBuffer), sampleRate: this.ctx.sampleRate };
+  }
+
+  /** Strum a chord on the built-in guitar sound (thickest string first). */
+  playStrum(midis: number[], atMs?: number): number {
+    let end = 0;
+    const start = atMs ?? this.now() + 20;
+    midis.forEach((m, i) => {
+      end = this.playNote(m, { atMs: start + i * 28, durationMs: 1600, gain: 0.55 });
+    });
+    return end;
   }
 
   /** What the Sound check shows when the microphone seems silent. */

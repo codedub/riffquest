@@ -12,6 +12,7 @@ import { lastNDays, levelInfo, currentStreak, dayKey } from "@/lib/game/progress
 import {
   dadStore,
   hashPin,
+  resetProgress,
   profileStore,
   progressStore,
   useDad,
@@ -112,6 +113,7 @@ function DadPanel() {
   const sync = useSyncStatus();
   const customs = useCustomRiffs();
   const [switchError, setSwitchError] = useState("");
+  const [resetStage, setResetStage] = useState<"idle" | "confirm" | "done">("idle");
   const [note, setNote] = useState(dad.note);
   const [saved, setSaved] = useState("");
   const [ch, setCh] = useState({ riffId: dad.challenge?.riffId ?? RIFFS[1].id, mode: dad.challenge?.mode ?? "wait", stars: dad.challenge?.stars ?? 3, reward: dad.challenge?.reward ?? "" });
@@ -340,6 +342,38 @@ function DadPanel() {
         </div>
         <div className="mt-2 divide-y divide-white/[0.06]">
           <Toggle id="onboarded" label="Show setup again" description="Runs the setup screens on the next visit to the home page." checked={!profile.onboarded} onChange={(v) => profileStore.set({ onboarded: !v })} />
+        </div>
+        <div className="mt-5 rounded-xl border border-blaze/30 bg-blaze/10 p-4">
+          <p className="font-semibold text-bone">Fresh start</p>
+          <p className="mt-1 text-sm text-steel">
+            Clears {profile.nickname || "this player"}’s XP, level, streaks, trophies, lessons, riff and arcade scores, here and on the server and every other device. Keeps his name, settings, your riffs and
+            your PIN. Export first if you want a copy.
+          </p>
+          {resetStage === "idle" && (
+            <Button variant="warn" className="mt-3" onClick={() => setResetStage("confirm")} data-testid="reset-progress">
+              Reset progress
+            </Button>
+          )}
+          {resetStage === "confirm" && (
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <span className="text-sm font-semibold text-bone">This can’t be undone.</span>
+              <Button
+                variant="warn"
+                onClick={async () => {
+                  resetProgress();
+                  await syncNow();
+                  setResetStage("done");
+                }}
+                data-testid="reset-confirm"
+              >
+                Yes, reset everything
+              </Button>
+              <Button variant="ghost" onClick={() => setResetStage("idle")}>
+                Cancel
+              </Button>
+            </div>
+          )}
+          {resetStage === "done" && <p className="mt-3 font-semibold text-neon" role="status">Done. {profile.nickname || "He"} starts again at level 1.</p>}
         </div>
         <div className="mt-4 flex flex-wrap gap-2">
           <Button onClick={exportData}>Export progress (JSON)</Button>

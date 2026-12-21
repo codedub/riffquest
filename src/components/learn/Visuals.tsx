@@ -4,6 +4,7 @@ import { TUNINGS, type StringNumber, stringLabel } from "@/lib/music/guitar";
 import { useSettings } from "@/lib/store/local";
 import { Fretboard } from "../Fretboard";
 import { GuitarArt } from "../Art";
+import { ChordDiagram } from "../chords/ChordViews";
 
 type Visual = NonNullable<Extract<LessonStep, { type: "info" }>["visual"]>;
 
@@ -12,6 +13,12 @@ export function LessonVisual({ visual }: { visual: Visual }) {
   switch (visual.kind) {
     case "guitar-parts":
       return <GuitarParts />;
+    case "chord":
+      return (
+        <div className="flex justify-center">
+          <ChordDiagram id={visual.chord} size={200} />
+        </div>
+      );
     case "pick":
       return <PickGrip />;
     case "tab":

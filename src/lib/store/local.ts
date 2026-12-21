@@ -84,6 +84,13 @@ export interface Progress {
   lessons: Record<string, { stars: number; completedAt: string }>;
   /** Arcade game + difficulty → personal bests. */
   arcade: Record<string, ArcadeBest>;
+  /** Best average chord-change time in ms, keyed "Em>C". */
+  chordChanges: Record<string, number>;
+  /**
+   * Bumped by "Reset progress". When two copies have different epochs, the
+   * newer epoch wins outright, so a reset is not undone by an older device.
+   */
+  epoch: number;
 }
 
 export interface ArcadeBest {
@@ -106,6 +113,8 @@ export const DEFAULT_PROGRESS: Progress = {
   bestStreak: 0,
   lessons: {},
   arcade: {},
+  chordChanges: {},
+  epoch: 0,
 };
 
 export interface Profile {
@@ -343,6 +352,32 @@ export function recordArcade(key: string, r: { score: number; accuracy: number; 
   updated = { ...updated, achievements };
   progressStore.set(updated);
   return { xpGained: r.xp, newBest, newAchievements: fresh, levelBefore: levelInfo(before.xp).level, levelAfter: levelInfo(updated.xp).level };
+}
+
+/**
+ * Fresh start: clears XP, levels, streaks, trophies, lessons, riff and arcade
+ * bests on this device and (via sync) on the server and every other device.
+ * Keeps the name, settings, Dad's riffs and the PIN. Unlockables chosen above
+ * level 1 fall back to a starter one.
+ */
+export function resetProgress(): void {
+  progressStore.set({ ...DEFAULT_PROGRESS, epoch: Date.now() });
+  const p = profileStore.get();
+  profileStore.set({
+    avatar: ["bolt", "flame", "pick", "headphones"].includes(p.avatar) ? p.avatar : "bolt",
+    finish: ["natural", "sunburst"].includes(p.finish) ? p.finish : "sunburst",
+  });
+  const d = dadStore.get();
+  if (d.challenge) dadStore.set({ challenge: { ...d.challenge, completedAt: undefined } });
+}
+
+/** Record the average time for a set of chord changes; keeps the best (lowest). */
+export function recordChordChanges(key: string, avgMs: number): boolean {
+  const p = progressStore.get();
+  const prev = p.chordChanges?.[key];
+  if (prev !== undefined && prev <= avgMs) return false;
+  progressStore.set({ chordChanges: { ...(p.chordChanges ?? {}), [key]: Math.round(avgMs) } });
+  return true;
 }
 
 /** Add practice time for today (called every few seconds while playing). */

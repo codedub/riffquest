@@ -105,10 +105,13 @@ export function Home() {
         <nav className="flex items-center gap-1" aria-label="Main">
           <SyncBadge status={sync.status} compact />
           <LinkButton href="/learn" variant="ghost">
-            <Icon name="play" /> <span className="hidden sm:inline">World map</span>
+            <Icon name="play" /> <span className="hidden md:inline">World map</span>
+          </LinkButton>
+          <LinkButton href="/chords" variant="ghost">
+            <Icon name="check" /> <span className="hidden sm:inline">Chords</span>
           </LinkButton>
           <LinkButton href="/arcade" variant="ghost">
-            <Icon name="ear" /> <span className="hidden sm:inline">Arcade</span>
+            <Icon name="ear" /> <span className="hidden md:inline">Arcade</span>
           </LinkButton>
           <LinkButton href="/collection" variant="ghost">
             <Icon name="check" /> <span className="hidden lg:inline">Collection</span>

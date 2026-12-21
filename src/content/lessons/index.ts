@@ -1,12 +1,12 @@
 import { WorldSchema, type Lesson, type World } from "@/lib/lesson/lessons";
 import world1 from "./world-1.json";
 import world2 from "./world-2.json";
+import world3 from "./world-3.json";
 
-export const WORLDS: World[] = [WorldSchema.parse(world1), WorldSchema.parse(world2)];
+export const WORLDS: World[] = [WorldSchema.parse(world1), WorldSchema.parse(world2), WorldSchema.parse(world3)];
 
 /** Shown on the map, clearly marked as coming later. */
 export const UPCOMING_WORLDS = [
-  { id: 3, title: "The Chord Hero", description: "Em, Am, E, A, D, G, C and easy F. Your first songs with chords." },
   { id: 4, title: "The Rhythm Machine", description: "Strumming patterns, muting, changing chords in time with drums." },
   { id: 5, title: "The Rockstar", description: "Power chords, palm muting, hammer-ons, slides and your first solo." },
   { id: 6, title: "The Guitar Legend", description: "Barre chords, fingerpicking, improvising and writing your own songs." },

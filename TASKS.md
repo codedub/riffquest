@@ -46,6 +46,13 @@
 - [x] World 2 complete: Fret jumps, Timing test, Boss: Thunder Train; riffs Fret Hopper and Thunder Train; "Riff Rookie" trophy
 - [x] 119 unit tests, 13 browser tests
 
+## Done (version 0.5)
+
+- [x] Reset progress with a sync epoch (a reset beats older copies on every device)
+- [x] Chord shapes, chord diagrams, string-by-string check, strum check (pitch-class profile), chord changes with timing
+- [x] World 3 "The Chord Hero": 10 lessons + Campfire boss; Chord lab page; "Chord Hero" trophy
+- [x] 135 unit tests, 15 browser tests
+
 ## Next
 
 - [ ] Run docs/REAL_GUITAR_TEST.md on iPad, phone and laptop; record results in this file

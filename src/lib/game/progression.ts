@@ -162,6 +162,7 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   { key: "arcade-first", name: "Insert Coin", description: "Play a round of Riff Runner.", icon: "game" },
   { key: "combo-25", name: "Combo King", description: "Hit 25 notes in a row in Riff Runner.", icon: "bolt" },
   { key: "world-2", name: "Riff Rookie", description: "Beat the World 2 boss.", icon: "crown" },
+  { key: "world-3", name: "Chord Hero", description: "Beat the World 3 boss.", icon: "crown" },
   { key: "first-riff", name: "First Riff", description: "Finish your first riff.", icon: "riff" },
   { key: "perfect", name: "Perfect Performance", description: "Finish a riff with 100% accuracy.", icon: "star" },
   { key: "three-stars-5", name: "Star Collector", description: "Get 3 stars on five different riffs.", icon: "star" },
@@ -203,6 +204,7 @@ export function earnedAchievements(ctx: AchievementContext): string[] {
   has("first-lesson", Object.keys(ctx.lessons ?? {}).length >= 1);
   has("world-1", Boolean(ctx.lessons?.["w1-boss-neon-run"]));
   has("world-2", Boolean(ctx.lessons?.["w2-boss-thunder-train"]));
+  has("world-3", Boolean(ctx.lessons?.["w3-boss-campfire"]));
   has("arcade-first", Object.values(ctx.arcade ?? {}).some((a) => a.plays >= 1));
   has("combo-25", Object.values(ctx.arcade ?? {}).some((a) => a.bestCombo >= 25));
   has("first-riff", ctx.runs.some((r) => r.stars >= 1));

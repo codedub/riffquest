@@ -260,3 +260,63 @@ test.describe("Riff editor", () => {
   });
 });
 
+test.describe("Chords and fresh start", () => {
+  test("World 3 chord lesson completes with string and strum checks; chord lab shows every chord", async ({ browser }) => {
+    const ctx = await browser.newContext({ permissions: [] });
+    await ctx.addInitScript((profile) => {
+      if (!localStorage.getItem("riffquest.profile.v1")) localStorage.setItem("riffquest.profile.v1", profile);
+      if (!localStorage.getItem("riffquest.dad.v1")) localStorage.setItem("riffquest.dad.v1", JSON.stringify({ pinHash: "", note: "", noteAt: "", challenge: null, lessonsUnlocked: true }));
+    }, ONBOARDED);
+    const page = await ctx.newPage();
+    await page.goto("/learn");
+    await expect(page.getByTestId("world-progress-3")).toBeVisible();
+    await page.getByTestId("lesson-w3-e-minor").click();
+    await page.getByTestId("lesson-next").click();
+    await expect(page.getByTestId("chord-instruction")).toContainText("String 1 of 6");
+    await page.getByTestId("chord-self-check").click();
+    await page.getByTestId("lesson-next").click();
+    await page.getByTestId("chord-self-check").click();
+    await page.getByTestId("finish-lesson").click();
+    await expect(page.getByTestId("lesson-complete")).toBeVisible();
+
+    await page.goto("/learn/w3-a-minor?step=3");
+    for (let i = 0; i < 4; i++) await page.getByTestId("changes-self-check").click();
+    await expect(page.getByTestId("changes-done")).toContainText("average");
+
+    await page.goto("/chords");
+    await expect(page.getByRole("img", { name: /chord diagram/ })).toHaveCount(9);
+    await ctx.close();
+  });
+
+  test("Reset progress gives a fresh start that sticks after syncing", async ({ page }) => {
+    await page.addInitScript((profile) => {
+      if (sessionStorage.getItem("seeded")) return;
+      sessionStorage.setItem("seeded", "1");
+      localStorage.setItem("riffquest.profile.v1", profile);
+      localStorage.setItem(
+        "riffquest.progress.v1",
+        JSON.stringify({ xp: 2000, notesPlayed: 500, best: {}, runs: [], practice: {}, achievements: { "first-riff": "2026-12-21T10:00:00Z", "notes-100": "2026-12-21T10:00:00Z" }, tunedAll: true, dailyDone: {}, dadChallengesDone: 0, bestStreak: 4, lessons: { "w1-meet-your-guitar": { stars: 3, completedAt: "x" } }, arcade: {}, chordChanges: {}, epoch: 0 }),
+      );
+    }, ONBOARDED.replace("Tester", "ResetMe"));
+    await page.goto("/");
+    await expect(page.getByText(/Level 1[0-9]|Level [2-9]/).first()).toBeVisible();
+    await expect(page.getByTestId("sync-status")).toHaveAttribute("title", "Saved to server", { timeout: 15_000 });
+
+    await page.goto("/dad");
+    await page.getByLabel("PIN", { exact: true }).fill("4321");
+    await page.getByLabel("Repeat PIN").fill("4321");
+    await page.getByRole("button", { name: "Set PIN" }).click();
+    await page.getByTestId("reset-progress").click();
+    await page.getByTestId("reset-confirm").click();
+    await expect(page.getByText(/starts again at level 1/)).toBeVisible();
+
+    await page.goto("/");
+    await expect(page.getByText("Level 1 · Bedroom Guitarist")).toBeVisible();
+    await page.goto("/collection");
+    await expect(page.getByTestId("trophy-unlocked")).toHaveCount(0);
+    // Reload pulls from the server and merges: the reset must win over the old copy
+    await page.reload();
+    await expect(page.getByTestId("trophy-unlocked")).toHaveCount(0);
+  });
+});
+

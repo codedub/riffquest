@@ -16,6 +16,7 @@ import { Fretboard, type FretMarker } from "../Fretboard";
 import { MicPanel } from "../MicPanel";
 import { Button, Icon, LinkButton, Stars, buttonClass } from "../ui";
 import { LessonVisual, StaticTab } from "./Visuals";
+import { ChordChanges, ChordCheck } from "../chords/ChordViews";
 
 export function LessonRunner({ lesson }: { lesson: Lesson }) {
   const hydrated = useHydrated();
@@ -126,6 +127,25 @@ function StepView({ step, lesson, stepIndex, onReady }: { step: LessonStep; less
       return <TunerStep step={step} lessonId={lesson.id} stepIndex={stepIndex} onReady={onReady} />;
     case "exercise":
       return <ExerciseStep step={step} lesson={lesson} />;
+    case "chord":
+      return (
+        <div>
+          <h2 className="display text-4xl text-bone">{step.prompt}</h2>
+          <div className="mt-5">
+            <ChordCheck key={`${step.chord}-${step.mode}`} id={step.chord} mode={step.mode} onDone={onReady} />
+          </div>
+        </div>
+      );
+    case "changes":
+      return (
+        <div>
+          <h2 className="display text-4xl text-bone">{step.prompt}</h2>
+          <p className="mt-2 text-steel">Switch shapes and strum each chord once. Take your time; it gets faster with practice.</p>
+          <div className="mt-5">
+            <ChordChanges chords={step.chords} rounds={step.rounds} onDone={onReady} />
+          </div>
+        </div>
+      );
   }
 }
 

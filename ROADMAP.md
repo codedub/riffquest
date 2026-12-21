@@ -38,7 +38,10 @@ Target: usable gift build. Recommended order, so a useful version exists at ever
 11. 🔶 Offline: progress and Dad's riffs already work offline once loaded; a service worker for full offline start-up is still to do
 12. Docker deployment to the confirmed subdomain
 
-## Phase 3: Full learning platform ⬜
+## Phase 3: Full learning platform 🔶
+
+Done in 0.5: World 3 (chords) with string-by-string and strum checks, chord lab, chord-change timing, reset progress.
+
 
 Complete Worlds 1–6 curriculum; chord exercises (string checks, guided strumming, self-assessment, then chroma matching); rules-based adaptive learning and spaced repetition; personalised daily plan (tune, warm-up, new skill, favourite riff, arcade); advanced progress charts; full parent dashboard; Dad vs Me (same riff, compare accuracy, timing and chord-change speed, turn-based on one device) and co-op mode (Dad chords, child melody).
 

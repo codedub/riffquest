@@ -4,7 +4,7 @@ A gamified guitar learning web app that listens to a real acoustic guitar throug
 
 Built as a private family project. No adverts, no tracking, no purchases, no public profiles. Microphone audio is analysed on the device and never recorded, stored or uploaded.
 
-## Current status: version 0.4 (Phase 2 complete)
+## Current status: version 0.5 (Phase 3 in progress)
 
 | Area | Status |
 |---|---|
@@ -28,7 +28,10 @@ Built as a private family project. No adverts, no tracking, no purchases, no pub
 | Riff Runner arcade game: 3D note highway, three levels, practice mode, combo and crowd hype, personal bests | Done |
 | World 2 "The Riff Rookie": 7 lessons and a boss, six new two-string riffs (opens after the World 1 boss) | Done |
 | Custom riff editor in Dad Mode: tap the fretboard to write riffs, sections and repeats, note lengths, rests, fingers, listen, test with the mic, publish to his library ("From Dad"), import/export JSON; saved on the server | Done |
-| More arcade games (String Defender next), World 3 chords, per-user accounts | Next (see ROADMAP.md) |
+| World 3 "The Chord Hero": 10 lessons and a boss (Em, Am, C, E, A, D, G, easy F, two- and three-chord changes); chord diagrams; Chord lab | Done |
+| Chord checking: string-by-string (single-note detection) and strum check (pitch-class profile, beta), with self-check always available; chord-change times recorded | Done |
+| Dad Mode: Reset progress (fresh start that wins over older copies on every device) | Done |
+| World 4 rhythm and strumming patterns, String Defender, per-user accounts | Next (see ROADMAP.md) |
 
 ## Quick start
 
@@ -63,13 +66,14 @@ Open that address on the iPad, accept the certificate warning, then allow the mi
 
 **Simulated tests (automated, all passing)**
 
-- 119 unit tests: note and frequency maths, string and fret mapping, pitch detection on generated sine, harmonic, noisy, missing-fundamental and Karplus-Strong plucked-string signals at 44.1 and 48 kHz, onset and anti-repeat logic, scoring, XP, tempo advice, lesson schema, timeline, tuner guidance, latency calibration, the scheduler, progression, lesson content, state merging, player storage (on embedded PostgreSQL) the Riff Runner round generator, riff editor operations and custom riff storage.
-- 13 browser tests in headless Chrome against a server with an embedded database, including: first setup, finishing a lesson, saving to the server and restoring the player on a second device; Dad Mode PIN, challenge and switching player; a Riff Runner practice round and a full scored round; writing a riff in the editor, publishing it and playing it from the library. Chrome's fake microphone plays a generated WAV of synthesised guitar plucks, so the full chain (getUserMedia → Web Audio → detector → scoring → UI) runs in a real browser. One test completes a whole riff in Wait for Me from the "microphone" alone.
+- 135 unit tests: note and frequency maths, string and fret mapping, pitch detection on generated sine, harmonic, noisy, missing-fundamental and Karplus-Strong plucked-string signals at 44.1 and 48 kHz, onset and anti-repeat logic, scoring, XP, tempo advice, lesson schema, timeline, tuner guidance, latency calibration, the scheduler, progression, lesson content, state merging, player storage (on embedded PostgreSQL) the Riff Runner round generator, riff editor operations, custom riff storage, chord shapes and strum recognition on simulated strums (all 8 chords recognised; wrong chords and E vs Em rejected; one missed string tolerated), and reset-wins merging.
+- 15 browser tests in headless Chrome against a server with an embedded database, including: first setup, finishing a lesson, saving to the server and restoring the player on a second device; Dad Mode PIN, challenge and switching player; a Riff Runner practice round and a full scored round; writing a riff in the editor, publishing it and playing it from the library; a chord lesson and chord changes; reset progress surviving a server sync. Chrome's fake microphone plays a generated WAV of synthesised guitar plucks, so the full chain (getUserMedia → Web Audio → detector → scoring → UI) runs in a real browser. One test completes a whole riff in Wait for Me from the "microphone" alone.
 
 **Not yet tested**
 
 - A physical guitar through a real microphone. Synthesised plucks are cleaner than a real acoustic in a real room, so real-world accuracy is unknown until you run the procedure in [docs/REAL_GUITAR_TEST.md](docs/REAL_GUITAR_TEST.md).
-- iPad and iPhone Safari on real hardware.
+- iPad and iPhone Safari on real hardware (microphone now confirmed working on Conor's iPad).
+- The strum check on a real acoustic guitar. It is tuned on synthesised strums only; real strings, room sound and phone microphones will lower the scores. Self-check stays available.
 - The Docker image build (the sandbox could not reach Docker Hub). The standalone Node server that the image runs was built and checked against an embedded database.
 - The production PostgreSQL driver path (`postgres://`). Tests used the same schema and queries on embedded PostgreSQL (PGlite); the first real run is the VPS deployment.
 
