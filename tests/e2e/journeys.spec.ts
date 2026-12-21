@@ -215,3 +215,48 @@ test.describe("Arcade (simulated microphone)", () => {
   });
 });
 
+test.describe("Riff editor", () => {
+  test("Dad builds a riff on the fretboard, publishes it, and it plays from the library", async ({ browser }) => {
+    const ctx = await browser.newContext({ permissions: [] });
+    await ctx.addInitScript((profile) => {
+      if (!localStorage.getItem("riffquest.profile.v1")) localStorage.setItem("riffquest.profile.v1", profile);
+    }, ONBOARDED);
+    const page = await ctx.newPage();
+    await page.goto("/dad");
+    await page.getByLabel("PIN", { exact: true }).fill("1234");
+    await page.getByLabel("Repeat PIN").fill("1234");
+    await page.getByRole("button", { name: "Set PIN" }).click();
+    await page.getByTestId("open-editor").click();
+    await page.getByRole("link", { name: "+ New riff" }).click();
+
+    await page.getByTestId("editor-title").fill("Eoin Test Riff");
+    const fret = (label: string) =>
+      page.getByTestId("editor-fretboard").locator("rect").filter({ has: page.locator("title", { hasText: label }) }).click();
+    await fret("String 5, open");
+    await fret("String 5, fret 3");
+    await fret("String 5, fret 5");
+    await page.getByRole("radio", { name: "Half", exact: true }).click();
+    await fret("String 6, fret 3");
+    await expect(page.getByTestId("editor-events").locator("button")).toHaveCount(4);
+    await expect(page.getByText(/5 beats/)).toBeVisible();
+    await page.getByRole("button", { name: "Fill bar with rest" }).click();
+    await expect(page.getByText(/8 beats/)).toBeVisible();
+
+    await page.getByTestId("editor-publish").click();
+    await expect(page.getByTestId("editor-msg")).toContainText("Published");
+
+    await page.goto("/");
+    await page.getByRole("button", { name: "From Dad" }).click();
+    await page.getByRole("link", { name: /Eoin Test Riff/ }).click();
+    await expect(page.getByRole("heading", { name: "Eoin Test Riff" })).toBeVisible();
+    await page.getByRole("button", { name: /my guitar is tuned/i }).click();
+    await page.getByTestId("start").click();
+    for (let i = 0; i < 4; i++) await page.getByTestId("self-check").click();
+    await expect(page.getByTestId("results")).toBeVisible();
+
+    await page.goto("/dad/riffs");
+    await expect(page.getByTestId("custom-riff-list")).toContainText("Published");
+    await ctx.close();
+  });
+});
+

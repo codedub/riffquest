@@ -1,4 +1,4 @@
-import { integer, jsonb, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
+import { boolean, integer, jsonb, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
 
 /**
  * One row per player (e.g. Eoin, and later his brother). `state` holds the
@@ -17,3 +17,12 @@ export const players = pgTable("players", {
 });
 
 export type PlayerRow = typeof players.$inferSelect;
+
+/** Riffs and exercises Dad builds in the editor. `riff` is schema v1 JSON. */
+export const customRiffs = pgTable("custom_riffs", {
+  id: text("id").primaryKey(),
+  riff: jsonb("riff").notNull(),
+  published: boolean("published").notNull().default(false),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});

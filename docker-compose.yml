@@ -11,7 +11,7 @@ services:
     container_name: riffquest
     restart: unless-stopped
     environment:
-      APP_VERSION: ${APP_VERSION:-0.3.0}
+      APP_VERSION: ${APP_VERSION:-0.4.0}
       TZ: Europe/Dublin
       DATABASE_URL: postgres://riffquest:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@riffquest-db:5432/riffquest
     networks: [default, edge]

@@ -29,13 +29,13 @@ Target: usable gift build. Recommended order, so a useful version exists at ever
 4. ✅ Game music pack (Korobeiniki, Mountain King, Coin Collector, Castle Escape)
 4a. ✅ Server saving: PostgreSQL + Drizzle, migrations, players API, offline-first sync, multiple players, nightly backup
 4b. ⬜ Per-user accounts (parent password, child PIN) replacing the shared family password
-5. ✅ Lessons: World 1 (11) and the first 5 of World 2 (16 total)
+5. ✅ Lessons: World 1 (11) and World 2 (8), 19 in total
 6. 10 playable riffs (original and public domain)
 7. ✅ XP, levels (career titles), 16 achievements, trophy cabinet, unlockable guitar finishes and badges
 8. ✅ Riff Runner arcade game (3D note highway, multiplier, crowd hype, three levels, practice mode, personal bests)
 9. ✅ Basic parent dashboard (Dad Mode, device-local): practice history, per-riff bests, recent runs, set challenge with reward, home-screen note, goal, welcome text, export JSON
-10. Custom riff editor (visual, no code), preview, listen, test microphone scoring, publish to child's library, JSON import/export
-11. Service worker: offline practice of downloaded content, sync when back online
+10. ✅ Custom riff editor (visual, no code), listen, test with the microphone, publish to his library, JSON import/export, stored on the server
+11. 🔶 Offline: progress and Dad's riffs already work offline once loaded; a service worker for full offline start-up is still to do
 12. Docker deployment to the confirmed subdomain
 
 ## Phase 3: Full learning platform ⬜

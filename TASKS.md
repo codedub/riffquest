@@ -40,6 +40,12 @@
 - [x] World 2: 5 lessons, Two-String Shuffle, Spider Walk, Pick Up Pace, Alley Cat; world unlocks after the previous boss
 - [x] 112 unit tests, 12 browser tests
 
+## Done (version 0.4)
+
+- [x] Riff editor: custom_riffs table and API, editor operations with tests, visual editor, library page, publish, test, import/export JSON, "From Dad" filter, Dad's challenges can use custom riffs
+- [x] World 2 complete: Fret jumps, Timing test, Boss: Thunder Train; riffs Fret Hopper and Thunder Train; "Riff Rookie" trophy
+- [x] 119 unit tests, 13 browser tests
+
 ## Next
 
 - [ ] Run docs/REAL_GUITAR_TEST.md on iPad, phone and laptop; record results in this file

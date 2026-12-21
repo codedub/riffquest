@@ -16,6 +16,7 @@ import {
   settingsStore,
 } from "../store/local";
 import { mergeStates, type SyncState } from "./merge";
+import { refreshCustomRiffs } from "../store/customRiffs";
 
 const REF_KEY = "riffquest.player.v1";
 const STAMP_KEY = "riffquest.updatedAt.v1";
@@ -209,12 +210,16 @@ export function startSync() {
   [profileStore, settingsStore, progressStore, dadStore].forEach((s) => s.subscribe(schedule));
   window.addEventListener("online", () => syncNow());
   document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible") syncNow();
+    if (document.visibilityState === "visible") {
+      syncNow();
+      refreshCustomRiffs();
+    }
   });
   setInterval(() => {
     if (status === "offline" || status === "error") syncNow();
   }, 30_000);
   syncNow();
+  refreshCustomRiffs();
 }
 
 /* ---------------- Players ---------------- */

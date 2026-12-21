@@ -20,9 +20,10 @@ import {
   useProgress,
   settingsStore,
 } from "@/lib/store/local";
-import { Button, Icon, Toggle } from "./ui";
+import { Button, Icon, Toggle, buttonClass } from "./ui";
 import { SyncBadge } from "./SyncBadge";
 import { signOutPlayer, syncNow, useSyncStatus } from "@/lib/sync/client";
+import { findAnyRiff, useCustomRiffs } from "@/lib/store/customRiffs";
 
 export function DadMode() {
   const hydrated = useHydrated();
@@ -54,7 +55,7 @@ export function DadMode() {
   );
 }
 
-function PinGate({ hasPin, onUnlock }: { hasPin: boolean; onUnlock: () => void }) {
+export function PinGate({ hasPin, onUnlock }: { hasPin: boolean; onUnlock: () => void }) {
   const [pin, setPin] = useState("");
   const [pin2, setPin2] = useState("");
   const [error, setError] = useState("");
@@ -109,6 +110,7 @@ function DadPanel() {
   const profile = useProfile();
   const progress = useProgress();
   const sync = useSyncStatus();
+  const customs = useCustomRiffs();
   const [switchError, setSwitchError] = useState("");
   const [note, setNote] = useState(dad.note);
   const [saved, setSaved] = useState("");
@@ -149,6 +151,12 @@ function DadPanel() {
         </p>
       )}
 
+      <Section title="Riff editor" hint="Build your own riffs and exercises by tapping the fretboard. Publish them to his riff list.">
+        <a href="/dad/riffs" className={buttonClass("primary", "lg")} data-testid="open-editor">
+          Open the riff editor
+        </a>
+      </Section>
+
       <Section title="Player and saving" hint="Progress is saved on this device and copied to the server, so it is safe and follows him to other devices.">
         <div className="flex flex-wrap items-center gap-4">
           <p className="text-bone">
@@ -180,7 +188,7 @@ function DadPanel() {
       <Section title="Dad’s challenge" hint="Appears on his home screen. Completing it earns 50 XP and shows your reward.">
         <div className="flex flex-wrap items-center gap-2">
           <select className={select} value={ch.riffId} onChange={(e) => setCh({ ...ch, riffId: e.target.value })} aria-label="Riff">
-            {RIFFS.map((r) => (
+            {[...RIFFS, ...customs.filter((c) => c.published).map((c) => c.riff)].map((r) => (
               <option key={r.id} value={r.id}>
                 {r.title}
               </option>
@@ -214,7 +222,7 @@ function DadPanel() {
           )}
           {dad.challenge && (
             <span className="text-sm text-steel">
-              Current: {dad.challenge.stars} stars on {getRiff(dad.challenge.riffId)?.title}{" "}
+              Current: {dad.challenge.stars} stars on {findAnyRiff(dad.challenge.riffId)?.title}{" "}
               {dad.challenge.completedAt ? <strong className="text-neon">completed {new Date(dad.challenge.completedAt).toLocaleDateString("en-GB")}</strong> : "(not done yet)"}
             </span>
           )}

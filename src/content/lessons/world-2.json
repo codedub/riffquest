@@ -1,7 +1,7 @@
 {
   "id": 2,
   "title": "The Riff Rookie",
-  "description": "Riffs across two strings, all four fingers, down-up picking and staying locked to the beat.",
+  "description": "Riffs across two strings, all four fingers, down-up picking, jumping along the neck and staying locked to the beat.",
   "lessons": [
     {
       "id": "w2-two-strings",
@@ -18,12 +18,62 @@
             "Move your picking hand only a tiny bit to reach the next string. Big swings make you miss.",
             "Resting the side of your picking hand lightly on the bridge helps you stay on target."
           ],
-          "visual": { "kind": "fretboard", "markers": [{ "string": 6, "fret": 2, "finger": 2 }, { "string": 5, "fret": 2, "finger": 2 }], "highlightStrings": [5, 6] }
+          "visual": {
+            "kind": "fretboard",
+            "markers": [
+              {
+                "string": 6,
+                "fret": 2,
+                "finger": 2
+              },
+              {
+                "string": 5,
+                "fret": 2,
+                "finger": 2
+              }
+            ],
+            "highlightStrings": [
+              5,
+              6
+            ]
+          }
         },
-        { "type": "tap", "prompt": "Tap fret 2 on the low E string", "target": { "string": 6, "fret": 2 }, "hint": "Low E is the bottom string on screen. Count two spaces from the nut." },
-        { "type": "play", "prompt": "Play fret 2 on the low E string", "target": { "string": 6, "fret": 2 }, "finger": 2, "hint": "Finger 2, just behind the second fret wire." },
-        { "type": "play", "prompt": "Now the same fret on the A string", "target": { "string": 5, "fret": 2 }, "finger": 2, "hint": "Keep the same finger shape and move it across one string." },
-        { "type": "exercise", "prompt": "Play Two-String Shuffle and get 2 stars.", "riffId": "two-string-shuffle", "mode": "wait", "stars": 2 }
+        {
+          "type": "tap",
+          "prompt": "Tap fret 2 on the low E string",
+          "target": {
+            "string": 6,
+            "fret": 2
+          },
+          "hint": "Low E is the bottom string on screen. Count two spaces from the nut."
+        },
+        {
+          "type": "play",
+          "prompt": "Play fret 2 on the low E string",
+          "target": {
+            "string": 6,
+            "fret": 2
+          },
+          "finger": 2,
+          "hint": "Finger 2, just behind the second fret wire."
+        },
+        {
+          "type": "play",
+          "prompt": "Now the same fret on the A string",
+          "target": {
+            "string": 5,
+            "fret": 2
+          },
+          "finger": 2,
+          "hint": "Keep the same finger shape and move it across one string."
+        },
+        {
+          "type": "exercise",
+          "prompt": "Play Two-String Shuffle and get 2 stars.",
+          "riffId": "two-string-shuffle",
+          "mode": "wait",
+          "stars": 2
+        }
       ]
     },
     {
@@ -44,27 +94,59 @@
           "visual": {
             "kind": "fretboard",
             "markers": [
-              { "string": 6, "fret": 1, "finger": 1 },
-              { "string": 6, "fret": 2, "finger": 2 },
-              { "string": 6, "fret": 3, "finger": 3 },
-              { "string": 6, "fret": 4, "finger": 4 }
+              {
+                "string": 6,
+                "fret": 1,
+                "finger": 1
+              },
+              {
+                "string": 6,
+                "fret": 2,
+                "finger": 2
+              },
+              {
+                "string": 6,
+                "fret": 3,
+                "finger": 3
+              },
+              {
+                "string": 6,
+                "fret": 4,
+                "finger": 4
+              }
             ],
-            "highlightStrings": [6]
+            "highlightStrings": [
+              6
+            ]
           }
         },
         {
           "type": "checklist",
           "title": "Before you start",
-          "items": ["My thumb is behind the neck, around fret 2", "My fingertips press just behind the fret wires", "My fingers are curved, not flat"]
+          "items": [
+            "My thumb is behind the neck, around fret 2",
+            "My fingertips press just behind the fret wires",
+            "My fingers are curved, not flat"
+          ]
         },
         {
           "type": "choice",
           "question": "Which finger plays fret 3 in one-finger-per-fret?",
-          "options": ["Finger 3, your ring finger", "Finger 1, your index finger", "Your thumb"],
+          "options": [
+            "Finger 3, your ring finger",
+            "Finger 1, your index finger",
+            "Your thumb"
+          ],
           "answer": 0,
           "explain": "Fret number equals finger number when your hand starts at fret 1."
         },
-        { "type": "exercise", "prompt": "Walk the Spider Walk and get 2 stars.", "riffId": "spider-walk", "mode": "wait", "stars": 2 }
+        {
+          "type": "exercise",
+          "prompt": "Walk the Spider Walk and get 2 stars.",
+          "riffId": "spider-walk",
+          "mode": "wait",
+          "stars": 2
+        }
       ]
     },
     {
@@ -86,7 +168,11 @@
         {
           "type": "choice",
           "question": "On the word “and”, which way do you pick?",
-          "options": ["Up", "Down", "Don't pick"],
+          "options": [
+            "Up",
+            "Down",
+            "Don't pick"
+          ],
           "answer": 0,
           "explain": "Down on the numbers, up on the “ands”."
         },
@@ -98,7 +184,14 @@
             "Start slow and watch your pick in a mirror or the iPad camera if you like."
           ]
         },
-        { "type": "exercise", "prompt": "Play Pick Up Pace in Play Along at 60 BPM and get 1 star or more.", "riffId": "pick-up-pace", "mode": "playalong", "stars": 1, "bpm": 60 }
+        {
+          "type": "exercise",
+          "prompt": "Play Pick Up Pace in Play Along at 60 BPM and get 1 star or more.",
+          "riffId": "pick-up-pace",
+          "mode": "playalong",
+          "stars": 1,
+          "bpm": 60
+        }
       ]
     },
     {
@@ -116,7 +209,13 @@
             "Press Listen first, then learn each section in Practice before going for stars."
           ]
         },
-        { "type": "exercise", "prompt": "Play Alley Cat and get 3 stars.", "riffId": "alley-cat", "mode": "wait", "stars": 3 }
+        {
+          "type": "exercise",
+          "prompt": "Play Alley Cat and get 3 stars.",
+          "riffId": "alley-cat",
+          "mode": "wait",
+          "stars": 3
+        }
       ]
     },
     {
@@ -135,7 +234,157 @@
             "If it feels rushed, lower the tempo. Speed comes from playing it right, slowly, many times."
           ]
         },
-        { "type": "exercise", "prompt": "Play Two-String Shuffle in Play Along at 80 BPM and get 2 stars.", "riffId": "two-string-shuffle", "mode": "playalong", "stars": 2, "bpm": 80 }
+        {
+          "type": "exercise",
+          "prompt": "Play Two-String Shuffle in Play Along at 80 BPM and get 2 stars.",
+          "riffId": "two-string-shuffle",
+          "mode": "playalong",
+          "stars": 2,
+          "bpm": 80
+        }
+      ]
+    },
+    {
+      "id": "w2-fret-jumps",
+      "title": "Fret jumps",
+      "objective": "Move your hand along the neck and land on the right fret.",
+      "minutes": 6,
+      "xp": 35,
+      "steps": [
+        {
+          "type": "info",
+          "title": "Moving your hand",
+          "body": [
+            "Riffs often jump to frets your fingers can't reach from where they are. Your whole hand has to move.",
+            "Keep your thumb behind the neck and slide it along with your hand.",
+            "Look at the fret you're going to before you get there."
+          ],
+          "visual": {
+            "kind": "fretboard",
+            "markers": [
+              {
+                "string": 5,
+                "fret": 3,
+                "finger": 1
+              },
+              {
+                "string": 5,
+                "fret": 5,
+                "finger": 3
+              },
+              {
+                "string": 6,
+                "fret": 7,
+                "finger": 3
+              }
+            ],
+            "highlightStrings": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "type": "play",
+          "prompt": "Play fret 3 on the A string",
+          "target": {
+            "string": 5,
+            "fret": 3
+          },
+          "finger": 1,
+          "hint": "Finger 1, just behind the third fret wire."
+        },
+        {
+          "type": "play",
+          "prompt": "Jump to fret 5 on the A string",
+          "target": {
+            "string": 5,
+            "fret": 5
+          },
+          "finger": 3,
+          "hint": "Two frets further from the headstock."
+        },
+        {
+          "type": "play",
+          "prompt": "Now jump to fret 7 on the low E string",
+          "target": {
+            "string": 6,
+            "fret": 7
+          },
+          "finger": 3,
+          "hint": "Low E is the thickest string. Fret 7 has a dot on the neck."
+        },
+        {
+          "type": "exercise",
+          "prompt": "Play Fret Hopper and get 2 stars.",
+          "riffId": "fret-hopper",
+          "mode": "wait",
+          "stars": 2
+        }
+      ]
+    },
+    {
+      "id": "w2-timing-test",
+      "title": "Timing test",
+      "objective": "Keep two strings and quick notes in time.",
+      "minutes": 7,
+      "xp": 40,
+      "steps": [
+        {
+          "type": "info",
+          "title": "Timing and accuracy together",
+          "body": [
+            "Now put it all together: the right notes, at the right time.",
+            "If a note is early or late, the feedback tells you which. Try to land right on the click.",
+            "Use the tempo slider. Getting 2 stars slowly is better than 0 stars fast."
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "The feedback keeps saying “a little early”. What should you do?",
+          "options": [
+            "Wait a tiny bit longer before each note",
+            "Play faster",
+            "Stop and restart"
+          ],
+          "answer": 0,
+          "explain": "Early means you're rushing. Relax and let the click come to you."
+        },
+        {
+          "type": "exercise",
+          "prompt": "Play Alley Cat in Play Along at 70 BPM and get 2 stars.",
+          "riffId": "alley-cat",
+          "mode": "playalong",
+          "stars": 2,
+          "bpm": 70
+        }
+      ]
+    },
+    {
+      "id": "w2-boss-thunder-train",
+      "title": "Boss: Thunder Train",
+      "objective": "Beat the World 2 boss in Play Along.",
+      "minutes": 8,
+      "xp": 70,
+      "boss": true,
+      "steps": [
+        {
+          "type": "info",
+          "title": "Boss battle",
+          "body": [
+            "Thunder Train uses everything from World 2: two strings, quick notes, down-up picking and all four fingers.",
+            "Learn Engine and Whistle in Practice mode, then beat it in Play Along at 65 BPM with 2 stars.",
+            "Beat it to complete World 2."
+          ]
+        },
+        {
+          "type": "exercise",
+          "prompt": "Beat the boss: Thunder Train in Play Along at 65 BPM with 2 stars.",
+          "riffId": "thunder-train",
+          "mode": "playalong",
+          "stars": 2,
+          "bpm": 65
+        }
       ]
     }
   ]

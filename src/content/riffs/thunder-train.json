@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "id": "thunder-train",
+  "title": "Thunder Train",
+  "artist": "RiffQuest Original",
+  "licence": "original",
+  "description": "A runaway train of a riff. Two strings, two notes per beat and all your fingers. The World 2 boss.",
+  "difficulty": 3,
+  "techniques": [
+    "two-string riff",
+    "eighth notes",
+    "alternate picking",
+    "one finger per fret"
+  ],
+  "tags": [
+    "original",
+    "rock",
+    "two strings"
+  ],
+  "tempo": {
+    "default": 75,
+    "min": 45,
+    "max": 160,
+    "challenge": 120
+  },
+  "instructions": [
+    "Low E string, then the A string, two notes per beat the whole way.",
+    "Down-up picking keeps the train on the rails.",
+    "The whistle section climbs to fret 5 on the A string with your little finger."
+  ],
+  "tips": [
+    "Learn Engine and Whistle separately in Practice mode first.",
+    "If you lose the beat in Play Along, jump back in on the next bar."
+  ],
+  "sections": [
+    {
+      "id": "engine",
+      "name": "Engine",
+      "repeat": 2,
+      "events": [
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 3,
+          "beats": 0.5,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 3,
+          "beats": 0.5,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 2
+        }
+      ]
+    },
+    {
+      "id": "whistle",
+      "name": "Whistle",
+      "repeat": 1,
+      "events": [
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 5,
+          "beats": 0.5,
+          "finger": 4
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 3,
+          "beats": 0.5,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 3,
+          "beats": 0.5,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 1,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 2,
+          "finger": 0
+        },
+        {
+          "type": "rest",
+          "beats": 2
+        }
+      ]
+    }
+  ]
+}

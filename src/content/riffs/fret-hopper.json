@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "id": "fret-hopper",
+  "title": "Fret Hopper",
+  "artist": "RiffQuest Original",
+  "licence": "original",
+  "description": "Big jumps up and down the neck on the A and low E strings. Land each jump cleanly.",
+  "difficulty": 2,
+  "techniques": [
+    "position shifts",
+    "two-string riff"
+  ],
+  "tags": [
+    "original",
+    "rock",
+    "two strings"
+  ],
+  "tempo": {
+    "default": 70,
+    "min": 40,
+    "max": 140,
+    "challenge": 110
+  },
+  "instructions": [
+    "Slide your whole hand along the neck to reach each fret. Keep your thumb behind the neck as it moves.",
+    "Look at the next fret before you jump.",
+    "Every note is one beat, so you have time."
+  ],
+  "tips": [
+    "Use finger 1 for fret 3, and finger 3 for frets 5 and 7.",
+    "Lift your finger slightly while you move so the string stops ringing."
+  ],
+  "sections": [
+    {
+      "id": "hop",
+      "name": "Hop up",
+      "repeat": 2,
+      "events": [
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 0,
+          "beats": 1,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 3,
+          "beats": 1,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 5,
+          "beats": 1,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 3,
+          "beats": 1,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 1,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 3,
+          "beats": 1,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 5,
+          "beats": 1,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 7,
+          "beats": 1,
+          "finger": 3
+        }
+      ]
+    },
+    {
+      "id": "land",
+      "name": "Landing",
+      "repeat": 1,
+      "events": [
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 7,
+          "beats": 1,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 5,
+          "beats": 1,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 3,
+          "beats": 1,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 1,
+          "finger": 0
+        }
+      ]
+    }
+  ]
+}

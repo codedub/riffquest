@@ -4,7 +4,7 @@ A gamified guitar learning web app that listens to a real acoustic guitar throug
 
 Built as a private family project. No adverts, no tracking, no purchases, no public profiles. Microphone audio is analysed on the device and never recorded, stored or uploaded.
 
-## Current status: version 0.3 (Phase 2 in progress)
+## Current status: version 0.4 (Phase 2 complete)
 
 | Area | Status |
 |---|---|
@@ -17,7 +17,7 @@ Built as a private family project. No adverts, no tracking, no purchases, no pub
 | Karplus-Strong guitar synthesis for demos and tap-to-hear | Done |
 | Wait for Me, Play Along and Practice modes, section looping, adjustable tempo | Done |
 | Scoring, stars, XP and tempo advice; progress saved on the device | Done |
-| Twelve playable riffs: nine original, three public domain (incl. a game music pack: Korobeiniki, Mountain King, Coin Collector, Castle Escape) | Done |
+| Fourteen built-in riffs: eleven original, three public domain (incl. a game music pack: Korobeiniki, Mountain King, Coin Collector, Castle Escape) | Done |
 | No-microphone fallback ("I played it") | Done |
 | Docker image, Compose file, Caddy site block, deploy script, health check | Written; image not built in the dev sandbox (see Testing) |
 | Onboarding (name, badge, guitar, hand, what he can already play, goal, genres) and "Who's playing?" player picker | Done |
@@ -26,8 +26,9 @@ Built as a private family project. No adverts, no tracking, no purchases, no pub
 | Levels and career titles, XP, streaks, daily goal, daily challenge, 16 achievements, trophy cabinet, guitar finishes and badges | Done |
 | Dad Mode (PIN): Dad's challenge with real-world reward, home-screen note, progress, unlock lessons, switch player, export | Done |
 | Riff Runner arcade game: 3D note highway, three levels, practice mode, combo and crowd hype, personal bests | Done |
-| World 2 "The Riff Rookie": first 5 lessons, four new two-string riffs (World 2 opens after the World 1 boss) | Done |
-| Custom riff editor, rest of World 2 and its boss, more arcade games | Next (see ROADMAP.md) |
+| World 2 "The Riff Rookie": 7 lessons and a boss, six new two-string riffs (opens after the World 1 boss) | Done |
+| Custom riff editor in Dad Mode: tap the fretboard to write riffs, sections and repeats, note lengths, rests, fingers, listen, test with the mic, publish to his library ("From Dad"), import/export JSON; saved on the server | Done |
+| More arcade games (String Defender next), World 3 chords, per-user accounts | Next (see ROADMAP.md) |
 
 ## Quick start
 
@@ -62,8 +63,8 @@ Open that address on the iPad, accept the certificate warning, then allow the mi
 
 **Simulated tests (automated, all passing)**
 
-- 112 unit tests: note and frequency maths, string and fret mapping, pitch detection on generated sine, harmonic, noisy, missing-fundamental and Karplus-Strong plucked-string signals at 44.1 and 48 kHz, onset and anti-repeat logic, scoring, XP, tempo advice, lesson schema, timeline, tuner guidance, latency calibration, the scheduler, progression, lesson content, state merging, player storage (on embedded PostgreSQL) and the Riff Runner round generator.
-- 12 browser tests in headless Chrome against a server with an embedded database, including: first setup, finishing a lesson, saving to the server and restoring the player on a second device; Dad Mode PIN, challenge and switching player; a Riff Runner practice round and a full scored round. Chrome's fake microphone plays a generated WAV of synthesised guitar plucks, so the full chain (getUserMedia → Web Audio → detector → scoring → UI) runs in a real browser. One test completes a whole riff in Wait for Me from the "microphone" alone.
+- 119 unit tests: note and frequency maths, string and fret mapping, pitch detection on generated sine, harmonic, noisy, missing-fundamental and Karplus-Strong plucked-string signals at 44.1 and 48 kHz, onset and anti-repeat logic, scoring, XP, tempo advice, lesson schema, timeline, tuner guidance, latency calibration, the scheduler, progression, lesson content, state merging, player storage (on embedded PostgreSQL) the Riff Runner round generator, riff editor operations and custom riff storage.
+- 13 browser tests in headless Chrome against a server with an embedded database, including: first setup, finishing a lesson, saving to the server and restoring the player on a second device; Dad Mode PIN, challenge and switching player; a Riff Runner practice round and a full scored round; writing a riff in the editor, publishing it and playing it from the library. Chrome's fake microphone plays a generated WAV of synthesised guitar plucks, so the full chain (getUserMedia → Web Audio → detector → scoring → UI) runs in a real browser. One test completes a whole riff in Wait for Me from the "microphone" alone.
 
 **Not yet tested**
 

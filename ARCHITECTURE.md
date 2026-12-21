@@ -77,6 +77,7 @@ Fonts are self-hosted from npm (`@fontsource-variable/saira`, `@fontsource-varia
 
 - **Offline-first:** the device holds the working copy (localStorage) so practice never waits on the network. Every change is pushed about two seconds later.
 - **Table:** `players(id, name, avatar, state jsonb, version, created_at, updated_at)`. `state` is the same JSON as the device (profile, settings, progress, Dad Mode).
+- **Custom riffs:** table `custom_riffs(id, riff jsonb, published)`; `GET/POST /api/riffs`, `DELETE /api/riffs/:id`. Every riff is validated against schema v1 on the server; ids start with `custom-`. Devices cache them for offline practice.
 - **API:** `GET/POST /api/players`, `GET/PUT/DELETE /api/players/:id`. `PUT` carries `baseVersion`; a stale write gets `409` with the server copy, which the device merges and resends.
 - **Merge rules (`lib/sync/merge.ts`):** progress is merged field by field (max XP, union of runs and achievements, per-day max practice, best-of per riff and lesson), so nothing earned on any device is lost. Profile, settings and Dad Mode take the most recent edit. Microphone calibration stays per device.
 - **Players:** "Who's playing?" on a new device; "Switch player" in Dad Mode saves and clears the device. Supports his brother later.

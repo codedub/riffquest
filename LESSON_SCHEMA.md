@@ -62,7 +62,11 @@ Content lives in JSON files under `src/content/riffs/`, separate from applicatio
 }
 ```
 
-## Adding a riff (Phase 1)
+## Riffs from the editor
+
+Dad Mode → Riff editor writes exactly this format. Custom riff ids start with `custom-`, the `artist` defaults to "Dad" and the tag `from dad` is added. **Export JSON** downloads a riff; **Import JSON** accepts any valid schema v1 file (an id without the `custom-` prefix is replaced). Arrangements of commercial songs should only be entered with `licence: "user-authorised"` and a source note.
+
+## Adding a built-in riff
 
 1. Create `src/content/riffs/<id>.json`.
 2. Import it in `src/content/riffs/index.ts` and add it to `RIFFS`.

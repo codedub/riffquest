@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import { RIFFS, getRiff } from "@/content/riffs";
+import { RIFFS } from "@/content/riffs";
 import { getAudioEngine } from "@/lib/audio/engine";
 import { useMicState, useNoteEvents } from "@/lib/audio/hooks";
 import { stringsUsed, estimatedSeconds } from "@/lib/lesson/timeline";
@@ -21,10 +21,12 @@ import { WORLDS } from "@/content/lessons";
 import { nextLesson } from "@/lib/lesson/lessons";
 import { useSyncStatus } from "@/lib/sync/client";
 import { SyncBadge } from "./SyncBadge";
+import { findAnyRiff, riffHref, useCustomRiffs } from "@/lib/store/customRiffs";
 
-type Filter = "all" | "game" | "one" | "classic" | "original";
+type Filter = "all" | "dad" | "game" | "one" | "classic" | "original";
 const FILTERS: { id: Filter; label: string }[] = [
   { id: "all", label: "All riffs" },
+  { id: "dad", label: "From Dad" },
   { id: "game", label: "Game music" },
   { id: "one", label: "One string" },
   { id: "classic", label: "Classics" },
@@ -80,16 +82,19 @@ export function Home() {
     .map(([k]) => ACHIEVEMENTS.find((a) => a.key === k))
     .filter(Boolean);
 
+  const customs = useCustomRiffs();
   const riffs = useMemo(() => {
-    const ordered = orderForPlayer(RIFFS, profile);
+    const fromDad = customs.filter((c) => c.published).map((c) => c.riff);
+    const ordered = [...fromDad, ...orderForPlayer(RIFFS, profile)];
     return ordered.filter((r) => {
+      if (filter === "dad") return r.id.startsWith("custom-");
       if (filter === "game") return r.tags.includes("game music");
       if (filter === "classic") return r.tags.includes("classic");
       if (filter === "original") return r.licence === "original";
       if (filter === "one") return stringsUsed(r).length === 1;
       return true;
     });
-  }, [filter, profile]);
+  }, [filter, profile, customs]);
 
   if (!hydrated || needsWelcome) return null;
 
@@ -251,10 +256,11 @@ export function Home() {
             const strings = stringsUsed(r);
             return (
               <li key={r.id}>
-                <Link href={`/play/${r.id}`} className="focus-ring group flex items-center gap-4 px-4 py-4 transition-colors hover:bg-white/[0.04] sm:px-6">
+                <Link href={riffHref(r.id)} className="focus-ring group flex items-center gap-4 px-4 py-4 transition-colors hover:bg-white/[0.04] sm:px-6">
                   <div className="min-w-0 flex-1">
                     <p className="display-wide truncate text-xl text-bone group-hover:text-white">
                       {r.title}
+                      {r.id.startsWith("custom-") && <span className="ml-2 align-middle rounded-md bg-blaze/15 px-2 py-0.5 font-sans text-xs font-bold text-blaze-light">From Dad</span>}
                       {r.tags.includes("game music") && <span className="ml-2 align-middle rounded-md bg-neon/15 px-2 py-0.5 font-sans text-xs font-bold text-neon">Game</span>}
                     </p>
                     <p className="truncate text-sm text-steel">
@@ -336,11 +342,11 @@ function GoalRing({ minutes, goal }: { minutes: number; goal: number }) {
 }
 
 function ChallengeCard({ heading, challenge, done, reward, accent, testId }: { heading: string; challenge: Challenge; done: boolean; reward: string; accent?: boolean; testId: string }) {
-  const riff = getRiff(challenge.riffId);
+  const riff = findAnyRiff(challenge.riffId);
   if (!riff) return null;
   return (
     <Link
-      href={`/play/${riff.id}`}
+      href={riffHref(riff.id)}
       className={`panel focus-ring group flex items-center gap-4 p-5 transition-colors hover:bg-amp-700/80 ${accent ? "border-blaze/30" : ""}`}
       data-testid={testId}
     >
