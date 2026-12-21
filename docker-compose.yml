@@ -11,7 +11,7 @@ services:
     container_name: riffquest
     restart: unless-stopped
     environment:
-      APP_VERSION: ${APP_VERSION:-1.1.0}
+      APP_VERSION: ${APP_VERSION:-1.2.0}
       FAMILY_PASSCODE: ${FAMILY_PASSCODE:-}
       COACH_ENABLED: ${COACH_ENABLED:-false}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}

@@ -39,7 +39,22 @@ describe("Wait for Me", () => {
     const r = s.result(80, false);
     expect(r.wrongAttempts).toBe(5);
     expect(r.accuracy).toBeCloseTo(14 / 19, 5);
-    expect(r.stars).toBe(1);
+    expect(r.stars).toBe(2);
+  });
+  it("hearing the previous note again is not a mistake", () => {
+    const s = new WaitModeSession(notes, true);
+    s.submit(notes[0].midi);
+    if (notes[1].midi !== notes[0].midi) expect(s.submit(notes[0].midi).result).toBe("ignored");
+    notes.slice(1).forEach((n) => s.submit(n.midi));
+    expect(s.result(80, false).wrongAttempts).toBe(0);
+  });
+  it("one slip on a normal riff still earns three stars", () => {
+    const s = new WaitModeSession(notes, true);
+    notes.forEach((n, i) => {
+      if (i === 2) s.submit(n.midi + 1);
+      s.submit(n.midi);
+    });
+    expect(s.result(80, false).stars).toBe(3);
   });
   it("legato wrong notes are ignored, not punished", () => {
     const s = new WaitModeSession(notes, true);
@@ -105,10 +120,15 @@ describe("Play Along", () => {
 
 describe("stars, XP and tempo advice", () => {
   it("star thresholds", () => {
-    expect(starsForWait(0.96)).toBe(3);
-    expect(starsForWait(0.85)).toBe(2);
+    expect(starsForWait(0.85)).toBe(3);
+    expect(starsForWait(0.7)).toBe(2);
     expect(starsForWait(0.1)).toBe(1);
-    expect(starsForPlayAlong(0.4, 1)).toBe(0);
+    expect(starsForWait(0.8, 8, 7)).toBe(3); // one slip in eight notes
+    expect(starsForPlayAlong(0.9, 0.6)).toBe(3);
+    expect(starsForPlayAlong(0.9, 0.4)).toBe(2);
+    expect(starsForPlayAlong(0.7, 0)).toBe(2);
+    expect(starsForPlayAlong(0.45, 1)).toBe(1);
+    expect(starsForPlayAlong(0.3, 1)).toBe(0);
   });
   it("XP rises with stars and challenge tempo", () => {
     expect(xpForRun(3, 20, false)).toBeGreaterThan(xpForRun(1, 20, false));

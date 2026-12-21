@@ -11,7 +11,7 @@
  *
  * All processing is local. No audio is recorded, stored or uploaded.
  */
-import { McLeodPitchDetector, rms, type PitchResult } from "./pitch";
+import { McLeodPitchDetector, rms, type PitchResult, brightness } from "./pitch";
 import { NoteTracker, StrumDetector, gateFromNoiseFloor, noiseFloorFromSamples, type NoteEvent } from "./tracker";
 import { synthesizePluck } from "./synth";
 import { midiToFrequency } from "../music/notes";
@@ -280,7 +280,7 @@ class AudioEngine {
     const frame: LiveFrame = { time, rms: level, gate: this.tracker.gate, pitch, suppressed };
     this.lastFrame = frame;
     this.frameListeners.forEach((fn) => fn(frame));
-    const ev = this.tracker.process({ time, rms: level, pitch, suppressed });
+    const ev = this.tracker.process({ time, rms: level, pitch, suppressed, brightness: brightness(this.buffer) });
     if (ev) this.noteListeners.forEach((fn) => fn(ev));
     if (this.rhythmAnalyser && this.strumListeners.size > 0 && !suppressed) {
       this.rhythmAnalyser.getFloatTimeDomainData(this.rhythmBuffer);

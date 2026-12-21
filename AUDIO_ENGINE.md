@@ -131,3 +131,19 @@ Hammer-ons, pull-offs and slides change pitch without a new pick attack. The tra
 ## Power and barre chords
 
 Power chords (E5, A5, D5, G5) have only two pitch classes. Because they are a subset of the major and minor shapes, the strum check compares a power chord only against other power chords, and open chords only against open and barre chords. Two shapes with the same notes (easy F and full F) are never rivals.
+
+## One pick, one note (version 1.2, from real-guitar feedback)
+
+On a real acoustic one pick was sometimes counted as two notes. Three rules now prevent that:
+
+1. **Pick click.** Each frame carries a brightness value (level of the sample-to-sample change over the last ~20 ms, relative to the level). A pick starts with a short bright click; a ringing note that swells or wobbles does not. A second onset on the note that is already sounding only counts if brightness rose by 1.6× around it.
+2. **Fading notes.** A note that has faded stays "sounding" until it is clearly below the gate (70% of it), and a return of the same pitch within 2 seconds only counts if it reaches 2.5× the gate. A real pick is far louder than a flicker at the threshold.
+3. **Scoring.** In Wait for Me, hearing the previous note again is ignored rather than marked wrong.
+
+Different notes are unaffected by rules 1 and 2. The cost is that a very soft re-pick of the same note (for example with the thumb) can be missed. All of this is tuned on simulated swells and fades, not on recordings of a real guitar.
+
+## Scoring (version 1.2)
+
+- Timing windows: perfect ±70 ms, great ±120 ms, good ±180 ms, counted up to ±250 ms.
+- Wait for Me: 3 stars at 85% first try, or with a single slip on any riff of six notes or more; 2 stars at 60%; finishing always earns 1.
+- Play Along: 3 stars at 85% of notes hit with timing 0.55 or better; 2 stars at 65%; 1 star at 40%.

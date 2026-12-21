@@ -3,7 +3,7 @@
  * over a complete buffer. Used by unit tests and by scripts that verify the
  * synthetic audio fixtures for browser tests.
  */
-import { McLeodPitchDetector, rms } from "./pitch";
+import { McLeodPitchDetector, brightness, rms } from "./pitch";
 import { NoteTracker, type NoteEvent, type TrackerOptions } from "./tracker";
 
 export interface OfflineOptions {
@@ -26,7 +26,7 @@ export function analyseBuffer(signal: Float32Array, opts: OfflineOptions): NoteE
     const level = rms(frame);
     const pitch = level >= tracker.gate ? detector.detect(frame) : null;
     const time = (end / opts.sampleRate) * 1000;
-    const ev = tracker.process({ time, rms: level, pitch });
+    const ev = tracker.process({ time, rms: level, pitch, brightness: brightness(frame) });
     if (ev) events.push(ev);
   }
   return events;

@@ -87,3 +87,41 @@ describe("Gate and noise floor", () => {
     expect(noiseFloorFromSamples(levels)).toBeCloseTo(0.09, 5);
   });
 });
+
+describe("NoteTracker — one pick is one note (real-guitar behaviour, simulated)", () => {
+  /** A pluck whose level swells and wobbles after the pick, as an acoustic guitar body does. */
+  function wobblyPluck(midi: number, swell: number, rateHz: number): Float32Array {
+    const p = synthesizePluck({ frequency: midiToFrequency(midi), sampleRate: sr, durationSec: 1.6, amplitude: 0.4 });
+    for (let i = 0; i < p.length; i++) p[i] *= 1 + swell * Math.sin((2 * Math.PI * rateHz * i) / sr - Math.PI / 2) * Math.exp(-i / (sr * 0.5));
+    return p;
+  }
+  it("does not count a second note when a ringing note swells or wobbles", () => {
+    for (const [swell, rate] of [[0.6, 4], [0.7, 6], [0.5, 9], [0.8, 3]] as const) {
+      const buf = new Float32Array(sr * 2);
+      mixInto(buf, wobblyPluck(40, swell, rate), 0.2, sr);
+      const attacks = analyseBuffer(addNoise(buf, 0.002), { sampleRate: sr }).filter((e) => e.kind === "attack");
+      expect(attacks.map((e) => e.midi), `swell ${swell} at ${rate} Hz`).toEqual([40]);
+    }
+  });
+  it("does not count a swell on a loud ringing note as a second pick", () => {
+    // Level doubles over 60 ms with no pick click, well above the gate
+    const p = synthesizePluck({ frequency: midiToFrequency(45), sampleRate: sr, durationSec: 1.6, amplitude: 0.3 });
+    for (let i = 0; i < p.length; i++) p[i] *= 1 + 1.6 / (1 + Math.exp(-(i / sr - 0.3) * 90));
+    const buf = new Float32Array(sr * 2);
+    mixInto(buf, p, 0.2, sr);
+    const attacks = analyseBuffer(addNoise(buf, 0.002), { sampleRate: sr }).filter((e) => e.kind === "attack");
+    expect(attacks.map((e) => e.midi)).toEqual([45]);
+  });
+  it("a quiet re-pick of a faded note well above the gate still counts", () => {
+    const buf = new Float32Array(sr * 4);
+    mixInto(buf, synthesizePluck({ frequency: midiToFrequency(40), sampleRate: sr, durationSec: 1.2, amplitude: 0.5 }), 0.2, sr);
+    mixInto(buf, synthesizePluck({ frequency: midiToFrequency(40), sampleRate: sr, durationSec: 1.2, amplitude: 0.15 }), 2.4, sr);
+    const attacks = analyseBuffer(addNoise(buf, 0.002), { sampleRate: sr }).filter((e) => e.kind === "attack");
+    expect(attacks.length).toBe(2);
+  });
+  it("still hears quick repeats of the same note (eighth notes at 150 BPM)", () => {
+    const notes = Array.from({ length: 8 }, (_, i) => ({ midi: 40, at: 0.3 + i * 0.2 }));
+    const attacks = analyseBuffer(riff(notes, 2.5, 0.002), { sampleRate: sr }).filter((e) => e.kind === "attack");
+    expect(attacks.length).toBe(8);
+  });
+});

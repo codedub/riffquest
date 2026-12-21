@@ -22,6 +22,8 @@ export interface AnalysisFrame {
   rms: number;
   pitch: PitchResult | null;
   suppressed?: boolean;
+  /** See brightness() in pitch.ts. Optional: without it every onset is trusted. */
+  brightness?: number;
 }
 
 export interface NoteEvent {
@@ -50,21 +52,32 @@ export interface TrackerOptions {
   minClarity?: number;
   /** Give up on an onset that never settles on a pitch after this long. */
   confirmTimeoutMs?: number;
+  /**
+   * A second onset on the note that is already ringing only counts as a new
+   * pick if the sound got this much brighter around it (the pick click).
+   * Otherwise it is the same note swelling, and is ignored.
+   */
+  repickBrightness?: number;
 }
 
 const DEFAULTS = {
   onsetRatio: 1.7,
   lookbackMs: 45,
-  refractoryMs: 90,
+  refractoryMs: 110,
   stableFrames: 3,
   stabilityTolerance: 0.35,
   minClarity: 0.8,
   confirmTimeoutMs: 450,
+  repickBrightness: 1.6,
 };
 
 export class NoteTracker {
   private opts: Required<TrackerOptions>;
-  private history: { time: number; rms: number }[] = [];
+  private history: { time: number; rms: number; bright?: number }[] = [];
+  private onsetFromSilence = true;
+  /** The last note heard and when it faded below the gate. */
+  private fadedMidi: number | null = null;
+  private fadedAt = -Infinity;
   private wasActive = false;
   private lastOnset = -Infinity;
   private armed = false;
@@ -103,6 +116,9 @@ export class NoteTracker {
     this.candidateCount = 0;
     this.sounding = null;
     this.lastOnset = -Infinity;
+    this.onsetFromSilence = true;
+    this.fadedMidi = null;
+    this.fadedAt = -Infinity;
   }
 
   process(frame: AnalysisFrame): NoteEvent | null {
@@ -111,7 +127,7 @@ export class NoteTracker {
 
     if (frame.suppressed) {
       // App audio is playing: forget state so its tail cannot trigger a note.
-      this.history.push({ time, rms });
+      this.history.push({ time, rms, bright: frame.brightness });
       this.trimHistory(time);
       this.wasActive = rms >= o.gate;
       this.armed = false;
@@ -120,9 +136,11 @@ export class NoteTracker {
       return null;
     }
 
-    const active = rms >= o.gate;
+    // Hysteresis: a fading note that hovers around the gate stays "sounding"
+    // until it is clearly below it, so it cannot start again from "silence".
+    const active = rms >= o.gate || (this.wasActive && rms >= o.gate * 0.7);
     const past = this.levelAt(time - o.lookbackMs);
-    this.history.push({ time, rms });
+    this.history.push({ time, rms, bright: frame.brightness });
     this.trimHistory(time);
 
     // --- Onset detection ---
@@ -132,6 +150,7 @@ export class NoteTracker {
       if (fromSilence || jump) {
         this.lastOnset = time;
         this.onsetTime = time;
+        this.onsetFromSilence = fromSilence;
         this.armed = true;
         this.candidate = null;
         this.candidateCount = 0;
@@ -141,6 +160,10 @@ export class NoteTracker {
     this.wasActive = active;
 
     if (!active) {
+      if (this.sounding !== null) {
+        this.fadedMidi = this.sounding;
+        this.fadedAt = time;
+      }
       this.armed = false;
       this.sounding = null;
       this.candidate = null;
@@ -176,6 +199,14 @@ export class NoteTracker {
 
     if (this.armed) {
       this.armed = false;
+      // Same note still ringing and no pick click: it swelled, nobody picked it again.
+      if (!this.onsetFromSilence && this.sounding === midi && !this.pickHeard()) return null;
+      // The note that just faded, flickering back just above the gate: a real
+      // pick is much louder than that.
+      if (this.onsetFromSilence && this.fadedMidi === midi && this.onsetTime - this.fadedAt < 2000 && this.peakSince(this.onsetTime) < o.gate * 2.5) {
+        this.sounding = midi;
+        return null;
+      }
       this.sounding = midi;
       return {
         kind: "attack",
@@ -201,6 +232,28 @@ export class NoteTracker {
       };
     }
     return null;
+  }
+
+  /** Did the sound get clearly brighter around the last onset, compared with just before it? */
+  private pickHeard(): boolean {
+    const t = this.onsetTime;
+    let before = Infinity;
+    let around = 0;
+    let known = false;
+    for (const h of this.history) {
+      if (h.bright === undefined) continue;
+      known = true;
+      if (h.time >= t - 160 && h.time < t - 70) before = Math.min(before, h.bright);
+      else if (h.time >= t - 70) around = Math.max(around, h.bright);
+    }
+    if (!known || before === Infinity) return true; // no brightness data: trust the onset
+    return around >= before * this.opts.repickBrightness;
+  }
+
+  private peakSince(t: number): number {
+    let peak = 0;
+    for (const h of this.history) if (h.time >= t) peak = Math.max(peak, h.rms);
+    return peak;
   }
 
   private levelAt(t: number): number | null {

@@ -9,7 +9,8 @@ import type { TimedNote } from "../lesson/timeline";
 
 export type Judgement = "perfect" | "great" | "good" | "miss";
 
-export const TIMING_WINDOWS_MS = { perfect: 50, great: 100, good: 160, outer: 230 } as const;
+/** Widened in 1.2 after real-guitar play: a beginner on an acoustic, through a tablet microphone. */
+export const TIMING_WINDOWS_MS = { perfect: 70, great: 120, good: 180, outer: 250 } as const;
 export const JUDGEMENT_POINTS: Record<Judgement, number> = { perfect: 100, great: 70, good: 40, miss: 0 };
 const JUDGEMENT_TIMING_VALUE: Record<Judgement, number> = { perfect: 1, great: 0.7, good: 0.4, miss: 0 };
 
@@ -65,16 +66,21 @@ export function suggestTempo(accuracy: number, bpm: number, min: number, max: nu
   return null;
 }
 
-export function starsForWait(accuracy: number): Stars {
-  if (accuracy >= 0.95) return 3;
-  if (accuracy >= 0.8) return 2;
-  return 1; // finishing always earns a star
+/**
+ * Wait for Me: three stars allow a slip or two (85% first try, or a single
+ * slip on any riff of six notes or more). Finishing always earns a star.
+ */
+export function starsForWait(accuracy: number, total = 0, firstTry = 0): Stars {
+  if (accuracy >= 0.85 || (total >= 6 && total - firstTry <= 1)) return 3;
+  if (accuracy >= 0.6) return 2;
+  return 1;
 }
 
+/** Play Along: three stars need most notes hit and reasonable timing, not perfection. */
 export function starsForPlayAlong(accuracy: number, timing: number): Stars {
-  if (accuracy >= 0.95 && timing >= 0.75) return 3;
-  if (accuracy >= 0.8) return 2;
-  if (accuracy >= 0.5) return 1;
+  if (accuracy >= 0.85 && timing >= 0.55) return 3;
+  if (accuracy >= 0.65) return 2;
+  if (accuracy >= 0.4) return 1;
   return 0;
 }
 
@@ -125,6 +131,9 @@ export class WaitModeSession {
       return { result: "correct", noteIndex, finished: this.finished };
     }
     if (kind === "legato") return { result: "ignored", noteIndex: this.index, finished: false };
+    // The note just played, heard again (still ringing, or a double trigger), is not a mistake.
+    const prev = this.notes[this.index - 1];
+    if (prev && notesMatch(midi, prev.midi, this.allowOctave)) return { result: "ignored", noteIndex: this.index, finished: false };
     this.wrongOnCurrent++;
     this.wrongAttempts++;
     return { result: "wrong", noteIndex: this.index, finished: false };
@@ -146,7 +155,7 @@ export class WaitModeSession {
     const selfCheck = this.selfChecked > 0;
     // Self-checked notes are excluded from accuracy rather than counted as wrong.
     const accuracy = detected > 0 ? this.firstTry / detected : 1;
-    const stars = selfCheck && detected === 0 ? 1 : starsForWait(accuracy);
+    const stars = selfCheck && detected === 0 ? 1 : starsForWait(accuracy, detected, this.firstTry);
     return {
       mode: "wait",
       totalNotes: total,

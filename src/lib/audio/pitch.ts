@@ -202,3 +202,22 @@ export class McLeodPitchDetector {
 
   private copyX?: Float64Array;
 }
+
+/**
+ * Brightness of the most recent ~20 ms: level of the sample-to-sample change
+ * relative to the level itself. A pick or pluck starts with a short bright
+ * click; a note that is simply ringing, swelling or wobbling does not. Used to
+ * tell a real new pick from a ringing string getting louder.
+ */
+export function brightness(frame: Float32Array, tail = 1024): number {
+  const start = Math.max(1, frame.length - tail);
+  let d = 0;
+  let e = 0;
+  for (let i = start; i < frame.length; i++) {
+    const x = frame[i];
+    const dx = x - frame[i - 1];
+    d += dx * dx;
+    e += x * x;
+  }
+  return Math.sqrt(d / (e + 1e-12));
+}

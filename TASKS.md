@@ -73,6 +73,12 @@
 - [x] Main navigation (Home, Learn, Riffs, Arcade, More); Riffs, More and Fret explorer screens; shorter home screen led by today's plan
 - [x] 178 unit tests, 28 browser tests
 
+## Done (version 1.2, first real-guitar feedback)
+
+- [x] One pick counted as two notes: pick-click (brightness) check for re-onsets of the sounding note, gate hysteresis, faded-note flicker guard, echo of the previous note ignored in Wait for Me
+- [x] Scoring eased: wider timing windows, three stars allow a slip
+- [x] 184 unit tests
+
 ## Next
 
 - [ ] Run docs/REAL_GUITAR_TEST.md on iPad, phone and laptop; record results in this file
@@ -84,4 +90,5 @@
 
 | Date | Device / browser | Guitar | Result | Changes made |
 |---|---|---|---|---|
+| 21 Dec 2026 | Conor and Eoin, device not recorded | Acoustic | One note sometimes counted as two in riffs; star scoring too strict on simple riffs | Version 1.2: pick-click check, fade guard, eased scoring |
 | | | | | |

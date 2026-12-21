@@ -5,7 +5,7 @@
  * network, and the app's own sync queues changes until it is back online.
  * Microphone audio never passes through here.
  */
-const VERSION = "rq-v1-1.1.0";
+const VERSION = "rq-v1-1.2.0";
 const SHELL = ["/", "/learn", "/tuner", "/arcade", "/chords", "/jam", "/manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {
