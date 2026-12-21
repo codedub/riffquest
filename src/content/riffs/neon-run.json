@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "id": "neon-run",
+  "title": "Neon Run",
+  "artist": "RiffQuest Original",
+  "licence": "original",
+  "description": "A fast rock riff on the low E string. The open string keeps pulsing while your fingers jump between frets.",
+  "difficulty": 2,
+  "techniques": [
+    "one-string riff",
+    "eighth notes",
+    "position shifts"
+  ],
+  "tuning": "standard",
+  "timeSignature": {
+    "beatsPerBar": 4,
+    "beatUnit": 4
+  },
+  "tempo": {
+    "default": 90,
+    "min": 50,
+    "max": 150,
+    "challenge": 130
+  },
+  "instructions": [
+    "All on the thickest string, the low E.",
+    "Two notes per beat. Count 1-and-2-and while you play.",
+    "The open notes are your home base. Jump to the fretted note and straight back."
+  ],
+  "tips": [
+    "Start in Wait for Me until the shape is in your hands, then try Play Along.",
+    "Keep your thumb behind the neck so your hand can slide."
+  ],
+  "sections": [
+    {
+      "id": "run",
+      "name": "The run",
+      "repeat": 2,
+      "events": [
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 7,
+          "beats": 0.5,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 5,
+          "beats": 0.5,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 3,
+          "beats": 0.5,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 2,
+          "beats": 0.5,
+          "finger": 1
+        }
+      ]
+    },
+    {
+      "id": "turnaround",
+      "name": "Turnaround",
+      "repeat": 1,
+      "events": [
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 7,
+          "beats": 0.5,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 0.5,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 8,
+          "beats": 0.5,
+          "finger": 4
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 7,
+          "beats": 0.5,
+          "finger": 3
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 5,
+          "beats": 0.5,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 3,
+          "beats": 0.5,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 2,
+          "finger": 0
+        },
+        {
+          "type": "rest",
+          "beats": 2
+        }
+      ]
+    }
+  ]
+}

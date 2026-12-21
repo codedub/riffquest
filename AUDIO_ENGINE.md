@@ -1,0 +1,100 @@
+# Audio engine
+
+## 1. Pipeline
+
+```
+getUserMedia (echoCancellation, noiseSuppression, autoGainControl all OFF)
+  → MediaStreamAudioSourceNode
+  → AnalyserNode (fftSize 2048, no smoothing; not connected to the speakers)
+  → poll every 10 ms: copy latest 2048 samples
+      → RMS level
+      → McLeodPitchDetector (only when level ≥ 0.8 × gate)
+      → NoteTracker → NoteEvent { kind, midi, frequency, cents, clarity, time }
+  → Player / Tuner / Sound check
+```
+
+Browser voice processing is switched off because noise suppression treats a sustained guitar note as noise and fades it out, and automatic gain control distorts the onset levels. If a browser rejects the constraints the engine falls back to default audio.
+
+## 2. Pitch detection: McLeod Pitch Method
+
+`src/lib/audio/pitch.ts`
+
+| Parameter | Value | Why |
+|---|---|---|
+| Window | 2048 samples (43 ms at 48 kHz) | Holds 3.5 periods of low E (82.4 Hz); 3 periods of Drop D |
+| NSDF | FFT autocorrelation, zero-padded to 4096 | O(N log N); about 0.2 ms per frame on a laptop |
+| Range | 65–900 Hz | Drop D low string to high E fret 17 |
+| Key-maximum cutoff k | 0.93 | Picks the true period rather than a strong second harmonic |
+| Minimum clarity | 0.6 detector, 0.8 for scoring, 0.85 for the tuner | Rejects noise and transients |
+| Interpolation | Parabolic | Sub-sample period, typically < 1 cent error |
+
+MPM measures periodicity, so it still finds the fundamental when a small phone microphone barely picks it up (tested with a missing fundamental on low E).
+
+## 3. Note events and anti-repeat scoring
+
+`src/lib/audio/tracker.ts`
+
+1. **Gate.** `gate = max(noiseFloor × (1.6 + (1 − sensitivity) × 5), 0.0015)`. The noise floor is the 90th percentile RMS from a 2-second quiet-room measurement.
+2. **Onset.** Sound starting from below the gate, or level rising by × 1.7 compared with 45 ms earlier (a new pick on a ringing string). 90 ms refractory period.
+3. **Confirmation.** After an onset, three consecutive frames within 0.35 semitones and clarity ≥ 0.8 confirm the note. The event carries the onset time, not the confirmation time, so timing is measured from the pick.
+4. **Anti-repeat.** Each onset produces at most one `attack` event. A note held for ten seconds scores once; the player must pick again to score again. Repeated notes (A–A–A) are counted correctly because each pick is a new onset.
+5. **Legato.** If the pitch moves to a new stable note without a new pick (slide, hammer-on), one `legato` event is reported. Wait for Me accepts a correct legato note but never counts a wrong one as a mistake.
+6. **Timeout.** An onset that does not settle on a pitch within 450 ms (a thump or a click) is dropped.
+
+## 4. Telling the player apart from the app
+
+- Pitched app audio (demo playback, tap-to-hear, reference tones) **suppresses scoring** while it rings plus 200 ms. The level meter keeps working.
+- The metronome click is filtered noise, so it never forms a stable pitch.
+- Reward sounds are pitched above 900 Hz, outside the detector's range.
+- With **headphones on** (setting), nothing is suppressed and Play Along can add guide notes.
+- Echo cancellation would also remove the guitar, so it stays off. Headphones are the reliable separation method.
+
+**Headphone advice:** wired earbuds or headphones are best. Bluetooth adds 150–300 ms of output delay; if used, re-run the timing check.
+
+## 5. Calibration
+
+| Step | What it measures | Used for |
+|---|---|---|
+| Background noise | 90th percentile room level over 2 s | Gate |
+| Sensitivity | User preference 0–100% | Gate multiplier |
+| Timing check | 4 count-in clicks then 8 clicks at 90 BPM; median of (detected pick − click) | Play Along subtracts this from every note time |
+
+The timing offset includes speaker delay, microphone delay, detection delay and the player's own tendency to rush or drag. It is accepted only with ≥ 5 matched picks and a spread ≤ 80 ms. It can also be adjusted by hand.
+
+## 6. Scoring rules
+
+**Wait for Me:** the riff waits for the expected note. Accuracy = notes correct on the first attempt ÷ notes detected by microphone. Stars: ≥ 95% → 3, ≥ 80% → 2, finished → 1. Self-checked notes (no microphone) are excluded from accuracy and never counted as errors.
+
+**Play Along:** timing windows ±50 ms perfect, ±100 great, ±160 good, ±230 outer. Points 100 / 70 / 40, combo multiplier +1 per 8 hits in a row up to × 4. Stars need accuracy ≥ 95% and timing score ≥ 0.75 for 3, ≥ 80% for 2, ≥ 50% for 1. Advice: below 60% accuracy suggests −10 BPM; 90% or more suggests +10 BPM.
+
+**Octaves:** by default a note one octave away counts, because small microphones often report a low string an octave out. "Strict octave" in Sound check turns this off.
+
+## 7. Chords: what is and is not supported
+
+Monophonic pitch detection cannot reliably identify a full chord, and **no pitch method can tell which physical string produced a note when two strings sound the same pitch.** Phase 1 makes no claim to recognise chords.
+
+Planned approach:
+
+| Phase | Method | Notes |
+|---|---|---|
+| 2 | Chord exercises as **individual string checks** (play each string of the shape one at a time) plus **guided strumming** with strum-onset timing and **self-assessment** | Reliable with today's engine |
+| 3 | **Chroma template matching:** FFT → 12-bin pitch-class profile → cosine similarity with the target chord's template; accept/reject a known target rather than open-ended recognition | Good for "did you play Em or not" checks on open chords |
+| 5 | **Neural polyphonic transcription** in the browser (for example Spotify's Basic Pitch, Apache-2.0, via TensorFlow.js or ONNX Runtime Web) to detect individual notes in a chord and spot muted or missing strings | Model size (~20 MB) and CPU cost on older iPads need testing; offered as an optional download |
+
+## 8. Planned engine improvements
+
+- AudioWorklet capture to replace analyser polling (steadier 5 ms hops, fewer missed onsets on busy devices).
+- Spectral-flux onset detection to catch fast repeated picks at higher tempos.
+- Per-device profiles (iPad vs phone) for gate and latency.
+- Recording-free regression tests using authorised recordings of real guitars.
+
+## 9. iOS and Safari notes (to verify on hardware)
+
+- The AudioContext and microphone start only from a tap; the engine is built for that.
+- iOS may ignore the request to disable voice processing on some versions; if detection is weak, raise sensitivity.
+- Output can switch to the earpiece on some iPhones while the microphone is open; if demo audio is very quiet on an iPhone, use headphones.
+- Element fullscreen is available on iPad but not iPhone; the fullscreen button is hidden where unsupported. Installing to the home screen gives an app-like full screen on both.
+
+## 10. Privacy
+
+Samples exist only in a 2048-sample buffer that is overwritten every 10 ms. Nothing is recorded, stored or transmitted. There is no code path that uploads audio.

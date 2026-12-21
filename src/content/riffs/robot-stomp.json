@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "id": "robot-stomp",
+  "title": "Robot Stomp",
+  "artist": "RiffQuest Original",
+  "licence": "original",
+  "description": "A heavy, steady one-string riff on the A string. Every note is the same length, so you can lock into the beat.",
+  "difficulty": 1,
+  "techniques": [
+    "one-string riff",
+    "fretting",
+    "steady beat"
+  ],
+  "tuning": "standard",
+  "timeSignature": {
+    "beatsPerBar": 4,
+    "beatUnit": 4
+  },
+  "tempo": {
+    "default": 80,
+    "min": 40,
+    "max": 140,
+    "challenge": 110
+  },
+  "instructions": [
+    "Everything is on the A string, the second thickest.",
+    "Press just behind the fret wire, not on top of it.",
+    "Pick down on every note and keep the beat steady, like a robot marching."
+  ],
+  "tips": [
+    "Use finger 1 for fret 2, finger 2 for fret 3 and finger 4 for fret 5.",
+    "Squeeze only as hard as you need for a clean note."
+  ],
+  "sections": [
+    {
+      "id": "stomp",
+      "name": "The stomp",
+      "repeat": 2,
+      "events": [
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 0,
+          "beats": 1,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 0,
+          "beats": 1,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 3,
+          "beats": 1,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 0,
+          "beats": 1,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 5,
+          "beats": 1,
+          "finger": 4
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 3,
+          "beats": 1,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 2,
+          "beats": 2,
+          "finger": 1
+        }
+      ]
+    },
+    {
+      "id": "power-down",
+      "name": "Power down",
+      "repeat": 1,
+      "events": [
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 5,
+          "beats": 1,
+          "finger": 4
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 5,
+          "beats": 1,
+          "finger": 4
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 3,
+          "beats": 1,
+          "finger": 2
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 2,
+          "beats": 1,
+          "finger": 1
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 0,
+          "beats": 4,
+          "finger": 0
+        }
+      ]
+    }
+  ]
+}

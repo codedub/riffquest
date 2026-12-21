@@ -1,0 +1,15 @@
+# Caddy site block for RiffQuest, served by Craic Factory's Caddy container.
+# Copy to /opt/craic-factory/caddy-sites/riffquest.caddy on the server and
+# replace PASTE_HASH_HERE (see DEPLOYMENT.md step 4). Do not commit the hash.
+riffquest.craicfactory.com {
+	encode zstd gzip
+	header Strict-Transport-Security "max-age=31536000; includeSubDomains"
+
+	# Phase 1 has no login, so the whole site stays behind a family password
+	# until Phase 2 adds accounts.
+	basic_auth {
+		family PASTE_HASH_HERE
+	}
+
+	reverse_proxy riffquest:3000
+}

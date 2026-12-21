@@ -1,0 +1,78 @@
+# Riff and exercise format (schema version 1)
+
+Content lives in JSON files under `src/content/riffs/`, separate from application code. Every file is validated by `src/lib/lesson/schema.ts` (zod) when the app builds and when content is imported. The Phase 2 riff editor reads and writes this format.
+
+## Conventions
+
+- **Strings** are numbered the guitarist's way: `1` = thinnest (high e), `6` = thickest (low E).
+- **Frets:** `0` = open string, up to `24`.
+- **Durations** are in beats. In 4/4: `1` = quarter note, `0.5` = eighth note, `2` = half note, `4` = whole note.
+- **Fingers:** `0` open, `1` index, `2` middle, `3` ring, `4` little finger. Optional.
+- Each section's length should be a whole number of bars (checked by the tests).
+
+## Fields
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `schemaVersion` | `1` | Yes | |
+| `id` | string `a-z0-9-` | Yes | Unique, used in URLs |
+| `title` | string ≤ 60 | Yes | |
+| `artist` | string ≤ 60 | No | Default "RiffQuest Original" |
+| `licence` | `original` · `public-domain` · `user-authorised` | Yes | `user-authorised` is for arrangements the parent has the right to use |
+| `licenceNote` | string ≤ 200 | No | Shown under the riff |
+| `description` | string ≤ 240 | Yes | |
+| `difficulty` | 1–5 | Yes | |
+| `techniques` | string[] | No | Used for library filters and adaptive learning |
+| `tuning` | `standard` · `dropD` | No | Default `standard` |
+| `timeSignature` | `{ beatsPerBar, beatUnit }` | No | Default 4/4 |
+| `tempo` | `{ default, min, max, challenge? }` | Yes | BPM, 30–240, `min ≤ default ≤ max`; `challenge` earns bonus XP |
+| `instructions` | string[1–6] | Yes | Short, child-friendly steps |
+| `tips` | string[0–6] | No | |
+| `sections` | Section[] | Yes | At least one note overall |
+
+**Section:** `{ id, name, repeat (1–16, default 1), events: Event[] }`
+
+**Event:** `{ "type": "note", string, fret, beats, finger? }` or `{ "type": "rest", beats }`
+
+## Example
+
+```json
+{
+  "schemaVersion": 1,
+  "id": "robot-stomp",
+  "title": "Robot Stomp",
+  "licence": "original",
+  "description": "A heavy, steady one-string riff on the A string.",
+  "difficulty": 1,
+  "techniques": ["one-string riff", "steady beat"],
+  "tempo": { "default": 80, "min": 40, "max": 140, "challenge": 110 },
+  "instructions": ["Everything is on the A string, the second thickest."],
+  "sections": [
+    {
+      "id": "stomp",
+      "name": "The stomp",
+      "repeat": 2,
+      "events": [
+        { "type": "note", "string": 5, "fret": 0, "beats": 1, "finger": 0 },
+        { "type": "note", "string": 5, "fret": 3, "beats": 1, "finger": 2 },
+        { "type": "rest", "beats": 2 }
+      ]
+    }
+  ]
+}
+```
+
+## Adding a riff (Phase 1)
+
+1. Create `src/content/riffs/<id>.json`.
+2. Import it in `src/content/riffs/index.ts` and add it to `RIFFS`.
+3. Run `npm test`. The schema, bar-length and timing tests check the file.
+
+## Planned extensions (version 2)
+
+- `chord` events (`{ type: "chord", shape: "Em", strum: "down" | "up", beats }`) and strum patterns.
+- `technique` markers on notes (hammer-on, pull-off, slide, palm mute).
+- Lesson wrapper with objective, demonstration steps, exercise list and optional harder challenge.
+- MusicXML and Guitar Pro import where the file is authorised; export to MusicXML.
+
+Older versions will be migrated on load, so saved custom content keeps working.

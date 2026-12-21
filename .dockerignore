@@ -1,0 +1,12 @@
+node_modules
+.next
+.git
+test-results
+playwright-report
+tests/e2e/fixtures/*.wav
+*.md
+!README.md
+.env
+.env.*
+!.env.example
+certificates

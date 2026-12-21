@@ -1,0 +1,36 @@
+# Tasks
+
+## Done (Phase 1)
+
+- [x] Project scaffold: Next.js 15, TypeScript strict, Tailwind tokens, self-hosted fonts, ESLint
+- [x] Design system, logo, icons, PWA manifest, animated stage background, reduced-motion support
+- [x] Music maths: notes, cents, tunings, fret mapping, real fret spacing
+- [x] MPM pitch detector with FFT NSDF
+- [x] NoteTracker: gate, onsets, confirmation, anti-repeat, legato, suppression
+- [x] Karplus-Strong synth with all-pass fine tuning
+- [x] AudioEngine: mic constraints, permission states, polling, playback, clicks, reward sounds, noise measurement
+- [x] Look-ahead scheduler, latency calibration
+- [x] Fretboard component (15 frets, fingers, left-handed, tap to hear, states)
+- [x] Tab and highway views driven by a shared playhead
+- [x] Player: Wait for Me, Play Along (count-in, click track, guide notes on headphones), Practice; sections; tempo; feedback; results
+- [x] Tuner page, Sound check page, Home page
+- [x] Riff schema v1 + four riffs
+- [x] Device-local settings and progress
+- [x] Security headers, health endpoint
+- [x] 74 unit tests, 8 browser tests with simulated microphone
+- [x] Dockerfile, Compose, Caddy site block, deploy script, docs
+
+## Next
+
+- [ ] Run docs/REAL_GUITAR_TEST.md on iPad, phone and laptop; record results in this file
+- [ ] Tune gate, onset ratio and stability frames from real-guitar results
+- [x] Deployment target: riffquest.craicfactory.com on the craicfactory.com VPS, behind Craic Factory's Caddy via the shared `edge` network
+- [ ] Merge `caddy-extra-sites` in craic-factory, add DNS record, install on the VPS (DEPLOYMENT.md)
+- [ ] First Docker image build on the VPS (not possible in the dev sandbox)
+- [ ] Phase 2 step 1: PostgreSQL, Prisma schema, auth, roles
+
+## Real-guitar test log
+
+| Date | Device / browser | Guitar | Result | Changes made |
+|---|---|---|---|---|
+| | | | | |

@@ -1,0 +1,39 @@
+# RiffQuest on the craicfactory.com VPS.
+# No ports are published: Craic Factory's Caddy container owns 80/443 and reaches
+# this container by name over the shared "edge" Docker network (created by the
+# craic-factory stack). See DEPLOYMENT.md.
+services:
+  riffquest:
+    build: .
+    image: riffquest:latest
+    container_name: riffquest
+    restart: unless-stopped
+    environment:
+      APP_VERSION: ${APP_VERSION:-0.1.0}
+      TZ: Europe/Dublin
+    networks: [edge]
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 384m
+    cpus: 0.5
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+networks:
+  edge:
+    external: true
+    name: edge

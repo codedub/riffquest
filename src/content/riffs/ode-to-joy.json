@@ -1,0 +1,231 @@
+{
+  "schemaVersion": 1,
+  "id": "ode-to-joy",
+  "title": "Ode to Joy",
+  "artist": "Ludwig van Beethoven (arr. RiffQuest)",
+  "licence": "public-domain",
+  "licenceNote": "Melody from Beethoven's Ninth Symphony (1824), in the public domain. This one-string arrangement is original to RiffQuest.",
+  "description": "One of the most famous tunes ever written, played entirely on the B string.",
+  "difficulty": 2,
+  "techniques": [
+    "one-string melody",
+    "position shifts",
+    "rhythm"
+  ],
+  "tuning": "standard",
+  "timeSignature": {
+    "beatsPerBar": 4,
+    "beatUnit": 4
+  },
+  "tempo": {
+    "default": 84,
+    "min": 40,
+    "max": 140,
+    "challenge": 120
+  },
+  "instructions": [
+    "Every note is on the B string, the second thinnest.",
+    "Your hand moves up and down the neck. That is fine, just slide along the string.",
+    "Hum the tune first. If you can sing it, you can play it."
+  ],
+  "tips": [
+    "Use whichever finger feels comfortable for each fret.",
+    "The long note at the end of each line gets two full beats."
+  ],
+  "sections": [
+    {
+      "id": "line-one",
+      "name": "Line one",
+      "repeat": 1,
+      "events": [
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 5,
+          "beats": 1
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 5,
+          "beats": 1
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 6,
+          "beats": 1
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 8,
+          "beats": 1
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 8,
+          "beats": 1
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 6,
+          "beats": 1
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 5,
+          "beats": 1
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 3,
+          "beats": 1
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 1,
+          "beats": 1
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 1,
+          "beats": 1
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 3,
+          "beats": 1
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 5,
+          "beats": 1
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 5,
+          "beats": 1.5
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 3,
+          "beats": 0.5
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 3,
+          "beats": 2
+        }
+      ]
+    },
+    {
+      "id": "line-two",
+      "name": "Line two",
+      "repeat": 1,
+      "events": [
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 5,
+          "beats": 1
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 5,
+          "beats": 1
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 6,
+          "beats": 1
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 8,
+          "beats": 1
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 8,
+          "beats": 1
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 6,
+          "beats": 1
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 5,
+          "beats": 1
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 3,
+          "beats": 1
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 1,
+          "beats": 1
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 1,
+          "beats": 1
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 3,
+          "beats": 1
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 5,
+          "beats": 1
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 3,
+          "beats": 1.5
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 1,
+          "beats": 0.5
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 1,
+          "beats": 2
+        }
+      ]
+    }
+  ]
+}

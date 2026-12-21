@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "id": "string-roll-call",
+  "title": "String Roll Call",
+  "artist": "RiffQuest Original",
+  "licence": "original",
+  "description": "Meet all six strings. Play each open string, thickest to thinnest and back again.",
+  "difficulty": 1,
+  "techniques": [
+    "open strings",
+    "string names"
+  ],
+  "tuning": "standard",
+  "timeSignature": {
+    "beatsPerBar": 4,
+    "beatUnit": 4
+  },
+  "tempo": {
+    "default": 60,
+    "min": 40,
+    "max": 100,
+    "challenge": 90
+  },
+  "instructions": [
+    "No fingers on the frets yet. Just pick each string once.",
+    "On screen the thinnest string is at the top, like guitar tab. On your guitar it is the one nearest the floor.",
+    "Let each string ring before you play the next one."
+  ],
+  "tips": [
+    "Pick near the sound hole for the clearest note.",
+    "If a string sounds wrong, run a quick tuning check first."
+  ],
+  "sections": [
+    {
+      "id": "low-to-high",
+      "name": "Low to high",
+      "repeat": 1,
+      "events": [
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 2,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 0,
+          "beats": 2,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 4,
+          "fret": 0,
+          "beats": 2,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 0,
+          "beats": 2,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 0,
+          "beats": 2,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 0,
+          "beats": 2,
+          "finger": 0
+        }
+      ]
+    },
+    {
+      "id": "high-to-low",
+      "name": "High to low",
+      "repeat": 1,
+      "events": [
+        {
+          "type": "note",
+          "string": 1,
+          "fret": 0,
+          "beats": 2,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 2,
+          "fret": 0,
+          "beats": 2,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 3,
+          "fret": 0,
+          "beats": 2,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 4,
+          "fret": 0,
+          "beats": 2,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 5,
+          "fret": 0,
+          "beats": 2,
+          "finger": 0
+        },
+        {
+          "type": "note",
+          "string": 6,
+          "fret": 0,
+          "beats": 2,
+          "finger": 0
+        }
+      ]
+    }
+  ]
+}

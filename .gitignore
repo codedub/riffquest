@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+coverage
+test-results
+playwright-report
+tests/e2e/fixtures/*.wav
+.env
+.env.local
+*.tsbuildinfo
+next-env.d.ts
+certificates
