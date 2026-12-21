@@ -1,15 +1,15 @@
 "use client";
 /**
  * Dad Mode: PIN-protected parent area on this device.
- * The PIN is stored as a SHA-256 hash. It keeps a 10-year-old out of the
- * settings; it is not account security. Phase 2 moves this behind a server login.
+ * The PIN is stored as a SHA-256 hash with the player's saved state. It keeps a
+ * 10-year-old out of the settings; access to the site itself is protected by
+ * the family password at the proxy.
  */
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { RIFFS, getRiff } from "@/content/riffs";
 import { lastNDays, levelInfo, currentStreak, dayKey } from "@/lib/game/progression";
 import {
-  DEFAULT_PROGRESS,
   dadStore,
   hashPin,
   profileStore,
@@ -21,6 +21,8 @@ import {
   settingsStore,
 } from "@/lib/store/local";
 import { Button, Icon, Toggle } from "./ui";
+import { SyncBadge } from "./SyncBadge";
+import { signOutPlayer, syncNow, useSyncStatus } from "@/lib/sync/client";
 
 export function DadMode() {
   const hydrated = useHydrated();
@@ -106,13 +108,11 @@ function DadPanel() {
   const dad = useDad();
   const profile = useProfile();
   const progress = useProgress();
-  const [name, setName] = useState(dad.childName || profile.nickname);
-  const [title, setTitle] = useState(dad.welcomeTitle);
-  const [message, setMessage] = useState(dad.welcomeMessage || defaultMessage(dad.childName || profile.nickname));
+  const sync = useSyncStatus();
+  const [switchError, setSwitchError] = useState("");
   const [note, setNote] = useState(dad.note);
   const [saved, setSaved] = useState("");
   const [ch, setCh] = useState({ riffId: dad.challenge?.riffId ?? RIFFS[1].id, mode: dad.challenge?.mode ?? "wait", stars: dad.challenge?.stars ?? 3, reward: dad.challenge?.reward ?? "" });
-  const [clearProgress, setClearProgress] = useState(true);
 
   const flash = (s: string) => {
     setSaved(s);
@@ -123,19 +123,12 @@ function DadPanel() {
   const maxSec = Math.max(60, ...week.map((d) => d.seconds));
   const totalMin = Math.round(Object.values(progress.practice).reduce((a, b) => a + b, 0) / 60);
 
-  const saveWelcome = () => {
-    dadStore.set({ childName: name.trim(), welcomeTitle: title.trim() || "Happy Christmas!", welcomeMessage: message });
-    flash("Welcome message saved");
-  };
-
-  const armGift = () => {
-    saveWelcome();
-    dadStore.set({ welcomePending: true });
-    profileStore.set({ onboarded: false, nickname: name.trim() });
-    if (clearProgress) progressStore.set(DEFAULT_PROGRESS);
+  const switchPlayer = async () => {
+    setSwitchError("");
+    const ok = await signOutPlayer();
+    if (!ok) return setSwitchError("Couldn’t save to the server first, so nothing was changed. Check the connection and try again.");
     sessionStorage.removeItem("rq.dad");
-    sessionStorage.removeItem("rq.tuned");
-    window.location.href = "/";
+    window.location.href = "/welcome";
   };
 
   const exportData = () => {
@@ -156,47 +149,31 @@ function DadPanel() {
         </p>
       )}
 
-      <Section title="Christmas welcome" hint="Shown full screen the first time the app is opened after you press “Wrap it up”.">
-        <div className="grid gap-3 sm:grid-cols-2">
-          <label className="text-sm font-semibold text-steel">
-            His name
-            <input className={`${input} mt-1`} value={name} onChange={(e) => setName(e.target.value)} maxLength={20} data-testid="child-name" />
-          </label>
-          <label className="text-sm font-semibold text-steel">
-            Heading
-            <input className={`${input} mt-1`} value={title} onChange={(e) => setTitle(e.target.value)} maxLength={40} />
-          </label>
-        </div>
-        <label className="mt-3 block text-sm font-semibold text-steel">
-          Your message
-          <textarea className={`${input} mt-1 min-h-[160px]`} value={message} onChange={(e) => setMessage(e.target.value)} maxLength={1200} data-testid="welcome-message" />
-        </label>
-        <div className="mt-3 flex flex-wrap gap-2">
-          <Button variant="primary" onClick={saveWelcome}>
-            Save message
-          </Button>
-          <Button
-            variant="secondary"
-            onClick={() => {
-              saveWelcome();
-              window.location.href = "/welcome?preview=1";
-            }}
-          >
-            Preview
-          </Button>
-        </div>
-        <div className="mt-5 rounded-xl border border-blaze/30 bg-blaze/10 p-4">
-          <p className="font-semibold text-bone">Wrap it up for Christmas morning</p>
-          <p className="mt-1 text-sm text-steel">
-            The next time RiffQuest opens on this device it shows the present, your message, then his setup. Do this last, after testing, on the iPad he will use.
+      <Section title="Player and saving" hint="Progress is saved on this device and copied to the server, so it is safe and follows him to other devices.">
+        <div className="flex flex-wrap items-center gap-4">
+          <p className="text-bone">
+            Playing as <strong>{profile.nickname || "–"}</strong>
           </p>
-          <label className="mt-3 flex items-center gap-2 text-sm text-bone">
-            <input type="checkbox" checked={clearProgress} onChange={(e) => setClearProgress(e.target.checked)} className="h-5 w-5 accent-[#9D5CFF]" />
-            Also clear the XP and practice history from my testing
-          </label>
-          <Button variant="warn" className="mt-3" onClick={armGift} data-testid="wrap-gift">
-            Wrap it up
+          <SyncBadge status={sync.status} />
+        </div>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Button variant="primary" onClick={() => syncNow().then(() => flash("Saved"))}>
+            Save now
           </Button>
+          <Button onClick={switchPlayer} data-testid="switch-player">
+            Switch player
+          </Button>
+        </div>
+        {switchError && <p className="mt-3 text-sm text-blaze-light" role="alert">{switchError}</p>}
+        <p className="mt-3 text-sm text-steel">“Switch player” saves this player to the server, clears them from this device and shows the “Who’s playing?” screen. Use it to add his brother later.</p>
+        <div className="mt-2 divide-y divide-white/[0.06]">
+          <Toggle
+            id="unlock-lessons"
+            label="Unlock all lessons"
+            description="Lets him open any lesson without finishing the one before. Setup already unlocks World 1 if he can play a one-string riff."
+            checked={dad.lessonsUnlocked}
+            onChange={(v) => dadStore.set({ lessonsUnlocked: v })}
+          />
         </div>
       </Section>
 
@@ -372,9 +349,4 @@ function DadPanel() {
       </Section>
     </>
   );
-}
-
-function defaultMessage(name: string): string {
-  const n = name || "mate";
-  return `Happy Christmas ${n}!\n\nThis guitar is all yours, and so is RiffQuest. Play a little bit every day, take on my challenges, and before long we'll be jamming together.\n\nPick it up, have fun and make some noise.\n\nLove, Dad`;
 }

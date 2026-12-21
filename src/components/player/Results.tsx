@@ -8,7 +8,7 @@ import { Button, Stars, buttonClass } from "../ui";
 
 const HEADLINES = ["Good effort. Keep at it!", "Riff complete!", "Great playing!", "Flawless!"];
 
-export function Results({ result, outcome, onAgain }: { result: RunResult; outcome: RunOutcome | null; onAgain: (bpm?: number) => void }) {
+export function Results({ result, outcome, onAgain, lessonId }: { result: RunResult; outcome: RunOutcome | null; onAgain: (bpm?: number) => void; lessonId?: string }) {
   const levelledUp = outcome && outcome.levelAfter > outcome.levelBefore;
   const pct = Math.round(result.accuracy * 100);
   return (
@@ -50,6 +50,18 @@ export function Results({ result, outcome, onAgain }: { result: RunResult; outco
           <p className="mt-4 text-sm text-steel">
             {result.judgements.perfect} perfect · {result.judgements.great} great · {result.judgements.good} good · {result.judgements.miss} missed
           </p>
+        )}
+
+        {lessonId && outcome && (
+          <div className={`mt-5 rounded-xl px-4 py-3 text-left ${outcome.lessonCompleted ? "border border-neon/40 bg-neon/10" : "bg-stage-900"}`} data-testid="lesson-result">
+            <p className="display-wide text-lg text-bone">{outcome.lessonCompleted ? "Lesson complete!" : "Not quite enough stars for the lesson yet"}</p>
+            <p className="text-sm text-steel">{outcome.lessonCompleted ? "Head back to the map for the next one." : "Try a slower tempo or Practice mode, then go again."}</p>
+            {outcome.lessonCompleted && (
+              <Link href="/learn" className={buttonClass("go", "md", "mt-3")}>
+                Back to the world map
+              </Link>
+            )}
+          </div>
         )}
 
         {outcome && (levelledUp || outcome.dailyCompleted || outcome.dadCompleted || outcome.newAchievements.length > 0) && (

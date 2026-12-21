@@ -17,6 +17,10 @@ import { Fretboard, type FretMarker } from "./Fretboard";
 import { Logo } from "./Logo";
 import { Avatar, GuitarArt } from "./Art";
 import { Button, DifficultyPips, Icon, LinkButton, Stars } from "./ui";
+import { WORLDS } from "@/content/lessons";
+import { nextLesson } from "@/lib/lesson/lessons";
+import { useSyncStatus } from "@/lib/sync/client";
+import { SyncBadge } from "./SyncBadge";
 
 type Filter = "all" | "game" | "one" | "classic" | "original";
 const FILTERS: { id: Filter; label: string }[] = [
@@ -35,11 +39,12 @@ export function Home() {
   const profile = useProfile();
   const dad = useDad();
   const mic = useMicState();
+  const sync = useSyncStatus();
   const [markers, setMarkers] = useState<FretMarker[]>([]);
   const [heard, setHeard] = useState<string | null>(null);
   const [filter, setFilter] = useState<Filter>("all");
 
-  const needsWelcome = hydrated && (!profile.onboarded || dad.welcomePending);
+  const needsWelcome = hydrated && !profile.onboarded;
   useEffect(() => {
     if (needsWelcome) router.replace("/welcome");
   }, [needsWelcome, router]);
@@ -66,6 +71,7 @@ export function Home() {
   const todayMin = Math.floor((progress.practice[today] ?? 0) / 60);
   const totalMin = Math.floor(Object.values(progress.practice).reduce((a, b) => a + b, 0) / 60);
   const next = recommendNext(RIFFS, progress.best, profile);
+  const lessonNext = nextLesson(WORLDS, progress.lessons ?? {});
   const daily = dailyChallenge(RIFFS, Object.keys(progress.best), today);
   const dailyDone = Boolean(progress.dailyDone[today]);
   const recent = Object.entries(progress.achievements)
@@ -92,6 +98,10 @@ export function Home() {
       <header className="flex items-center justify-between gap-3">
         <Logo />
         <nav className="flex items-center gap-1" aria-label="Main">
+          <SyncBadge status={sync.status} compact />
+          <LinkButton href="/learn" variant="ghost">
+            <Icon name="play" /> <span className="hidden sm:inline">World map</span>
+          </LinkButton>
           <LinkButton href="/collection" variant="ghost">
             <Icon name="check" /> <span className="hidden sm:inline">Collection</span>
           </LinkButton>
@@ -131,12 +141,29 @@ export function Home() {
           </div>
         </div>
         <div className="flex flex-col gap-2 lg:items-end">
-          <LinkButton href={`/play/${next.id}`} variant="go" size="xl" className="w-full lg:min-w-[320px]">
-            <Icon name="play" size={28} /> Start playing
-          </LinkButton>
-          <p className="text-steel lg:text-right" data-testid="next-up">
-            Next up: <span className="font-semibold text-bone">{next.title}</span>
-          </p>
+          {lessonNext ? (
+            <>
+              <LinkButton href={`/learn/${lessonNext.lesson.id}`} variant="go" size="xl" className="w-full lg:min-w-[340px]">
+                <Icon name="play" size={28} /> Start playing
+              </LinkButton>
+              <p className="text-steel lg:text-right" data-testid="next-up">
+                Next lesson: <span className="font-semibold text-bone">{lessonNext.lesson.title}</span>
+                <span className="mx-2 text-steel-dim">or</span>
+                <Link href={`/play/${next.id}`} className="font-semibold text-volt-light hover:underline">
+                  jam {next.title}
+                </Link>
+              </p>
+            </>
+          ) : (
+            <>
+              <LinkButton href={`/play/${next.id}`} variant="go" size="xl" className="w-full lg:min-w-[340px]">
+                <Icon name="play" size={28} /> Start playing
+              </LinkButton>
+              <p className="text-steel lg:text-right" data-testid="next-up">
+                Next up: <span className="font-semibold text-bone">{next.title}</span>
+              </p>
+            </>
+          )}
         </div>
       </section>
 
@@ -258,7 +285,7 @@ export function Home() {
         </div>
       </section>
 
-      <footer className="mt-12 text-sm text-steel-dim">All riffs are original RiffQuest music or public-domain melodies. Progress is saved on this device.</footer>
+      <footer className="mt-12 text-sm text-steel-dim">All riffs are original RiffQuest music or public-domain melodies. Progress is saved on this device and backed up to the RiffQuest server.</footer>
     </div>
   );
 }

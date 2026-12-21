@@ -10,3 +10,5 @@ tests/e2e/fixtures/*.wav
 *.tsbuildinfo
 next-env.d.ts
 certificates
+backups
+.data

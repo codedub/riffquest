@@ -18,6 +18,8 @@ import { HighwayView, TabView, type NoteState } from "../NoteViews";
 import { MicPanel } from "../MicPanel";
 import { Button, Icon, RangeSlider, Segmented, Stars, Toggle } from "../ui";
 import { Results } from "./Results";
+import { findLesson } from "@/content/lessons";
+import { exerciseOf, type ExerciseStep, type Lesson } from "@/lib/lesson/lessons";
 
 type Mode = "wait" | "playalong" | "practice";
 type Phase = "ready" | "demo" | "countin" | "playing" | "results";
@@ -61,6 +63,7 @@ export function Player({ riff }: { riff: Riff }) {
   const [tunedThisSession, setTunedThisSession] = useState(true);
   const [canFullscreen, setCanFullscreen] = useState(false);
   const [narrow, setNarrow] = useState(false);
+  const [lessonCtx, setLessonCtx] = useState<{ lesson: Lesson; ex: ExerciseStep } | null>(null);
 
   const timeline = useMemo(() => buildTimeline(riff, section === "all" ? undefined : section), [riff, section]);
   const notes = timeline.notes;
@@ -88,12 +91,21 @@ export function Player({ riff }: { riff: Riff }) {
   useEffect(() => {
     setTunedThisSession(sessionStorage.getItem("rq.tuned") === "1");
     setCanFullscreen(Boolean(document.fullscreenEnabled));
+    const lessonId = new URLSearchParams(window.location.search).get("lesson");
+    const found = lessonId ? findLesson(lessonId) : null;
+    const ex = found ? exerciseOf(found.lesson) : undefined;
+    if (found && ex && ex.riffId === riff.id) {
+      setLessonCtx({ lesson: found.lesson, ex });
+      setMode(ex.mode);
+      if (ex.section) setSection(ex.section);
+      if (ex.bpm) setBpm(Math.min(riff.tempo.max, Math.max(riff.tempo.min, ex.bpm)));
+    }
     const mq = window.matchMedia("(max-width: 640px)");
     const update = () => setNarrow(mq.matches);
     update();
     mq.addEventListener("change", update);
     return () => mq.removeEventListener("change", update);
-  }, []);
+  }, [riff.id, riff.tempo.max, riff.tempo.min]);
 
   const say = useCallback((tone: Feedback["tone"], text: string) => {
     feedbackId.current += 1;
@@ -145,10 +157,14 @@ export function Player({ riff }: { riff: Riff }) {
       if (settings.soundEffects) getAudioEngine().playSfx("complete");
       const challengeTempo = Boolean(riff.tempo.challenge && r.bpm >= riff.tempo.challenge);
       setOutcome(
-        recordRun(riff.id, { stars: r.stars, accuracy: r.accuracy, score: r.score, bpm: r.bpm, xp: r.xp, notes: r.hits, mode: r.mode, challengeTempo }),
+        recordRun(
+          riff.id,
+          { stars: r.stars, accuracy: r.accuracy, score: r.score, bpm: r.bpm, xp: r.xp, notes: r.hits, mode: r.mode, challengeTempo },
+          lessonCtx && (!lessonCtx.ex.section || lessonCtx.ex.section === section) ? { id: lessonCtx.lesson.id, stars: lessonCtx.ex.stars, mode: lessonCtx.ex.mode, xp: lessonCtx.lesson.xp } : undefined,
+        ),
       );
     },
-    [riff.id, riff.tempo.challenge, settings.soundEffects, stopEverything],
+    [riff.id, riff.tempo.challenge, settings.soundEffects, stopEverything, lessonCtx, section],
   );
 
   /* ---------------- Listen (demo) ---------------- */
@@ -455,6 +471,18 @@ export function Player({ riff }: { riff: Riff }) {
         )}
       </header>
 
+      {lessonCtx && (
+        <div className="flex flex-wrap items-center gap-3 rounded-xl border border-neon/30 bg-neon/10 px-4 py-3" data-testid="lesson-banner">
+          <span className="flex-1 text-bone">
+            <strong>Lesson: {lessonCtx.lesson.title}.</strong> Get {lessonCtx.ex.stars} star{lessonCtx.ex.stars > 1 ? "s" : ""} in {lessonCtx.ex.mode === "playalong" ? "Play Along" : "Wait for Me"}
+            {lessonCtx.ex.section ? ` on “${riff.sections.find((x) => x.id === lessonCtx.ex.section)?.name}”` : ""}.
+          </span>
+          <Link href={`/learn/${lessonCtx.lesson.id}`} className="text-sm font-semibold text-neon hover:underline">
+            Back to lesson
+          </Link>
+        </div>
+      )}
+
       <p className="hidden items-center gap-2 rounded-xl bg-volt/10 px-4 py-2 text-sm text-volt-light portrait:max-md:flex">
         Turn your device sideways for a bigger fretboard.
       </p>
@@ -684,6 +712,7 @@ export function Player({ riff }: { riff: Riff }) {
           <Results
             result={result}
             outcome={outcome}
+            lessonId={lessonCtx?.lesson.id}
             onAgain={(newBpm) => {
               if (newBpm) setBpm(newBpm);
               setPhase("ready");

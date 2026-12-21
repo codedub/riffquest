@@ -76,3 +76,23 @@ Content lives in JSON files under `src/content/riffs/`, separate from applicatio
 - MusicXML and Guitar Pro import where the file is authorised; export to MusicXML.
 
 Older versions will be migrated on load, so saved custom content keeps working.
+
+## Lessons (world files)
+
+Worlds live in `src/content/lessons/world-N.json` and are validated by `src/lib/lesson/lessons.ts`.
+
+`World { id, title, description, lessons[] }` · `Lesson { id, title, objective, minutes, xp, boss?, steps[] }`
+
+| Step `type` | Fields | Completes when |
+|---|---|---|
+| `info` | `title`, `body[]` (1–5 short paragraphs), optional `visual` | Always |
+| `choice` | `question`, `options[]`, `answer` (index), `explain`, optional `visual` | Correct option picked (wrong picks just say "have another go") |
+| `checklist` | `title`, `items[]` | Every item ticked |
+| `tap` | `prompt`, `target {string, fret?}`, `hint` | The right string (and fret) is tapped on the fretboard |
+| `play` | `prompt`, `target {string, fret}`, `finger?`, `hint` | The microphone hears that note, or "I played it" without a mic |
+| `tuner` | `prompt` | All six strings tuned in the tuner, or "My guitar is tuned" |
+| `exercise` | `prompt`, `riffId`, `section?`, `mode` (`wait`/`playalong`), `stars`, `bpm?` | The riff player run earns the stars. Must be the last step |
+
+Visuals: `guitar-parts`, `pick`, `fretboard { markers[], highlightStrings[], noteNames }`, `tab { notes[] }`.
+
+Lessons unlock in order. Choosing "Seven Nation Army on one string" at setup, or "Unlock all lessons" in Dad Mode, opens the whole world.

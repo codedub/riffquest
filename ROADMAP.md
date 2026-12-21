@@ -24,11 +24,12 @@ Goal: prove that a real acoustic guitar can control the app in a browser.
 Target: usable gift build. Recommended order, so a useful version exists at every step:
 
 1. ✅ Onboarding: nickname, badge, guitar type and finish, handedness, what he can already play (skip-ahead), daily goal, genres, sound check
-2. ✅ Christmas gift reveal with Dad's message on first launch (set in Dad Mode, "Wrap it up")
+2. ✅ World 1 "The Bedroom Guitarist": 10 lessons and a boss on a world map
 3. ✅ Home dashboard: level, XP bar, streak, today's goal ring, totals, Start playing, daily challenge, Dad's challenge, Dad's note, latest trophies, riff filters
 4. ✅ Game music pack (Korobeiniki, Mountain King, Coin Collector, Castle Escape)
-4a. ⬜ Server foundations: PostgreSQL + Drizzle or Prisma, migrations, parent/child roles, PIN sign-in for the child, password for the parent, rate limiting, nightly backup, sync of the device-local progress
-5. World 1 (10 lessons) and the first 5 of World 2: 15 complete lessons with objective, demo, exercise, feedback, stars, harder challenge
+4a. ✅ Server saving: PostgreSQL + Drizzle, migrations, players API, offline-first sync, multiple players, nightly backup
+4b. ⬜ Per-user accounts (parent password, child PIN) replacing the shared family password
+5. 🔶 Lessons: World 1 done (11); World 2 next to reach 15+
 6. 10 playable riffs (original and public domain)
 7. ✅ XP, levels (career titles), 16 achievements, trophy cabinet, unlockable guitar finishes and badges
 8. Riff Runner arcade game (note highway, multiplier, difficulty levels, personal bests)

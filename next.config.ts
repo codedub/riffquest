@@ -24,6 +24,7 @@ const csp = [
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  serverExternalPackages: ["@electric-sql/pglite", "postgres"],
   poweredByHeader: false,
   reactStrictMode: true,
   allowedDevOrigins: ["*.local", "192.168.*.*", "10.*.*.*"],

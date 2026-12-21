@@ -1,7 +1,9 @@
 # RiffQuest on the craicfactory.com VPS.
-# No ports are published: Craic Factory's Caddy container owns 80/443 and reaches
-# this container by name over the shared "edge" Docker network (created by the
-# craic-factory stack). See DEPLOYMENT.md.
+# - riffquest: the app. No published ports; Craic Factory's Caddy reaches it by
+#   name over the shared "edge" network (created by the craic-factory stack).
+# - riffquest-db: PostgreSQL for saved progress. Only on this project's private network.
+# - riffquest-backup: nightly pg_dump to ./backups, 14 days kept.
+# Needs .env with POSTGRES_PASSWORD (see .env.example and DEPLOYMENT.md).
 services:
   riffquest:
     build: .
@@ -9,9 +11,12 @@ services:
     container_name: riffquest
     restart: unless-stopped
     environment:
-      APP_VERSION: ${APP_VERSION:-0.1.0}
+      APP_VERSION: ${APP_VERSION:-0.2.0}
       TZ: Europe/Dublin
-    networks: [edge]
+      DATABASE_URL: postgres://riffquest:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@riffquest-db:5432/riffquest
+    networks: [default, edge]
+    depends_on:
+      riffquest-db: { condition: service_healthy }
     read_only: true
     tmpfs:
       - /tmp
@@ -21,7 +26,7 @@ services:
       - ALL
     mem_limit: 384m
     cpus: 0.5
-    logging:
+    logging: &logging
       driver: json-file
       options:
         max-size: "10m"
@@ -33,7 +38,41 @@ services:
       retries: 3
       start_period: 20s
 
+  riffquest-db:
+    image: postgres:16-alpine
+    container_name: riffquest-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: riffquest
+      POSTGRES_DB: riffquest
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - riffquest_pgdata:/var/lib/postgresql/data
+    mem_limit: 256m
+    logging: *logging
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U riffquest"]
+      interval: 10s
+      retries: 10
+
+  riffquest-backup:
+    image: postgres:16-alpine
+    container_name: riffquest-backup
+    restart: unless-stopped
+    environment:
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - ./backups:/backups
+      - ./scripts/backup.sh:/backup.sh:ro
+    entrypoint: ["sh", "-c", "while true; do sh /backup.sh; sleep 86400; done"]
+    depends_on:
+      riffquest-db: { condition: service_healthy }
+    logging: *logging
+
 networks:
   edge:
     external: true
     name: edge
+
+volumes:
+  riffquest_pgdata:

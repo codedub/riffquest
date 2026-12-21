@@ -32,5 +32,5 @@ export default defineConfig({
   },
   webServer: process.env.BASE_URL
     ? undefined
-    : { command: "npx next start -p 3100", port: 3100, reuseExistingServer: true, timeout: 60_000 },
+    : { command: "npx next start -p 3100", env: { DATABASE_URL: "pglite:memory" }, port: 3100, reuseExistingServer: false, timeout: 60_000 },
 });

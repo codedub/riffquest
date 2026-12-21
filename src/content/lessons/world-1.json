@@ -1,0 +1,332 @@
+{
+  "id": 1,
+  "title": "The Bedroom Guitarist",
+  "description": "Get to know your guitar, hold it like a pro, learn the strings and frets, read tab and play your first riffs in time.",
+  "lessons": [
+    {
+      "id": "w1-meet-your-guitar",
+      "title": "Meet your guitar",
+      "objective": "Name the main parts of the guitar.",
+      "minutes": 3,
+      "xp": 20,
+      "steps": [
+        {
+          "type": "info",
+          "title": "The parts of a guitar",
+          "body": [
+            "The headstock has the tuning pegs. Turning a peg makes its string higher or lower.",
+            "The neck is where your fingers press the strings. The metal bars across it are frets.",
+            "The body makes the sound. On an acoustic, the sound comes out of the sound hole."
+          ],
+          "visual": { "kind": "guitar-parts" }
+        },
+        {
+          "type": "info",
+          "title": "Six strings",
+          "body": [
+            "Your guitar has six strings, from thick and low to thin and high.",
+            "In RiffQuest the fretboard is drawn like guitar tab: the thinnest string is at the top of the screen."
+          ],
+          "visual": { "kind": "fretboard", "highlightStrings": [1, 2, 3, 4, 5, 6] }
+        },
+        {
+          "type": "choice",
+          "question": "Where do you pick or strum the strings?",
+          "options": ["Over the sound hole", "On the headstock", "On the tuning pegs"],
+          "answer": 0,
+          "explain": "Pick over the sound hole (or just behind it). That's where the guitar sounds best."
+        },
+        {
+          "type": "choice",
+          "question": "What do the tuning pegs do?",
+          "options": ["Make each string higher or lower", "Make the guitar louder", "Hold the strap on"],
+          "answer": 0,
+          "explain": "Turning a peg tightens or loosens its string, which makes the note higher or lower."
+        }
+      ]
+    },
+    {
+      "id": "w1-sit-like-a-rockstar",
+      "title": "Sit like a rockstar",
+      "objective": "Hold the guitar comfortably so playing feels easy.",
+      "minutes": 3,
+      "xp": 20,
+      "steps": [
+        {
+          "type": "info",
+          "title": "Comfort first",
+          "body": [
+            "Good posture makes everything easier. Your hands can move freely and nothing aches.",
+            "Sit on a chair without arms, with your feet flat on the floor."
+          ]
+        },
+        {
+          "type": "checklist",
+          "title": "Check your position",
+          "items": [
+            "I'm sitting near the front of a chair without arms",
+            "The guitar's body rests on my leg on my strumming side",
+            "The guitar is upright, not lying flat on my lap",
+            "The neck points slightly upwards",
+            "My strumming arm rests over the top of the body",
+            "My shoulders are relaxed"
+          ]
+        },
+        {
+          "type": "info",
+          "title": "Your fretting hand",
+          "body": [
+            "Your other hand holds the neck. Put your thumb behind the neck, roughly behind your middle finger.",
+            "Keep a little gap between your palm and the neck, like you're holding a can of drink."
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "Where does your fretting-hand thumb go?",
+          "options": ["Behind the neck", "Wrapped over the top of the neck", "On the body"],
+          "answer": 0,
+          "explain": "Thumb behind the neck lets your fingers reach the frets with less effort."
+        }
+      ]
+    },
+    {
+      "id": "w1-hold-the-pick",
+      "title": "Hold the pick",
+      "objective": "Hold a pick and pick a single string cleanly.",
+      "minutes": 4,
+      "xp": 25,
+      "steps": [
+        {
+          "type": "info",
+          "title": "The pick grip",
+          "body": [
+            "Make a relaxed thumbs-up with your strumming hand, then curl your first finger.",
+            "Rest the pick on the side of your first finger, pointy end towards the strings.",
+            "Press your thumb down on top. Only a small tip should poke out."
+          ],
+          "visual": { "kind": "pick" }
+        },
+        {
+          "type": "checklist",
+          "title": "Check your grip",
+          "items": ["The pointy end faces the strings", "Only a small tip sticks out", "My grip is firm but not squeezing hard"]
+        },
+        {
+          "type": "play",
+          "prompt": "Pick the open low E string, the thickest one",
+          "target": { "string": 6, "fret": 0 },
+          "hint": "Move from the wrist, not the whole arm. A small, relaxed flick downwards."
+        }
+      ]
+    },
+    {
+      "id": "w1-string-names",
+      "title": "String names",
+      "objective": "Know the name and number of every string.",
+      "minutes": 5,
+      "xp": 30,
+      "steps": [
+        {
+          "type": "info",
+          "title": "E A D G B E",
+          "body": [
+            "From thickest to thinnest the strings are E, A, D, G, B and E.",
+            "Remember it with: Eddie Ate Dynamite, Good Bye Eddie.",
+            "Strings are also numbered: the thinnest is string 1 and the thickest is string 6."
+          ],
+          "visual": {
+            "kind": "fretboard",
+            "markers": [
+              { "string": 1, "fret": 0, "label": "1" },
+              { "string": 2, "fret": 0, "label": "2" },
+              { "string": 3, "fret": 0, "label": "3" },
+              { "string": 4, "fret": 0, "label": "4" },
+              { "string": 5, "fret": 0, "label": "5" },
+              { "string": 6, "fret": 0, "label": "6" }
+            ],
+            "noteNames": true
+          }
+        },
+        { "type": "tap", "prompt": "Tap the A string", "target": { "string": 5 }, "hint": "A is the second thickest string, just above the low E at the bottom of the screen." },
+        { "type": "tap", "prompt": "Tap the G string", "target": { "string": 3 }, "hint": "Eddie Ate Dynamite, Good... G is the fourth from the thickest." },
+        { "type": "tap", "prompt": "Tap string number 1", "target": { "string": 1 }, "hint": "String 1 is the thinnest one, the high e, at the top of the screen." },
+        {
+          "type": "choice",
+          "question": "Which string is string number 6?",
+          "options": ["The thickest one, low E", "The thinnest one, high e", "The D string"],
+          "answer": 0,
+          "explain": "Numbers go from thin (1) to thick (6)."
+        },
+        { "type": "play", "prompt": "Play the open D string on your guitar", "target": { "string": 4, "fret": 0 }, "hint": "D is the third thickest string, in the middle-ish." }
+      ]
+    },
+    {
+      "id": "w1-frets-and-fingers",
+      "title": "Frets and fingers",
+      "objective": "Press a string behind a fret to play a new note.",
+      "minutes": 5,
+      "xp": 30,
+      "steps": [
+        {
+          "type": "info",
+          "title": "Frets make new notes",
+          "body": [
+            "Frets are numbered from the headstock: fret 1 is nearest the tuning pegs.",
+            "Press with your fingertip just behind the fret wire, not on top of it.",
+            "Each fret you move up makes the note a little higher."
+          ],
+          "visual": { "kind": "fretboard", "markers": [{ "string": 5, "fret": 1, "finger": 1 }, { "string": 5, "fret": 2, "finger": 2 }, { "string": 5, "fret": 3, "finger": 3 }, { "string": 5, "fret": 4, "finger": 4 }], "highlightStrings": [5] }
+        },
+        {
+          "type": "info",
+          "title": "Finger numbers",
+          "body": ["Your fretting fingers have numbers: index 1, middle 2, ring 3, little finger 4.", "The numbers in the circles on the fretboard tell you which finger to use."]
+        },
+        { "type": "tap", "prompt": "Tap fret 3 on the A string", "target": { "string": 5, "fret": 3 }, "hint": "Find the A string (second from the bottom), then count three spaces from the nut." },
+        { "type": "play", "prompt": "Play fret 3 on the A string", "target": { "string": 5, "fret": 3 }, "finger": 3, "hint": "Press firmly just behind the third fret wire. If it buzzes, press a little harder or move closer to the wire." },
+        { "type": "play", "prompt": "Now play fret 2 on the A string", "target": { "string": 5, "fret": 2 }, "finger": 2, "hint": "One fret back towards the headstock." }
+      ]
+    },
+    {
+      "id": "w1-tune-up",
+      "title": "Tune up",
+      "objective": "Use the tuner to get every string in tune.",
+      "minutes": 5,
+      "xp": 30,
+      "steps": [
+        {
+          "type": "info",
+          "title": "Why tuning matters",
+          "body": [
+            "Strings slowly go out of tune, so even great riffs sound wrong.",
+            "Tightening a string makes it higher. Loosening makes it lower.",
+            "Turn pegs slowly, a little at a time, while the string rings. If a string is far out, ask a grown-up to help."
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "The tuner says a string is too low. What do you do?",
+          "options": ["Tighten it a little", "Loosen it a little", "Pick it harder"],
+          "answer": 0,
+          "explain": "Tighter means higher. Tighten slowly until the needle turns green."
+        },
+        { "type": "tuner", "prompt": "Open the tuner and tune all six strings. Each one gets a green tick when it's in tune." }
+      ]
+    },
+    {
+      "id": "w1-string-roll-call",
+      "title": "String Roll Call",
+      "objective": "Play every open string when the app asks for it.",
+      "minutes": 4,
+      "xp": 20,
+      "steps": [
+        {
+          "type": "info",
+          "title": "Roll call!",
+          "body": ["You'll play each open string from thickest to thinnest and back again.", "The glowing string shows which one is next. Take your time, the riff waits for you."]
+        },
+        { "type": "exercise", "prompt": "Play String Roll Call and get 2 stars.", "riffId": "string-roll-call", "mode": "wait", "stars": 2 }
+      ]
+    },
+    {
+      "id": "w1-reading-tab",
+      "title": "Reading tab",
+      "objective": "Read guitar tab: lines are strings, numbers are frets.",
+      "minutes": 5,
+      "xp": 25,
+      "steps": [
+        {
+          "type": "info",
+          "title": "Tab in one minute",
+          "body": [
+            "Tab has six lines, one for each string. The top line is the thinnest string.",
+            "A number on a line tells you which fret to press. A 0 means play the string open.",
+            "Read it from left to right, like a book."
+          ],
+          "visual": { "kind": "tab", "notes": [{ "string": 5, "fret": 0 }, { "string": 5, "fret": 0 }, { "string": 5, "fret": 3 }, { "string": 5, "fret": 0 }] }
+        },
+        {
+          "type": "choice",
+          "question": "Which note does this tab show?",
+          "options": ["A string, fret 3", "Low E string, fret 3", "A string, fret 5"],
+          "answer": 0,
+          "explain": "The number sits on the second line from the bottom, the A string, and it says 3.",
+          "visual": { "kind": "tab", "notes": [{ "string": 5, "fret": 3 }] }
+        },
+        {
+          "type": "choice",
+          "question": "What does a 0 mean in tab?",
+          "options": ["Play the string open, no fingers", "Don't play anything", "Press fret 10"],
+          "answer": 0,
+          "explain": "0 means open: pick the string without pressing any fret."
+        },
+        { "type": "exercise", "prompt": "Read the tab and play the first part of Robot Stomp. Get 2 stars.", "riffId": "robot-stomp", "section": "stomp", "mode": "wait", "stars": 2 }
+      ]
+    },
+    {
+      "id": "w1-first-riff",
+      "title": "Your first riff",
+      "objective": "Play a whole one-string riff cleanly.",
+      "minutes": 6,
+      "xp": 30,
+      "steps": [
+        {
+          "type": "info",
+          "title": "Slow is smooth, smooth is fast",
+          "body": [
+            "Press Listen first to hear how it should sound.",
+            "Play it slowly in Wait for Me. Speed comes later; clean notes come first.",
+            "Use one finger per fret: finger 1 for fret 2, finger 2 for fret 3, finger 4 for fret 5."
+          ]
+        },
+        { "type": "exercise", "prompt": "Play all of Robot Stomp and get 3 stars.", "riffId": "robot-stomp", "mode": "wait", "stars": 3 }
+      ]
+    },
+    {
+      "id": "w1-keep-the-beat",
+      "title": "Keep the beat",
+      "objective": "Play a riff in time with a click.",
+      "minutes": 6,
+      "xp": 35,
+      "steps": [
+        {
+          "type": "info",
+          "title": "Counting in fours",
+          "body": [
+            "Most songs count 1, 2, 3, 4, 1, 2, 3, 4. Each number is one beat.",
+            "In Play Along the riff keeps moving. You'll hear four clicks to count you in, then play each note as it reaches the line.",
+            "Missed one? Keep going. Real musicians never stop the song."
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "You miss a note in Play Along. What should you do?",
+          "options": ["Keep going and catch the next one", "Stop and start again", "Play faster to catch up"],
+          "answer": 0,
+          "explain": "Keeping the beat matters more than any single note."
+        },
+        { "type": "exercise", "prompt": "Play Robot Stomp in Play Along at 70 BPM and get at least 1 star.", "riffId": "robot-stomp", "mode": "playalong", "stars": 1, "bpm": 70 }
+      ]
+    },
+    {
+      "id": "w1-boss-neon-run",
+      "title": "Boss: Neon Run",
+      "objective": "Show off everything from World 1 to unlock World 2.",
+      "minutes": 8,
+      "xp": 60,
+      "boss": true,
+      "steps": [
+        {
+          "type": "info",
+          "title": "Boss battle",
+          "body": [
+            "Neon Run is fast, on the thickest string, and jumps between frets 2, 3, 5, 7 and 8.",
+            "Use Practice mode on each section first, then go for the win.",
+            "Beat it with 2 stars to complete World 1."
+          ]
+        },
+        { "type": "exercise", "prompt": "Beat the boss: Neon Run with 2 stars.", "riffId": "neon-run", "mode": "wait", "stars": 2 }
+      ]
+    }
+  ]
+}

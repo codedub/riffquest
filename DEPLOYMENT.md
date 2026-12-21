@@ -10,7 +10,8 @@ Internet ──443──► caddy (craic-factory stack, owns ports 80/443, issue
                     └── riffquest.craicfactory.com ──► riffquest:3000  (shared "edge" network)
 
 /opt/craic-factory   existing stack; caddy-sites/riffquest.caddy added on the server
-/opt/riffquest       this repo; one container, no published ports, no database in Phase 1
+/opt/riffquest       this repo: riffquest (app), riffquest-db (PostgreSQL), riffquest-backup (nightly dump)
+                     no published ports; the database is only on RiffQuest's private network
 ```
 
 RiffQuest publishes no ports. Craic Factory's Caddy reaches it by container name over a named Docker network, `edge`. Craic Factory needs a one-off change to support this (branch `caddy-extra-sites` in `codedub/craic-factory`):
@@ -70,6 +71,23 @@ Phase 1 has no login, so the family password protects the whole site until Phase
 - `https://studio.craicfactory.com` still works
 - On the iPad: Tuner → Turn on the microphone → the permission prompt appears
 
+## Upgrading to version 0.2 (server saving), once
+
+Version 0.2 adds a PostgreSQL database for saved progress. On the server:
+
+```bash
+cd /opt/riffquest
+git pull
+cp .env.example .env && chmod 600 .env
+sed -i "s/^POSTGRES_PASSWORD=.*/POSTGRES_PASSWORD=$(openssl rand -hex 24)/" .env
+sh scripts/deploy.sh
+docker compose ps        # riffquest (healthy), riffquest-db (healthy), riffquest-backup (running)
+```
+
+`/api/health` now also reports `"database":"ok"`. Tables are created automatically on first start. Keep a copy of `.env` somewhere safe: the backups need the same password to restore into a new server.
+
+Progress already on the iPad uploads automatically the next time RiffQuest is opened there. The cloud icon at the top of the dashboard turns green ("Saved to server").
+
 ## Updating
 
 Push to `main` on GitHub, then on the server:
@@ -90,8 +108,21 @@ The script pulls, rebuilds, restarts and checks health. If the health check fail
 
 ## Resources
 
-The container is capped at 384 MB RAM and half a CPU, and in practice uses about 60–100 MB. All audio processing runs on the player's device, so RiffQuest adds almost no load alongside the Craic Factory worker.
+The app container is capped at 384 MB RAM and half a CPU (typically 60–100 MB); the database at 256 MB. All audio processing runs on the player's device, so RiffQuest adds almost no load alongside the Craic Factory worker.
 
-## Backups
+## Backups and restore
 
-Phase 1 stores nothing on the server. Progress lives in the browser on each device, and clearing Safari website data on the iPad clears it. Phase 2 adds a dedicated `riffquest-db` PostgreSQL container on RiffQuest's own network, plus a nightly `pg_dump` service matching Craic Factory's `backup` service. Backups go to `/opt/riffquest/backups` and should be copied off the server on the same schedule as the studio backups.
+`riffquest-backup` writes `backups/riffquest-YYYYMMDD-HHMM.dump` every 24 hours and keeps 14 days. Copy `/opt/riffquest/backups` off the server on the same schedule as the studio backups.
+
+Manual backup: `docker compose exec riffquest-db pg_dump -U riffquest -Fc riffquest > backups/manual.dump`
+
+Restore:
+
+```bash
+cd /opt/riffquest
+docker compose stop riffquest
+docker compose exec -T riffquest-db pg_restore -U riffquest -d riffquest --clean < backups/riffquest-YYYYMMDD-HHMM.dump
+docker compose start riffquest
+```
+
+Every device also keeps its own copy of the player's progress, and re-uploads it if the server copy is missing or older, so a restore never loses practice done on the iPad since the backup.

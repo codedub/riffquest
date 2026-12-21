@@ -4,10 +4,13 @@ import { MotionConfig } from "framer-motion";
 import type { ReactNode } from "react";
 import { getAudioEngine } from "@/lib/audio/engine";
 import { useSettings } from "@/lib/store/local";
+import { startSync } from "@/lib/sync/client";
 
 /** Keeps the audio engine and <html> attributes in step with saved settings. */
 export function AppEffects({ children }: { children: ReactNode }) {
   const s = useSettings();
+
+  useEffect(() => startSync(), []);
 
   useEffect(() => {
     const e = getAudioEngine();

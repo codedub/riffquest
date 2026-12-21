@@ -94,28 +94,15 @@ test.describe("Key journeys (simulated microphone)", () => {
   });
 });
 
-test.describe("Christmas morning", () => {
-  test("Dad wraps the gift; Eoin opens it and sets up", async ({ page }) => {
-    // Dad Mode: set a PIN, write the message and wrap it up
-    await page.goto("/dad");
-    await page.getByLabel("PIN", { exact: true }).fill("2512");
-    await page.getByLabel("Repeat PIN").fill("2512");
-    await page.getByRole("button", { name: "Set PIN" }).click();
-    await page.getByTestId("child-name").fill("Eoin");
-    await page.getByTestId("welcome-message").fill("Happy Christmas Eoin! Love, Dad");
-    await page.getByRole("button", { name: "Save message" }).click();
-    await page.getByTestId("wrap-gift").click();
-
-    // Home redirects to the gift
-    await expect(page.getByTestId("gift")).toBeVisible();
-    await expect(page.getByText("Eoin, this is for you")).toBeVisible();
-    await page.getByRole("button", { name: "Open your present" }).click({ force: true }); // it bobs continuously
-    await expect(page.getByTestId("gift-message")).toHaveText("Happy Christmas Eoin! Love, Dad");
-    await page.getByRole("button", { name: "Let’s rock" }).click();
-
-    // Onboarding
+test.describe("First launch, lessons and server saving", () => {
+  test("set up, finish a lesson, save to the server and restore on a new device", async ({ page, browser }) => {
+    await page.goto("/");
+    // Fresh device: setup (the server may already hold players from other tests)
+    const picker = page.getByTestId("player-picker");
+    await expect(picker.or(page.getByTestId("onboarding"))).toBeVisible();
+    if (await picker.isVisible()) await page.getByRole("button", { name: "New player" }).click();
     await expect(page.getByTestId("onboarding")).toBeVisible();
-    await expect(page.getByLabel("Your name")).toHaveValue("Eoin");
+    await page.getByLabel("Your name").fill("Eoin");
     for (let i = 0; i < 4; i++) await page.getByTestId("next").click();
     await page.getByRole("button", { name: "Seven Nation Army on one string" }).click();
     await page.getByTestId("next").click();
@@ -123,24 +110,72 @@ test.describe("Christmas morning", () => {
     await page.getByRole("button", { name: "Game music" }).click();
     await page.getByRole("button", { name: "Skip for now" }).click();
 
-    // Dashboard, tailored: warm-up skipped, game music lifted
     await expect(page.getByTestId("greeting")).toHaveText("Hey Eoin");
-    await expect(page.getByTestId("next-up")).toContainText("Coin Collector");
+    await expect(page.getByTestId("next-up")).toContainText("Meet your guitar");
+    await expect(page.getByTestId("sync-status")).toHaveAttribute("title", "Saved to server", { timeout: 15_000 });
 
-    // The gift only shows once
-    await page.reload();
-    await expect(page.getByTestId("greeting")).toBeVisible();
+    // Lesson 1: two info steps and two questions
+    await page.getByRole("link", { name: /start playing/i }).click();
+    await page.getByTestId("lesson-next").click();
+    await page.getByTestId("lesson-next").click();
+    await page.getByRole("button", { name: "On the headstock" }).click();
+    await expect(page.getByText("Not quite")).toBeVisible();
+    await expect(page.getByTestId("lesson-next")).toBeDisabled();
+    await page.getByRole("button", { name: "Over the sound hole" }).click();
+    await page.getByTestId("lesson-next").click();
+    await page.getByRole("button", { name: "Make each string higher or lower" }).click();
+    await page.getByTestId("finish-lesson").click();
+    await expect(page.getByTestId("lesson-complete")).toContainText("+20 XP");
+    await expect(page.getByTestId("lesson-complete")).toContainText("First Lesson");
 
-    // Dad's challenge appears on the dashboard; the PIN is required again
+    // Map shows progress; skip-ahead opened the rest of World 1
+    await page.getByTestId("lesson-complete").getByRole("link", { name: "World map" }).click();
+    await expect(page.getByTestId("world-progress")).toHaveText("1 of 11 complete");
+    await expect(page.getByTestId("lesson-w1-string-names")).toBeVisible();
+
+    // Tap step works on the fretboard
+    await page.getByTestId("lesson-w1-string-names").click();
+    await page.getByTestId("lesson-next").click();
+    await expect(page.getByText("Tap the A string")).toBeVisible();
+
+    // Wait for the save, then open the app on a second device
+    await page.goto("/");
+    await expect(page.getByTestId("sync-status")).toHaveAttribute("title", "Saved to server", { timeout: 15_000 });
+    const other = await browser.newContext();
+    const tablet = await other.newPage();
+    await tablet.goto("/");
+    await expect(tablet.getByTestId("player-picker")).toBeVisible();
+    await tablet.getByRole("button", { name: /Eoin/ }).first().click();
+    await expect(tablet.getByTestId("greeting")).toHaveText("Hey Eoin");
+    await tablet.goto("/learn");
+    await expect(tablet.getByTestId("world-progress")).toHaveText("1 of 11 complete");
+    await other.close();
+  });
+
+  test("Dad Mode: PIN, challenge and switch player", async ({ page }) => {
+    await page.addInitScript(() => {
+      if (!localStorage.getItem("riffquest.profile.v1"))
+        localStorage.setItem("riffquest.profile.v1", JSON.stringify({ onboarded: true, nickname: "DadTest", avatar: "flame", guitarType: "acoustic", finish: "sunburst", genres: [], dailyGoalMin: 10, canAlready: [], createdAt: "" }));
+    });
     await page.goto("/dad");
+    await page.getByLabel("PIN", { exact: true }).fill("2512");
+    await page.getByLabel("Repeat PIN").fill("2512");
+    await page.getByRole("button", { name: "Set PIN" }).click();
+    await page.getByPlaceholder(/Real-world reward/).fill("Pizza Friday");
+    await page.getByRole("button", { name: "Set challenge" }).click();
+    await page.goto("/");
+    await expect(page.getByTestId("dad-challenge")).toContainText("Pizza Friday");
+
+    await page.goto("/dad");
+    await page.getByRole("button", { name: "Lock" }).click();
     await page.getByLabel("PIN", { exact: true }).fill("0000");
     await page.getByRole("button", { name: "Unlock" }).click();
     await expect(page.getByText("That PIN is not right.")).toBeVisible();
     await page.getByLabel("PIN", { exact: true }).fill("2512");
     await page.getByRole("button", { name: "Unlock" }).click();
-    await page.getByPlaceholder(/Real-world reward/).fill("Pizza Friday");
-    await page.getByRole("button", { name: "Set challenge" }).click();
-    await page.goto("/");
-    await expect(page.getByTestId("dad-challenge")).toContainText("Pizza Friday");
+    await expect(page.getByTestId("sync-status")).toHaveAttribute("title", "Saved to server", { timeout: 15_000 });
+    await page.getByTestId("switch-player").click();
+    await expect(page.getByTestId("player-picker")).toBeVisible();
+    await expect(page.getByRole("button", { name: /DadTest/ })).toBeVisible();
   });
 });

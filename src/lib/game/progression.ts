@@ -157,6 +157,8 @@ export interface AchievementDef {
 export const ACHIEVEMENTS: AchievementDef[] = [
   { key: "first-note", name: "First Note", description: "Play your first note into the microphone.", icon: "note" },
   { key: "tuned-up", name: "Tuned Up", description: "Tune all six strings with the tuner.", icon: "tuner" },
+  { key: "first-lesson", name: "First Lesson", description: "Complete your first lesson.", icon: "note" },
+  { key: "world-1", name: "Bedroom Boss", description: "Beat the World 1 boss.", icon: "crown" },
   { key: "first-riff", name: "First Riff", description: "Finish your first riff.", icon: "riff" },
   { key: "perfect", name: "Perfect Performance", description: "Finish a riff with 100% accuracy.", icon: "star" },
   { key: "three-stars-5", name: "Star Collector", description: "Get 3 stars on five different riffs.", icon: "star" },
@@ -182,6 +184,7 @@ export interface AchievementContext {
   tunedAll: boolean;
   dadChallengesDone: number;
   gameRiffIds: string[];
+  lessons?: Record<string, unknown>;
   today?: string;
 }
 
@@ -193,6 +196,8 @@ export function earnedAchievements(ctx: AchievementContext): string[] {
   const has = (k: string, cond: boolean) => cond && out.push(k);
   has("first-note", ctx.notesPlayed >= 1);
   has("tuned-up", ctx.tunedAll);
+  has("first-lesson", Object.keys(ctx.lessons ?? {}).length >= 1);
+  has("world-1", Boolean(ctx.lessons?.["w1-boss-neon-run"]));
   has("first-riff", ctx.runs.some((r) => r.stars >= 1));
   has("perfect", ctx.runs.some((r) => r.accuracy >= 0.999));
   has("three-stars-5", Object.values(ctx.bestStars).filter((s) => s >= 3).length >= 5);

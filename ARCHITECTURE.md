@@ -30,7 +30,7 @@ RiffQuest is a self-hosted Next.js application. All audio work happens in the br
 | Tone.js | Not used | Native Web Audio plus a 40-line look-ahead scheduler covers metronome, count-in and note playback. Saves ~150 KB. Revisit for the Jam Room drum machine in Phase 4. |
 | Pitch library | Own McLeod Pitch Method implementation (FFT-based NSDF) | Small, dependency-free, testable in Node, and tuned for the guitar range. |
 | Canvas / PixiJS | SVG for Phase 1 views; PixiJS considered for Phase 4 arcade | SVG is crisp, accessible and fast enough for riff-length note counts. |
-| PostgreSQL + Prisma | Phase 2 | Phase 1 has no server-side data. |
+| PostgreSQL + Prisma | PostgreSQL 16 + Drizzle ORM | Same choice as Craic Factory on the same VPS, lighter than Prisma, SQL migrations committed in `drizzle/`. Tests and local dev use PGlite (embedded PostgreSQL) through the same code. |
 | Docker, Compose, Caddy, HTTPS | Provided | Single container in Phase 1 behind the existing Craic Factory Caddy on the craicfactory.com VPS (DEPLOYMENT.md). |
 | PWA | Manifest and icons in Phase 1; service worker and offline sync in Phase 2 | A service worker is only worth adding once there is content and progress to cache and sync. |
 
@@ -73,7 +73,16 @@ Fonts are self-hosted from npm (`@fontsource-variable/saira`, `@fontsource-varia
 
 **Logo:** a plectrum outline (purple→green gradient) carrying a climbing riff line that ends in an orange quest marker. Wordmark in condensed italic Saira. Source in `src/components/Logo.tsx` and `public/icons/icon.svg`.
 
-## 5. Data model (Phase 2 draft)
+## 5. Server saving (version 0.2)
+
+- **Offline-first:** the device holds the working copy (localStorage) so practice never waits on the network. Every change is pushed about two seconds later.
+- **Table:** `players(id, name, avatar, state jsonb, version, created_at, updated_at)`. `state` is the same JSON as the device (profile, settings, progress, Dad Mode).
+- **API:** `GET/POST /api/players`, `GET/PUT/DELETE /api/players/:id`. `PUT` carries `baseVersion`; a stale write gets `409` with the server copy, which the device merges and resends.
+- **Merge rules (`lib/sync/merge.ts`):** progress is merged field by field (max XP, union of runs and achievements, per-day max practice, best-of per riff and lesson), so nothing earned on any device is lost. Profile, settings and Dad Mode take the most recent edit. Microphone calibration stays per device.
+- **Players:** "Who's playing?" on a new device; "Switch player" in Dad Mode saves and clears the device. Supports his brother later.
+- **Protection:** the whole site sits behind the family password at Caddy. The API also requires an app header, rejects cross-origin writes, validates and size-limits state (512 KB), and rate-limits by IP. The database is only on RiffQuest's private Docker network.
+
+## 6. Data model (later phases, draft)
 
 ```
 Family        id, name, created_at
@@ -90,15 +99,15 @@ Message       id, from_parent, to_user, text, read_at   (in-app only)
 
 Device-local stores (`riffquest.settings.v1`, `riffquest.progress.v1`) become the offline cache and sync queue.
 
-## 6. Security and privacy
+## 7. Security and privacy
 
-- No public registration. Phase 2: parent account created by CLI seed; child profiles created by the parent; child sign-in by picture + PIN on trusted devices; parent area behind password (argon2id) and short session.
+- No public registration. Current: family password at the proxy, Dad Mode behind a PIN. Later: per-user accounts with a parent password (argon2id) and child picture + PIN sign-in.
 - Sessions: HTTP-only, Secure, SameSite=Lax cookies; CSRF protection on mutations; rate limiting on sign-in.
 - Headers (live now): strict CSP (`default-src 'self'`), `Permissions-Policy: microphone=(self)`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, `nosniff`, COOP.
 - `robots: noindex`. No analytics, adverts, third-party scripts or fonts.
 - Microphone audio is processed in memory only and discarded every 10 ms.
-- Phase 1 has no login, so DEPLOYMENT.md puts proxy basic auth in front until Phase 2.
 
-## 7. Optional AI coach (Phase 5)
+
+## 8. Optional AI coach (Phase 5)
 
 Disabled by default. Designed as a server-side adapter (`/api/coach`) that receives only aggregated practice statistics (no names, no audio), with parent opt-in, a parent-visible transcript and a restricted system prompt. The core app never depends on it.

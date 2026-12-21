@@ -4,7 +4,7 @@ A gamified guitar learning web app that listens to a real acoustic guitar throug
 
 Built as a private family project. No adverts, no tracking, no purchases, no public profiles. Microphone audio is analysed on the device and never recorded, stored or uploaded.
 
-## Current status: Phase 1 complete, Christmas build (Phase 2) in progress
+## Current status: version 0.2 (Phase 2 in progress)
 
 | Area | Status |
 |---|---|
@@ -20,10 +20,12 @@ Built as a private family project. No adverts, no tracking, no purchases, no pub
 | Eight playable riffs: five original, three public domain (incl. a game music pack: Korobeiniki, Mountain King, Coin Collector, Castle Escape) | Done |
 | No-microphone fallback ("I played it") | Done |
 | Docker image, Compose file, Caddy site block, deploy script, health check | Written; image not built in the dev sandbox (see Testing) |
-| Christmas gift reveal with Dad's message, onboarding (name, badge, guitar, hand, skills, goal, genres) | Done |
+| Onboarding (name, badge, guitar, hand, what he can already play, goal, genres) and "Who's playing?" player picker | Done |
+| World 1 "The Bedroom Guitarist": 10 guided lessons and a boss on a world map (explain, quiz, tap-the-fretboard, play-a-note with the mic, tuner, scored exercise) | Done |
+| Server saving: PostgreSQL, players API, offline-first sync with merge, multiple players, nightly backups | Done |
 | Levels and career titles, XP, streaks, daily goal, daily challenge, 16 achievements, trophy cabinet, guitar finishes and badges | Done |
-| Dad Mode (PIN): welcome message, "Wrap it up", Dad's challenge with real-world reward, home-screen note, progress, export | Done (device-local) |
-| Server accounts and sync, World 1 lessons, arcade, riff editor | Next (see ROADMAP.md) |
+| Dad Mode (PIN): Dad's challenge with real-world reward, home-screen note, progress, unlock lessons, switch player, export | Done |
+| Riff Runner arcade, custom riff editor, World 2 | Next (see ROADMAP.md) |
 
 ## Quick start
 
@@ -58,14 +60,15 @@ Open that address on the iPad, accept the certificate warning, then allow the mi
 
 **Simulated tests (automated, all passing)**
 
-- 93 unit tests: note and frequency maths, string and fret mapping, pitch detection on generated sine, harmonic, noisy, missing-fundamental and Karplus-Strong plucked-string signals at 44.1 and 48 kHz, onset and anti-repeat logic, scoring, XP, tempo advice, lesson schema, timeline, tuner guidance, latency calibration and the scheduler.
-- 9 browser tests in headless Chrome, including the full Christmas-morning journey (Dad wraps the gift, the gift opens, onboarding, tailored dashboard, Dad's challenge). Chrome's fake microphone plays a generated WAV of synthesised guitar plucks, so the full chain (getUserMedia → Web Audio → detector → scoring → UI) runs in a real browser. One test completes a whole riff in Wait for Me from the "microphone" alone.
+- 104 unit tests: note and frequency maths, string and fret mapping, pitch detection on generated sine, harmonic, noisy, missing-fundamental and Karplus-Strong plucked-string signals at 44.1 and 48 kHz, onset and anti-repeat logic, scoring, XP, tempo advice, lesson schema, timeline, tuner guidance, latency calibration, the scheduler, progression, lesson content, state merging and player storage (on embedded PostgreSQL).
+- 10 browser tests in headless Chrome against a server with an embedded database, including: first setup, finishing a lesson, saving to the server and restoring the player on a second device; Dad Mode PIN, challenge and switching player. Chrome's fake microphone plays a generated WAV of synthesised guitar plucks, so the full chain (getUserMedia → Web Audio → detector → scoring → UI) runs in a real browser. One test completes a whole riff in Wait for Me from the "microphone" alone.
 
 **Not yet tested**
 
 - A physical guitar through a real microphone. Synthesised plucks are cleaner than a real acoustic in a real room, so real-world accuracy is unknown until you run the procedure in [docs/REAL_GUITAR_TEST.md](docs/REAL_GUITAR_TEST.md).
 - iPad and iPhone Safari on real hardware.
-- The Docker image build (the sandbox could not reach Docker Hub). The standalone Node server that the image runs was built and checked.
+- The Docker image build (the sandbox could not reach Docker Hub). The standalone Node server that the image runs was built and checked against an embedded database.
+- The production PostgreSQL driver path (`postgres://`). Tests used the same schema and queries on embedded PostgreSQL (PGlite); the first real run is the VPS deployment.
 
 ## Project structure
 
@@ -78,7 +81,11 @@ src/
   lib/music/           notes.ts, guitar.ts (tunings, fret maths), tuner.ts, describe.ts
   lib/lesson/          schema.ts (zod), timeline.ts
   lib/game/            scoring.ts (Wait / Play Along sessions), playhead.ts
-  lib/store/           local.ts (device storage for settings and progress)
+  lib/store/           local.ts (device copy of settings and progress)
+  lib/sync/            client.ts (offline-first sync), merge.ts (lossless merge)
+  content/lessons/     World JSON (lesson schema v1)
+  server/              db.ts (Postgres or PGlite + migrations), players.ts, guard.ts
+drizzle/               SQL migrations
 tests/unit/            Vitest
 tests/e2e/             Playwright + generated audio fixtures
 scripts/               gen-fake-audio.mts (synthesised test audio), deploy.sh (server update)

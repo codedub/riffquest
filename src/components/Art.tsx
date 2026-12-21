@@ -43,11 +43,11 @@ export function Avatar({ id, size = 56, locked = false }: { id: string; size?: n
   );
 }
 
-export function GuitarArt({ type, finish, width = 120, className = "" }: { type: "acoustic" | "electric"; finish: string; width?: number; className?: string }) {
+export function GuitarArt({ type, finish, width = 120, className = "", x, y }: { type: "acoustic" | "electric"; finish: string; width?: number; className?: string; x?: number; y?: number }) {
   const f = FINISHES.find((x) => x.id === finish) ?? FINISHES[0];
   const gid = `g-${type}-${f.id}`;
   return (
-    <svg width={width} height={width * 1.75} viewBox="0 0 120 210" className={className} aria-hidden="true">
+    <svg x={x} y={y} width={width} height={width * 1.75} viewBox="0 0 120 210" className={className} aria-hidden="true">
       <defs>
         <radialGradient id={gid} cx="50%" cy="62%" r="60%">
           <stop offset="0" stopColor={f.body[0]} />

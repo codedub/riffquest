@@ -1,14 +1,14 @@
 "use client";
 /**
- * First launch: the Christmas gift reveal (if Dad switched it on) followed by
- * onboarding. Everything is saved on this device.
+ * First launch on a device: pick an existing player saved on the server
+ * ("Who's playing?") or set up a new one.
  */
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { getAudioEngine } from "@/lib/audio/engine";
-import { AVATARS, FINISHES } from "@/lib/game/progression";
-import { dadStore, profileStore, settingsStore, useDad, useHydrated, useProfile, useSettings } from "@/lib/store/local";
+import { AVATARS, FINISHES, levelInfo } from "@/lib/game/progression";
+import { profileStore, settingsStore, useHydrated, useProfile, useSettings } from "@/lib/store/local";
+import { adoptPlayer, fetchPlayers, syncNow, type PlayerSummary } from "@/lib/sync/client";
 import { Avatar, GuitarArt } from "./Art";
 import { LogoMark } from "./Logo";
 import { Button } from "./ui";
@@ -24,38 +24,31 @@ const GOALS = [5, 10, 15, 20, 30];
 
 export function Welcome() {
   const hydrated = useHydrated();
-  const dad = useDad();
   const profile = useProfile();
-  const [stage, setStage] = useState<"gift" | "onboard" | null>(null);
+  const router = useRouter();
+  const [players, setPlayers] = useState<PlayerSummary[] | null | undefined>(undefined);
+  const [stage, setStage] = useState<"pick" | "onboard" | null>(null);
 
   useEffect(() => {
-    if (!hydrated || stage) return;
-    const preview = new URLSearchParams(window.location.search).get("preview") === "1";
-    setStage(dad.welcomePending || preview ? "gift" : "onboard");
-  }, [hydrated, dad.welcomePending, stage]);
+    if (!hydrated) return;
+    if (profile.onboarded) {
+      router.replace("/");
+      return;
+    }
+    fetchPlayers().then((list) => {
+      setPlayers(list);
+      setStage(list && list.length > 0 ? "pick" : "onboard");
+    });
+  }, [hydrated, profile.onboarded, router]);
 
   if (!stage) return null;
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col px-5 pb-10 pt-6">
       <AnimatePresence mode="wait">
-        {stage === "gift" ? (
-          <GiftReveal
-            key="gift"
-            title={dad.welcomeTitle || "Happy Christmas!"}
-            name={dad.childName || profile.nickname}
-            message={dad.welcomeMessage}
-            onDone={() => {
-              const preview = new URLSearchParams(window.location.search).get("preview") === "1";
-              if (preview) {
-                window.location.href = "/dad";
-                return;
-              }
-              dadStore.set({ welcomePending: false });
-              setStage("onboard");
-            }}
-          />
+        {stage === "pick" && players ? (
+          <PlayerPicker key="pick" players={players} onNew={() => setStage("onboard")} />
         ) : (
-          <Onboarding key="onboard" defaultName={dad.childName} />
+          <Onboarding key="onboard" />
         )}
       </AnimatePresence>
     </div>
@@ -64,115 +57,72 @@ export function Welcome() {
 
 /* ------------------------------------------------------------------ */
 
-function GiftReveal({ title, name, message, onDone }: { title: string; name: string; message: string; onDone: () => void }) {
-  const [open, setOpen] = useState(false);
-  const openGift = async () => {
-    setOpen(true);
-    try {
-      const e = getAudioEngine();
-      await e.ensureContext();
-      e.playSfx("complete");
-    } catch {
-      /* sound is a bonus */
+function PlayerPicker({ players, onNew }: { players: PlayerSummary[]; onNew: () => void }) {
+  const router = useRouter();
+  const [busy, setBusy] = useState("");
+  const [error, setError] = useState("");
+  const pick = async (id: string) => {
+    setBusy(id);
+    const ok = await adoptPlayer(id);
+    if (ok) router.replace("/");
+    else {
+      setBusy("");
+      setError("Couldn’t load that player. Check the internet connection and try again.");
     }
   };
   return (
-    <motion.section className="flex flex-1 flex-col items-center justify-center text-center" exit={{ opacity: 0, y: -20 }} data-testid="gift">
-      {!open ? (
-        <>
-          <motion.button
-            type="button"
-            onClick={openGift}
-            className="focus-ring rounded-3xl p-4"
-            aria-label="Open your present"
-            animate={{ y: [0, -10, 0], rotate: [0, -2, 2, 0] }}
-            transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-          >
-            <GiftBox />
-          </motion.button>
-          <p className="display mt-6 text-5xl text-bone">{name ? `${name}, this is for you` : "This is for you"}</p>
-          <p className="mt-3 text-lg text-steel">Tap the present to open it.</p>
-        </>
-      ) : (
-        <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: "spring", stiffness: 180, damping: 18 }} className="w-full">
-          <Sparks />
-          <div className="mx-auto mb-6 flex justify-center">
-            <LogoMark size={72} />
-          </div>
-          <h1 className="display text-6xl text-bone sm:text-7xl">{title}</h1>
-          {message && (
-            <motion.div
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.5 }}
-              className="mx-auto mt-6 max-w-xl rounded-2xl border border-white/10 bg-amp-800/90 p-6 text-left shadow-glow"
+    <motion.section className="flex flex-1 flex-col justify-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} data-testid="player-picker">
+      <div className="mb-8 flex justify-center">
+        <LogoMark size={64} />
+      </div>
+      <h1 className="display text-center text-6xl text-bone">Who’s playing?</h1>
+      <ul className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3">
+        {players.map((p) => (
+          <li key={p.id}>
+            <button
+              type="button"
+              onClick={() => pick(p.id)}
+              disabled={Boolean(busy)}
+              className="focus-ring flex w-full flex-col items-center gap-3 rounded-2xl border border-white/10 bg-amp-800/80 p-5 hover:border-volt"
             >
-              <p className="whitespace-pre-line text-lg leading-relaxed text-bone" data-testid="gift-message">
-                {message}
-              </p>
-            </motion.div>
-          )}
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.1 }} className="mt-8">
-            <Button variant="go" size="xl" onClick={onDone}>
-              Let’s rock
-            </Button>
-          </motion.div>
-        </motion.div>
-      )}
+              <Avatar id={p.avatar} size={80} />
+              <span className="display-wide text-2xl text-bone">{p.name}</span>
+              <span className="text-sm text-steel">{busy === p.id ? "Loading…" : `Level ${levelInfo(p.xp).level}`}</span>
+            </button>
+          </li>
+        ))}
+        <li>
+          <button
+            type="button"
+            onClick={onNew}
+            disabled={Boolean(busy)}
+            className="focus-ring flex h-full w-full flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-white/20 p-5 text-steel hover:border-neon hover:text-bone"
+          >
+            <span className="grid h-20 w-20 place-items-center rounded-full bg-stage-900 text-4xl">+</span>
+            <span className="display-wide text-2xl">New player</span>
+          </button>
+        </li>
+      </ul>
+      {error && <p className="mt-6 text-center text-blaze-light" role="alert">{error}</p>}
     </motion.section>
-  );
-}
-
-function GiftBox() {
-  return (
-    <svg width="200" height="200" viewBox="0 0 200 200" aria-hidden="true">
-      <defs>
-        <linearGradient id="gb" x1="0" x2="1" y1="0" y2="1">
-          <stop offset="0" stopColor="#B88BFF" />
-          <stop offset="1" stopColor="#6B2FE0" />
-        </linearGradient>
-      </defs>
-      <ellipse cx="100" cy="186" rx="70" ry="8" fill="#000" opacity="0.35" />
-      <rect x="36" y="86" width="128" height="96" rx="10" fill="url(#gb)" />
-      <rect x="26" y="66" width="148" height="30" rx="8" fill="#C3A0FF" />
-      <rect x="90" y="66" width="20" height="116" fill="#3DFF9A" />
-      <path d="M100 66c-14-24-44-30-44-12 0 14 30 12 44 12zM100 66c14-24 44-30 44-12 0 14-30 12-44 12z" fill="none" stroke="#3DFF9A" strokeWidth="9" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-function Sparks() {
-  const colours = ["#9D5CFF", "#3DFF9A", "#FF8A2A", "#4FC8FF", "#FF5CC8"];
-  return (
-    <div className="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
-      {Array.from({ length: 36 }, (_, i) => (
-        <motion.span
-          key={i}
-          className="absolute block h-2.5 w-2.5 rounded-sm"
-          style={{ left: `${(i * 37) % 100}%`, top: "-4%", background: colours[i % colours.length] }}
-          initial={{ y: 0, rotate: 0, opacity: 1 }}
-          animate={{ y: "110vh", rotate: 360 + i * 20, opacity: [1, 1, 0] }}
-          transition={{ duration: 2.4 + (i % 5) * 0.4, delay: (i % 9) * 0.12, ease: "easeIn" }}
-        />
-      ))}
-    </div>
   );
 }
 
 /* ------------------------------------------------------------------ */
 
-function Onboarding({ defaultName }: { defaultName: string }) {
+function Onboarding() {
   const router = useRouter();
   const profile = useProfile();
   const settings = useSettings();
   const [step, setStep] = useState(0);
-  const [name, setName] = useState(profile.nickname || defaultName);
+  const [name, setName] = useState(profile.nickname);
   const STEPS = 7;
 
   const next = () => setStep((s) => Math.min(STEPS - 1, s + 1));
   const back = () => setStep((s) => Math.max(0, s - 1));
   const finish = (to: string) => {
     profileStore.set({ onboarded: true, nickname: name.trim() || "Rockstar", createdAt: profile.createdAt || new Date().toISOString() });
+    syncNow();
     router.push(to);
   };
   const toggle = (list: string[], v: string) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);

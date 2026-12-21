@@ -80,6 +80,8 @@ export interface Progress {
   dailyDone: Record<string, boolean>;
   dadChallengesDone: number;
   bestStreak: number;
+  /** Lesson id → result. */
+  lessons: Record<string, { stars: number; completedAt: string }>;
 }
 
 export const DEFAULT_PROGRESS: Progress = {
@@ -93,6 +95,7 @@ export const DEFAULT_PROGRESS: Progress = {
   dailyDone: {},
   dadChallengesDone: 0,
   bestStreak: 0,
+  lessons: {},
 };
 
 export interface Profile {
@@ -128,25 +131,19 @@ export interface DadChallenge extends Challenge {
 
 export interface DadSettings {
   pinHash: string;
-  childName: string;
-  welcomeTitle: string;
-  welcomeMessage: string;
-  /** Show the gift reveal on the next launch. */
-  welcomePending: boolean;
   note: string;
   noteAt: string;
   challenge: DadChallenge | null;
+  /** Lets the player open every lesson without finishing the previous one. */
+  lessonsUnlocked: boolean;
 }
 
 export const DEFAULT_DAD: DadSettings = {
   pinHash: "",
-  childName: "",
-  welcomeTitle: "Happy Christmas!",
-  welcomeMessage: "",
-  welcomePending: false,
   note: "",
   noteAt: "",
   challenge: null,
+  lessonsUnlocked: false,
 };
 
 function createStore<T extends object>(key: string, defaults: T) {
@@ -219,6 +216,7 @@ export function useHydrated(): boolean {
 
 export interface RunOutcome {
   xpGained: number;
+  lessonCompleted: boolean;
   levelBefore: number;
   levelAfter: number;
   newAchievements: string[];
@@ -245,6 +243,7 @@ function unlockAchievements(p: Progress): { achievements: Record<string, string>
 export function recordRun(
   riffId: string,
   r: { stars: number; accuracy: number; score: number; bpm: number; xp: number; notes: number; mode: "wait" | "playalong"; challengeTempo: boolean },
+  lesson?: { id: string; stars: number; mode: "wait" | "playalong"; xp: number },
 ): RunOutcome {
   const before = progressStore.get();
   const day = dayKey();
@@ -257,7 +256,10 @@ export function recordRun(
   const dadCompleted = dad && !dad.completedAt && challengeMet(dad, run) ? { ...dad, completedAt: run.at } : null;
   if (dadCompleted) dadStore.set({ challenge: dadCompleted });
 
-  const bonus = (dailyCompleted ? DAILY_BONUS_XP : 0) + (dadCompleted ? DAD_BONUS_XP : 0);
+  const lessonPassed = Boolean(lesson && r.mode === lesson.mode && r.stars >= lesson.stars);
+  const lessonFirstTime = lessonPassed && !before.lessons?.[lesson!.id];
+  const bonus = (dailyCompleted ? DAILY_BONUS_XP : 0) + (dadCompleted ? DAD_BONUS_XP : 0) + (lessonFirstTime ? lesson!.xp : 0);
+  const lessons = lessonPassed ? markLesson(before.lessons ?? {}, lesson!.id, r.stars) : before.lessons ?? {};
   const prev = before.best[riffId];
   const next: RiffBest = {
     stars: Math.max(prev?.stars ?? 0, r.stars),
@@ -275,18 +277,36 @@ export function recordRun(
     runs: [run, ...before.runs].slice(0, 300),
     dailyDone: dailyCompleted ? { ...before.dailyDone, [day]: true } : before.dailyDone,
     dadChallengesDone: before.dadChallengesDone + (dadCompleted ? 1 : 0),
+    lessons,
   };
   const { achievements, fresh } = unlockAchievements(updated);
   updated = { ...updated, achievements };
   progressStore.set(updated);
   return {
     xpGained: r.xp + bonus,
+    lessonCompleted: lessonPassed,
     levelBefore: levelInfo(before.xp).level,
     levelAfter: levelInfo(updated.xp).level,
     newAchievements: fresh,
     dailyCompleted,
     dadCompleted,
   };
+}
+
+function markLesson(lessons: Progress["lessons"], id: string, stars: number): Progress["lessons"] {
+  const prev = lessons[id];
+  return { ...lessons, [id]: { stars: Math.max(prev?.stars ?? 0, stars), completedAt: prev?.completedAt ?? new Date().toISOString() } };
+}
+
+/** Finish a lesson that has no scored exercise. Returns XP gained and new achievements. */
+export function completeLesson(id: string, xp: number): { xpGained: number; newAchievements: string[]; levelBefore: number; levelAfter: number } {
+  const before = progressStore.get();
+  const first = !before.lessons?.[id];
+  let updated: Progress = { ...before, xp: before.xp + (first ? xp : 0), lessons: markLesson(before.lessons ?? {}, id, 3) };
+  const { achievements, fresh } = unlockAchievements(updated);
+  updated = { ...updated, achievements };
+  progressStore.set(updated);
+  return { xpGained: first ? xp : 0, newAchievements: fresh, levelBefore: levelInfo(before.xp).level, levelAfter: levelInfo(updated.xp).level };
 }
 
 /** Add practice time for today (called every few seconds while playing). */

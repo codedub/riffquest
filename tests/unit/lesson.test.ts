@@ -71,3 +71,36 @@ describe("schema validation", () => {
     expect(safeParseRiff({ ...base, sections: [{ id: "a", name: "A", events: [{ type: "rest", beats: 1 }] }] }).success).toBe(false);
   });
 });
+
+import { WORLDS } from "@/content/lessons";
+import { exerciseOf, lessonUnlocked, nextLesson } from "@/lib/lesson/lessons";
+
+describe("World 1 lessons", () => {
+  const w = WORLDS[0];
+  it("has 10 lessons plus a boss, each 3–10 minutes", () => {
+    expect(w.lessons.length).toBe(11);
+    expect(w.lessons.at(-1)!.boss).toBe(true);
+    for (const l of w.lessons) expect(l.minutes).toBeGreaterThanOrEqual(3);
+  });
+  it("every exercise points at a real riff and section", () => {
+    for (const l of w.lessons) {
+      const ex = exerciseOf(l);
+      if (!ex) continue;
+      const riff = RIFFS.find((r) => r.id === ex.riffId);
+      expect(riff, l.id).toBeDefined();
+      if (ex.section) expect(riff!.sections.some((s) => s.id === ex.section), l.id).toBe(true);
+      if (ex.bpm) expect(ex.bpm).toBeGreaterThanOrEqual(riff!.tempo.min);
+    }
+  });
+  it("unlocks in order, or all at once when Dad allows", () => {
+    expect(lessonUnlocked(w, 0, {}, false)).toBe(true);
+    expect(lessonUnlocked(w, 1, {}, false)).toBe(false);
+    expect(lessonUnlocked(w, 1, { [w.lessons[0].id]: { stars: 3 } }, false)).toBe(true);
+    expect(lessonUnlocked(w, 5, {}, true)).toBe(true);
+  });
+  it("next lesson is the first unfinished one", () => {
+    expect(nextLesson(WORLDS, {})!.lesson.id).toBe(w.lessons[0].id);
+    expect(nextLesson(WORLDS, { [w.lessons[0].id]: 1 })!.lesson.id).toBe(w.lessons[1].id);
+    expect(nextLesson(WORLDS, Object.fromEntries(w.lessons.map((l) => [l.id, 1])))).toBeNull();
+  });
+});

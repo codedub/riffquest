@@ -27,6 +27,13 @@
 - [x] Gift reveal, onboarding, dashboard, collection, Dad Mode with PIN
 - [x] Christmas-morning browser test
 
+## Done (version 0.2)
+
+- [x] Removed the Christmas gift reveal and message
+- [x] World 1: 10 lessons + boss, world map, lesson runner (info, quiz, checklist, tap, play, tuner, exercise), lesson results in the player
+- [x] Server saving: PostgreSQL + Drizzle, players API with optimistic concurrency, offline-first sync and merge, "Who's playing?", switch player, nightly backups
+- [x] 104 unit tests, 10 browser tests (incl. save and restore on a second device)
+
 ## Next
 
 - [ ] Run docs/REAL_GUITAR_TEST.md on iPad, phone and laptop; record results in this file
